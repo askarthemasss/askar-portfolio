@@ -4,11 +4,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Askar · Frontend Engineer, Angular Craftsman, Path to Forward Deployed Engineer</title>
+  <title>Mohamed Askar · Frontend Engineer, Angular Craftsman</title>
   <meta name="description"
-    content="Mohamed Askar · frontend software engineer in Chennai, Angular craftsman, and engineer on the path to Forward Deployed Engineering: building enterprise systems, practical AI pipelines, and software that survives production.">
+    content="Frontend engineer in Chennai crafting enterprise Angular systems and practical AI pipelines on the path to forward deployed engineering.">
+  <meta name="author" content="Mohamed Askar">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F8F4F0">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Mohamed Askar · Frontend Engineer, Angular Craftsman">
+  <meta property="og:description"
+    content="Frontend engineer in Chennai crafting enterprise Angular systems and practical AI pipelines on the path to forward deployed engineering.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Mohamed Askar · Frontend Engineer, Angular Craftsman">
+  <meta name="twitter:description"
+    content="Frontend engineer in Chennai crafting enterprise Angular systems and practical AI pipelines on the path to forward deployed engineering.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohamed Askar",
+      "url": "https://askar-codes.vercel.app/",
+      "jobTitle": "Frontend Engineer",
+      "description": "Frontend engineer in Chennai crafting enterprise Angular systems and practical AI pipelines on the path to forward deployed engineering.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chennai",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/askarthemasss/",
+        "https://www.linkedin.com/in/mohamed-askar-a-9370a1b2/",
+        "https://x.com/askarthemass",
+        "https://www.youtube.com/@askarcodes"
+      ],
+      "knowsAbout": [
+        "Angular",
+        "TypeScript",
+        "Frontend engineering",
+        "AI pipelines",
+        "Forward deployed engineering"
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -19,7 +73,7 @@
         var meta = document.querySelector('meta[name="color-scheme"]');
         if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
         var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F8F4F0';
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
       } catch (e) {}
     })();
   </script>
@@ -31,13 +85,29 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=20261025_dark_theme">
+  <link rel="stylesheet" href="style.css?v=20261202_a11y">
+  <noscript>
+    <style>
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      /* Controls that depend on JavaScript */
+      .theme-switch,
+      .resume-open-btn,
+      .journey-waypoint {
+        display: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <!-- Theme Toggle -->
   <aside class="theme-switch" aria-label="Theme switcher">
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
       <span class="theme-toggle__disc" aria-hidden="true">
         <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
           <circle cx="12" cy="12" r="4.5" />
@@ -70,6 +140,7 @@
   <!-- Ambient particles canvas -->
   <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
+  <main id="main" tabindex="-1">
   <!-- ═══════════════════════════════════════════════ -->
   <!-- HERO SECTION -->
   <!-- ═══════════════════════════════════════════════ -->
@@ -318,10 +389,12 @@
     </div>
 
     <div class="hero__scroll-prompt">
-      <div class="journey-waypoint journey-waypoint--hero is-reached" data-section="hero" tabindex="0" aria-label="where the map begins">
+      <button type="button" class="journey-waypoint journey-waypoint--hero is-reached" data-section="hero"
+        aria-label="where the map begins" aria-expanded="false" aria-controls="waypoint-message-hero">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">where the map begins · owning the last mile of AI systems</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-hero">where the map begins · owning the last mile of AI
+          systems</span>
+      </button>
       <span>scroll to follow the line</span>
       <svg width="16" height="24" viewBox="0 0 16 24" aria-hidden="true">
         <path d="M8 2 L8 20 M3 16 L8 21 L13 16" fill="none" stroke="currentColor" stroke-width="0.8"
@@ -335,10 +408,12 @@
   <!-- ═══════════════════════════════════════════════ -->
   <section id="about" class="about">
     <div class="about__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--left" data-section="about" tabindex="0" aria-label="the person behind the commits">
+      <button type="button" class="journey-waypoint journey-waypoint--left" data-section="about"
+        aria-label="the person behind the commits" aria-expanded="false" aria-controls="waypoint-message-about">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">mechanical precision, enterprise frontend craft & the FDE roadmap</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-about">mechanical precision, enterprise frontend
+          craft &amp; the FDE roadmap</span>
+      </button>
       <h2 class="section-title reveal-item" id="about-title">the person behind the commits</h2>
     </div>
 
@@ -509,10 +584,13 @@
   <!-- ═══════════════════════════════════════════════ -->
   <section id="experience" class="experience">
     <div class="experience__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--right" data-section="experience" tabindex="0" aria-label="places the line has passed through">
+      <button type="button" class="journey-waypoint journey-waypoint--right" data-section="experience"
+        aria-label="places the line has passed through" aria-expanded="false"
+        aria-controls="waypoint-message-experience">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">battle-tested enterprise scale · mission-critical platforms</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-experience">battle-tested enterprise scale ·
+          mission-critical platforms</span>
+      </button>
       <h2 class="section-title reveal-item" id="experience-title">places the line has passed through</h2>
     </div>
 
@@ -715,16 +793,18 @@
   <!-- ═══════════════════════════════════════════════ -->
   <section id="resume" class="resume-section">
     <div class="resume-section__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--left" data-section="resume" tabindex="0" aria-label="the document behind the work">
+      <button type="button" class="journey-waypoint journey-waypoint--left" data-section="resume"
+        aria-label="the document behind the work" aria-expanded="false" aria-controls="waypoint-message-resume">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">a compressed view of the line so far</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-resume">a compressed view of the line so far</span>
+      </button>
       <h2 class="section-title reveal-item" id="resume-title">the document behind the work</h2>
     </div>
 
     <div class="resume-section__body reveal-item">
       <p class="resume-section__caption">Everything on this page, condensed into one sheet.</p>
-      <button class="resume-open-btn" id="resume-open-btn" aria-haspopup="dialog" aria-controls="resume-modal">
+      <button type="button" class="resume-open-btn" id="resume-open-btn" aria-haspopup="dialog"
+        aria-controls="resume-modal" aria-expanded="false">
         <span class="resume-open-btn__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
             <rect x="4" y="2" width="12" height="17" rx="2" stroke="currentColor" stroke-width="0.9"/>
@@ -737,24 +817,27 @@
         <span>View Resume</span>
         <span class="resume-open-btn__arrow" aria-hidden="true">↗</span>
       </button>
+      <noscript>
+        <p><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
+            the resume (PDF)</a></p>
+      </noscript>
     </div>
   </section>
 
   <!-- Resume Modal -->
-  <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
-    <div class="resume-modal__backdrop" id="resume-modal-backdrop"></div>
+  <dialog class="resume-modal" id="resume-modal" aria-labelledby="resume-modal-title">
     <div class="resume-modal__panel">
       <header class="resume-modal__header">
-        <span class="resume-modal__title" id="resume-modal-title">Mohamed Askar · Resume</span>
+        <h2 class="resume-modal__title" id="resume-modal-title">Mohamed Askar · Resume</h2>
         <div class="resume-modal__actions">
-          <a class="resume-modal__download" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf" aria-label="Download resume">
+          <a class="resume-modal__download" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">
             <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
               <path d="M8 2 L8 10 M5 7 L8 10 L11 7" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
               <line x1="3" y1="13" x2="13" y2="13" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
             </svg>
             <span>Download</span>
           </a>
-          <button class="resume-modal__close" id="resume-modal-close" aria-label="Close resume">
+          <button type="button" class="resume-modal__close" id="resume-modal-close" aria-label="Close resume">
             <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
               <line x1="3" y1="3" x2="13" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
               <line x1="13" y1="3" x2="3" y2="13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -763,20 +846,22 @@
         </div>
       </header>
       <div class="resume-modal__viewer">
-        <iframe id="resume-iframe" src="" title="Mohamed Askar Resume" class="resume-modal__iframe" aria-label="Resume PDF viewer"></iframe>
+        <iframe id="resume-iframe" title="Mohamed Askar Resume" class="resume-modal__iframe"></iframe>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ═══════════════════════════════════════════════ -->
   <!-- SKILLS SECTION -->
   <!-- ═══════════════════════════════════════════════ -->
   <section id="skills" class="skills">
     <div class="skills__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--center" data-section="skills" tabindex="0" aria-label="tools I keep sharpening">
+      <button type="button" class="journey-waypoint journey-waypoint--center" data-section="skills"
+        aria-label="tools I keep sharpening" aria-expanded="false" aria-controls="waypoint-message-skills">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">frontend foundation · practical ai &amp; forward deployed systems</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-skills">frontend foundation · practical ai &amp;
+          forward deployed systems</span>
+      </button>
       <h2 class="section-title reveal-item" id="skills-title">tools I keep sharpening</h2>
     </div>
 
@@ -1010,10 +1095,12 @@
   <!-- ═══════════════════════════════════════════════ -->
   <section id="projects" class="projects">
     <div class="projects__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--right" data-section="projects" tabindex="0" aria-label="things I have made or am making">
+      <button type="button" class="journey-waypoint journey-waypoint--right" data-section="projects"
+        aria-label="things I have made or am making" aria-expanded="false" aria-controls="waypoint-message-projects">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">Sigil, RoleMentor AI & LTReee: tools built with deliberate momentum</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-projects">Sigil, RoleMentor AI &amp; LTReee: tools
+          built with deliberate momentum</span>
+      </button>
       <h2 class="section-title reveal-item" id="projects-title">things I have made or am making</h2>
     </div>
 
@@ -1193,10 +1280,12 @@
   <!-- ═══════════════════════════════════════════════ -->
   <section id="learning" class="learning">
     <div class="learning__header reveal-group">
-      <div class="journey-waypoint journey-waypoint--left" data-section="learning" tabindex="0" aria-label="what the line is reaching toward">
+      <button type="button" class="journey-waypoint journey-waypoint--left" data-section="learning"
+        aria-label="what the line is reaching toward" aria-expanded="false" aria-controls="waypoint-message-learning">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message">shipping in public: FDE curriculum, practical AI & modern Angular</span>
-      </div>
+        <span class="journey-waypoint__message" id="waypoint-message-learning">shipping in public: FDE curriculum,
+          practical AI &amp; modern Angular</span>
+      </button>
       <h2 class="section-title reveal-item" id="learning-title">what the line is reaching toward</h2>
       <p class="learning__intro reveal-item">Documenting the path to Forward Deployed Engineering: systems dispatches, practical AI engineering lessons, and modern Angular internals.</p>
     </div>
@@ -1212,7 +1301,7 @@
         </div>
 
         <!-- Article 1: FDE Master Blueprint -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112794019365261591" target="_blank" rel="noopener" aria-label="Read Forward Deployed Engineer Blueprint on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112794019365261591" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="10" y="14" width="52" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6" stroke-dasharray="2,2"/>
@@ -1239,7 +1328,7 @@
         </a>
 
         <!-- Article 2: FDE EP 00 -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112479341019848948" target="_blank" rel="noopener" aria-label="Read FDE Episode 00 on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112479341019848948" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <circle cx="18" cy="30" r="10" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
@@ -1266,7 +1355,7 @@
         </a>
 
         <!-- Article 3: FDE EP 01 -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112790367737201138" target="_blank" rel="noopener" aria-label="Read FDE Episode 01 on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2112790367737201138" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="14" y="14" width="44" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
@@ -1293,7 +1382,7 @@
 
 
         <!-- Article 7: AI Lesson 41 Context Engineering -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2114937635479142589" target="_blank" rel="noopener" aria-label="Read AI Lesson 41 on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2114937635479142589" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="10" y="16" width="52" height="34" rx="2" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
@@ -1318,7 +1407,7 @@
 
 
         <!-- Article 10: Angular 22 httpResource -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2095243642537697757?s=20" target="_blank" rel="noopener" aria-label="Read Angular 22 httpResource article on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2095243642537697757?s=20" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="8" y="16" width="22" height="15" rx="2" fill="none" stroke="#1A1A1A" stroke-width="0.7" />
@@ -1362,7 +1451,7 @@
         </div>
 
         <!-- Video 1: FDE EP 01 Full Video -->
-        <a class="compact-card reveal-item" href="https://www.youtube.com/watch?v=UvIuYX0Gld0" target="_blank" rel="noopener" aria-label="Watch FDE EP 01 Full Video on YouTube">
+        <a class="compact-card reveal-item" href="https://www.youtube.com/watch?v=UvIuYX0Gld0" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="8" y="16" width="56" height="36" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
@@ -1388,7 +1477,7 @@
         </a>
 
         <!-- Video 2: FDE EP 00 Short -->
-        <a class="compact-card reveal-item" href="https://www.youtube.com/shorts/hcdjk0rrbds" target="_blank" rel="noopener" aria-label="Watch FDE EP 00 Short on YouTube">
+        <a class="compact-card reveal-item" href="https://www.youtube.com/shorts/hcdjk0rrbds" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="24" y="10" width="24" height="42" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
@@ -1414,7 +1503,7 @@
         </a>
 
         <!-- Video 3: FDE EP 04 Video Breakdown -->
-        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2114741344149053776" target="_blank" rel="noopener" aria-label="Watch FDE EP 04 Breakdown on X">
+        <a class="compact-card reveal-item" href="https://x.com/askarthemass/status/2114741344149053776" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="14" y="14" width="44" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
@@ -1438,7 +1527,7 @@
         </a>
 
         <!-- Video 4: AI Lesson 32 Short (Embeddings) -->
-        <a class="compact-card reveal-item" href="https://youtube.com/shorts/IEv36DHbWHE" target="_blank" rel="noopener" aria-label="Watch Embeddings & Vector Search on YouTube Shorts">
+        <a class="compact-card reveal-item" href="https://youtube.com/shorts/IEv36DHbWHE" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <circle cx="36" cy="30" r="18" fill="none" stroke="#1A1A1A" stroke-width="0.4" stroke-dasharray="2,2"/>
@@ -1466,7 +1555,7 @@
         </a>
 
         <!-- Video 5: Angular @defer Short -->
-        <a class="compact-card reveal-item" href="https://youtube.com/shorts/e1E6zBdXM0E?si=gWcxDyJf3H80I1-K" target="_blank" rel="noopener" aria-label="Watch How Angular @defer Controls Component Loading on YouTube Shorts">
+        <a class="compact-card reveal-item" href="https://youtube.com/shorts/e1E6zBdXM0E?si=gWcxDyJf3H80I1-K" target="_blank" rel="noopener">
           <div class="compact-card__icon" aria-hidden="true">
             <svg viewBox="0 0 72 72" class="compact-svg">
               <rect x="14" y="16" width="44" height="34" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" stroke-dasharray="3,2" />
@@ -1505,6 +1594,7 @@
   <!-- CLOSING / CONTACT SECTION -->
   <!-- ═══════════════════════════════════════════════ -->
   <section id="closing" class="closing">
+    <h2 class="sr-only">Get in touch</h2>
     <!-- Node-edge network canvas (mirrors hero section) -->
     <canvas id="closing-network-canvas" class="closing__network-canvas" aria-hidden="true"></canvas>
 
@@ -1717,10 +1807,12 @@
       </div>
     </div>
 
-    <div class="journey-waypoint journey-waypoint--closing" data-section="closing" tabindex="0" aria-label="still in motion">
+    <button type="button" class="journey-waypoint journey-waypoint--closing" data-section="closing"
+      aria-label="still in motion" aria-expanded="false" aria-controls="waypoint-message-closing">
       <span class="journey-waypoint__dot"></span>
-      <span class="journey-waypoint__message">always in beta, always compiling · let's build together</span>
-    </div>
+      <span class="journey-waypoint__message" id="waypoint-message-closing">always in beta, always compiling · let's
+        build together</span>
+    </button>
 
     <div class="closing__circle" aria-hidden="true">
       <svg viewBox="0 0 200 200" width="72" height="72">
@@ -1806,6 +1898,7 @@
       </svg>
     </div>
   </section>
+  </main>
 
   <!-- Floating Journey Rail with Connecting Dots & Section Popovers -->
   <nav class="journey-rail" aria-label="Journey navigation">
@@ -1814,88 +1907,88 @@
     </div>
     <div class="journey-rail__dots">
       <!-- Node 0: Hero -->
-      <div class="rail-node is-active" data-section="hero" tabindex="0" role="button" aria-label="Section 0: where the map begins">
+      <a href="#hero" class="rail-node is-active" data-section="hero" aria-label="Section 0: where the map begins" aria-current="location">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">00 · origin</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">where the map begins · owning the last mile of AI systems</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 1: About -->
-      <div class="rail-node" data-section="about" tabindex="0" role="button" aria-label="Section 1: the person behind the commits">
+      <a href="#about" class="rail-node" data-section="about" aria-label="Section 1: the person behind the commits">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">01 · identity</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">mechanical precision, enterprise frontend craft &amp; the FDE roadmap</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 2: Experience -->
-      <div class="rail-node" data-section="experience" tabindex="0" role="button" aria-label="Section 2: places the line has passed through">
+      <a href="#experience" class="rail-node" data-section="experience" aria-label="Section 2: places the line has passed through">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">02 · timeline</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">battle-tested enterprise scale · mission-critical platforms</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 3: Resume -->
-      <div class="rail-node" data-section="resume" tabindex="0" role="button" aria-label="Section 3: the document behind the work">
+      <a href="#resume" class="rail-node" data-section="resume" aria-label="Section 3: the document behind the work">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">03 · resume</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">a compressed view of the line so far</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 4: Skills -->
-      <div class="rail-node" data-section="skills" tabindex="0" role="button" aria-label="Section 4: tools I keep sharpening">
+      <a href="#skills" class="rail-node" data-section="skills" aria-label="Section 4: tools I keep sharpening">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">04 · craft</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">frontend foundation · python glue, data pipelines &amp; production AI systems</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 5: Projects -->
-      <div class="rail-node" data-section="projects" tabindex="0" role="button" aria-label="Section 5: things I have made or am making">
+      <a href="#projects" class="rail-node" data-section="projects" aria-label="Section 5: things I have made or am making">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">05 · artifacts</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">Sigil, RoleMentor AI &amp; LTReee: tools built with deliberate momentum</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 6: Learning -->
-      <div class="rail-node" data-section="learning" tabindex="0" role="button" aria-label="Section 6: what the line is reaching toward">
+      <a href="#learning" class="rail-node" data-section="learning" aria-label="Section 6: what the line is reaching toward">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">06 · forward arc</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">shipping in public: FDE curriculum, practical AI &amp; modern Angular</span>
-        </div>
-      </div>
+        </span>
+      </a>
 
       <!-- Node 7: Closing -->
-      <div class="rail-node" data-section="closing" tabindex="0" role="button" aria-label="Section 7: still in motion">
+      <a href="#closing" class="rail-node" data-section="closing" aria-label="Section 7: still in motion">
         <span class="rail-node__dot"></span>
-        <div class="rail-node__label">
+        <span class="rail-node__label">
           <span class="rail-node__tag">07 · colophon</span>
           <span class="rail-node__divider">·</span>
           <span class="rail-node__text">always in beta, always compiling · let's build together</span>
-        </div>
-      </div>
+        </span>
+      </a>
     </div>
   </nav>
 
-  <script src="script.js?v=20261025_dark_theme"></script>
+  <script src="script.js?v=20261202_a11y" defer></script>
 </body>
 
 </html>

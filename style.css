@@ -27,6 +27,9 @@
   --terracotta: #B87A5A;
   --indigo: #6B6EA0;
   --gold: #C4956A;
+  /* Text-safe variants: AA contrast on every paper surface */
+  --warm-grey-text: #6B6660;
+  --terracotta-text: #985234;
   --gold-dim: rgba(196, 149, 106, 0.3);
   --blush: #F0EBE5;
   --sage-dark: #8B9E8B;
@@ -69,6 +72,11 @@
   color-scheme: light dark;
 }
 
+/* Explicit light mode should not inherit a dark OS color-scheme */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 /* ── Dark Theme Tokens (Night Notebook) ────────────── */
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -88,6 +96,8 @@
   --gold-dim: rgba(212, 163, 115, 0.3);
   --blush: #241E1A;
   --sage-dark: #9EAF9E;
+  --warm-grey-text: #9E978F;
+  --terracotta-text: #D98A62;
 
   --card-glass: rgba(30, 27, 24, 0.72);
   --card-glass-hover: rgba(42, 38, 34, 0.95);
@@ -125,6 +135,8 @@
     --gold-dim: rgba(212, 163, 115, 0.3);
     --blush: #241E1A;
     --sage-dark: #9EAF9E;
+    --warm-grey-text: #9E978F;
+    --terracotta-text: #D98A62;
 
     --card-glass: rgba(30, 27, 24, 0.72);
     --card-glass-hover: rgba(42, 38, 34, 0.95);
@@ -190,10 +202,35 @@ section,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    transition: none !important;
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .draw-line {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .hero__circle-ring,
+  .spiral-path {
+    stroke-dashoffset: 0 !important;
   }
 }
 
@@ -233,7 +270,7 @@ section,
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--terracotta-text);
   outline-offset: 3px;
 }
 
@@ -417,6 +454,12 @@ svg text[fill="#8A8580" i] {
   padding: 6px; /* Generous 20px hit target around the 8px dot */
   margin-bottom: calc(0.75rem - 6px);
   line-height: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
 }
 
 .journey-waypoint__dot {
@@ -648,7 +691,8 @@ svg text[fill="#8A8580" i] {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  outline: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 .rail-node__dot {
@@ -699,7 +743,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.82rem;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -726,11 +770,6 @@ svg text[fill="#8A8580" i] {
   visibility: visible;
   pointer-events: auto;
   transform: translateY(-50%) translateX(0);
-}
-
-/* ── Legacy Journey Nodes Fallback ─────────────────── */
-.journey-nodes {
-  display: none;
 }
 
 /* ── Shared Typography ─────────────────────────────── */
@@ -789,23 +828,6 @@ svg text[fill="#8A8580" i] {
 .is-visible .draw-line,
 .draw-line.is-drawn {
   stroke-dashoffset: 0;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .reveal-item {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .draw-line {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-  .hero__circle-ring,
-  .spiral-path {
-    stroke-dashoffset: 0 !important;
-  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -884,7 +906,7 @@ svg text[fill="#8A8580" i] {
   font-weight: 300;
   font-size: clamp(0.82rem, 1.8vw, 1rem);
   letter-spacing: 0.2em;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   margin-top: 0.35rem;
   opacity: 0;
   animation: textFadeUp 1.2s var(--ease-out) 1.4s forwards;
@@ -895,7 +917,7 @@ svg text[fill="#8A8580" i] {
   font-weight: 300;
   font-size: clamp(0.78rem, 1.3vw, 0.88rem);
   letter-spacing: 0.08em;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   margin-top: 0.75rem;
   opacity: 0;
   animation: textFadeUp 1.2s var(--ease-out) 1.8s forwards;
@@ -932,12 +954,12 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: var(--light-grey);
+  color: var(--warm-grey-text);
   font-style: italic;
 }
 
 .hero__scroll-prompt svg {
-  color: var(--light-grey);
+  color: var(--warm-grey-text);
   animation: scrollBounce 2.5s var(--ease-smooth) infinite;
 }
 
@@ -1005,7 +1027,7 @@ svg text[fill="#8A8580" i] {
   color: var(--charcoal);
   opacity: 0;
   transition: color 0.3s var(--ease-out);
-  will-change: transform;
+  will-change: transform, translate, rotate;
 }
 
 .hero__float-item svg {
@@ -1037,7 +1059,7 @@ svg text[fill="#8A8580" i] {
   font-size: 0.68rem;
   font-style: italic;
   letter-spacing: 0.06em;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
@@ -1078,22 +1100,24 @@ svg text[fill="#8A8580" i] {
   to { opacity: 1; }
 }
 
+/* Independent translate/rotate properties so the animated drift and the
+   JS-driven parallax transform compose instead of overwriting each other. */
 @keyframes floatMotionA {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(5px, -8px) rotate(2deg); }
-  66% { transform: translate(-4px, 6px) rotate(-1.5deg); }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: 5px -8px; rotate: 2deg; }
+  66% { translate: -4px 6px; rotate: -1.5deg; }
 }
 
 @keyframes floatMotionB {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(-6px, 8px) rotate(-2.5deg); }
-  66% { transform: translate(6px, -5px) rotate(2deg); }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: -6px 8px; rotate: -2.5deg; }
+  66% { translate: 6px -5px; rotate: 2deg; }
 }
 
 @keyframes floatMotionC {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(6px, 6px) rotate(2deg); }
-  66% { transform: translate(-5px, -7px) rotate(-2deg); }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: 6px 6px; rotate: 2deg; }
+  66% { translate: -5px -7px; rotate: -2deg; }
 }
 
 @media (max-width: 900px) {
@@ -1226,7 +1250,7 @@ svg text[fill="#8A8580" i] {
 
 .about__point-bullet {
   font-size: 0.75rem;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   line-height: 1.7;
   flex-shrink: 0;
   transition: transform 0.3s var(--ease-out);
@@ -1254,11 +1278,11 @@ svg text[fill="#8A8580" i] {
 
 .about__point-text em {
   font-style: italic;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
 }
 
 .about__point-text a {
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
@@ -1329,7 +1353,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-size: 0.76rem;
   font-style: italic;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   letter-spacing: 0.04em;
 }
 
@@ -1393,7 +1417,7 @@ svg text[fill="#8A8580" i] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   flex-shrink: 0;
   transition: transform 0.35s var(--ease-out);
 }
@@ -1408,7 +1432,7 @@ svg text[fill="#8A8580" i] {
   font-size: 0.7rem;
   font-style: italic;
   letter-spacing: 0.05em;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
 }
 
 .illu-label {
@@ -1416,19 +1440,6 @@ svg text[fill="#8A8580" i] {
   font-size: 7px;
   fill: var(--warm-grey);
   font-style: italic;
-}
-
-/* Map dots pulse */
-.map-dot {
-  animation: dotPulse 3s var(--ease-smooth) infinite;
-}
-
-.map-dot:nth-child(4) { animation-delay: 0.5s; }
-.map-dot:nth-child(6) { animation-delay: 1s; }
-
-@keyframes dotPulse {
-  0%, 100% { r: 3; opacity: 0.7; }
-  50% { r: 4; opacity: 1; }
 }
 
 /* Spiral draw */
@@ -1550,7 +1561,7 @@ svg text[fill="#8A8580" i] {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   margin-bottom: 0.15rem;
 }
 
@@ -1568,7 +1579,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.85rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   margin-bottom: 0.45rem;
   line-height: 1.3;
 }
@@ -1600,12 +1611,12 @@ svg text[fill="#8A8580" i] {
 }
 
 .exp-award-pill strong {
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-weight: 600;
 }
 
 .exp-award-star {
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-size: 0.72rem;
 }
 
@@ -1716,7 +1727,7 @@ svg text[fill="#8A8580" i] {
 .exp-item__desc {
   font-family: var(--font-sans);
   font-size: 0.58rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -1731,7 +1742,7 @@ svg text[fill="#8A8580" i] {
   border-top: 1px solid rgba(196, 149, 106, 0.16);
   font-family: var(--font-sans);
   font-size: 0.59rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   font-weight: 500;
 }
 
@@ -1771,7 +1782,7 @@ svg text[fill="#8A8580" i] {
 .resume-section__caption {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   font-weight: 300;
   flex: 1 1 100%;
   margin-bottom: 0;
@@ -1811,32 +1822,39 @@ svg text[fill="#8A8580" i] {
   opacity: 0.7;
 }
 
+.resume-section__fallback-link {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--terracotta-text);
+  text-underline-offset: 3px;
+}
 
-/* ── Resume Modal ────────────────────────────── */
+
+/* ── Resume Modal (native <dialog>) ──────────── */
 .resume-modal {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  display: flex;
+  display: none;
   align-items: stretch;
   justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease-out);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--charcoal);
+  overflow: hidden;
 }
 
-.resume-modal:not([hidden]) {
-  opacity: 1;
-  pointer-events: auto;
+.resume-modal[open] {
+  display: flex;
 }
 
-.resume-modal[hidden] {
-  display: none;
-}
-
-.resume-modal__backdrop {
-  position: absolute;
-  inset: 0;
+.resume-modal::backdrop {
   background: rgba(26, 26, 26, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -1854,12 +1872,17 @@ svg text[fill="#8A8580" i] {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 24px 80px rgba(26, 26, 26, 0.35);
-  transform: translateY(12px);
-  transition: transform 0.32s var(--ease-out);
 }
 
-.resume-modal:not([hidden]) .resume-modal__panel {
-  transform: translateY(0);
+.resume-modal[open] .resume-modal__panel {
+  animation: modalPanelIn 0.32s var(--ease-out);
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .resume-modal__header {
@@ -1893,7 +1916,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   text-decoration: none;
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--card-border);
@@ -2002,7 +2025,7 @@ svg text[fill="#8A8580" i] {
   font-size: 1.8rem;
   font-style: italic;
   line-height: 1;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   opacity: 0.85;
 }
 
@@ -2025,7 +2048,7 @@ svg text[fill="#8A8580" i] {
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
 }
 
 .skills__stack {
@@ -2066,7 +2089,7 @@ svg text[fill="#8A8580" i] {
 
 .skill-cell:hover .skill-cell__icon {
   opacity: 1;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   transform: scale(1.1);
 }
 
@@ -2093,7 +2116,7 @@ svg text[fill="#8A8580" i] {
 .skill-cell__tag {
   font-family: var(--font-sans);
   font-size: 0.68rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   line-height: 1.25;
 }
 
@@ -2186,7 +2209,7 @@ svg text[fill="#8A8580" i] {
 }
 
 .project-card__description a {
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   text-decoration: none;
   border-bottom: 1px solid rgba(184, 122, 90, 0.3);
   transition: border-color 0.25s var(--ease-out), border-bottom-width 0.2s var(--ease-out);
@@ -2200,7 +2223,7 @@ svg text[fill="#8A8580" i] {
 .project-card__caption {
   font-family: var(--font-serif);
   font-size: 0.85rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   font-style: italic;
   letter-spacing: 0.03em;
 }
@@ -2264,7 +2287,7 @@ svg text[fill="#8A8580" i] {
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-weight: 600;
 }
 
@@ -2360,14 +2383,14 @@ svg text[fill="#8A8580" i] {
   font-size: 0.58rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-weight: 600;
 }
 
 .compact-card__platform {
   font-family: var(--font-sans);
   font-size: 0.58rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   border-left: 1px solid rgba(196, 149, 106, 0.3);
   padding-left: 0.45rem;
 }
@@ -2395,7 +2418,7 @@ svg text[fill="#8A8580" i] {
   gap: 0.25rem;
   font-size: 0.7rem;
   font-weight: 500;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   transition: transform 0.2s var(--ease-out);
   align-self: flex-start;
   margin-top: 0.08rem;
@@ -2425,7 +2448,7 @@ svg text[fill="#8A8580" i] {
   gap: 0.35rem;
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   text-decoration: none;
   border-bottom: 1px solid rgba(196, 149, 106, 0.3);
   padding-bottom: 2px;
@@ -2489,18 +2512,18 @@ svg text[fill="#8A8580" i] {
   color: var(--charcoal);
   opacity: 0.35;
   transition: opacity 0.3s var(--ease-out), color 0.3s var(--ease-out), z-index 0s;
-  will-change: transform;
+  will-change: transform, translate, rotate;
 }
 
 .closing__float-item.is-active {
   opacity: 0.95;
   z-index: 10;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
 }
 
 .closing__float-item.is-connected {
   opacity: 0.75;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
 }
 
 .closing__float-item svg {
@@ -2511,7 +2534,7 @@ svg text[fill="#8A8580" i] {
 .closing__float-item.is-active {
   opacity: 0.95;
   z-index: 10;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
 }
 
 .closing__float-item:hover svg,
@@ -2524,7 +2547,7 @@ svg text[fill="#8A8580" i] {
   font-size: 0.65rem;
   font-style: italic;
   letter-spacing: 0.06em;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   opacity: 0;
   transform: translateY(3px);
   transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
@@ -2646,14 +2669,14 @@ svg text[fill="#8A8580" i] {
 }
 
 .closing__sep {
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   font-weight: 400;
   font-size: 0.9rem;
 }
 
 .closing__line--small {
   font-size: 0.76rem;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   font-style: italic;
   margin-top: 0.25rem;
   letter-spacing: 0.04em;
@@ -2667,7 +2690,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(0.82rem, 1.4vw, 0.95rem);
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   margin-bottom: 0.75rem;
   letter-spacing: 0.03em;
 }
@@ -2702,7 +2725,7 @@ svg text[fill="#8A8580" i] {
 .closing__link:hover {
   background: var(--card-glass-hover);
   border-color: var(--card-border-hover);
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   transform: translateY(-1px);
   box-shadow: 0 3px 8px rgba(196, 149, 106, 0.12);
 }
@@ -2710,7 +2733,7 @@ svg text[fill="#8A8580" i] {
 .closing__link svg {
   width: 14px;
   height: 14px;
-  color: var(--terracotta);
+  color: var(--terracotta-text);
   transition: transform 0.2s ease;
 }
 
@@ -2729,7 +2752,7 @@ svg text[fill="#8A8580" i] {
   font-family: var(--font-serif);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: var(--warm-grey);
+  color: var(--warm-grey-text);
   font-style: italic;
   margin: 0;
 }
@@ -2831,12 +2854,12 @@ svg text[fill="#8A8580" i] {
    ═══════════════════════════════════════════════════════ */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--terracotta-text);
   outline-offset: 4px;
   border-radius: 2px;
 }
 
-/* Skip link (hidden) */
+/* Skip link (hidden until focused) */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -2850,4 +2873,21 @@ button:focus-visible {
 
 .skip-link:focus {
   top: 0;
+}
+
+#main:focus {
+  outline: none;
+}
+
+/* Visually hidden, still available to assistive technology */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

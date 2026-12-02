@@ -7,8 +7,25 @@
 (function () {
   'use strict';
 
-  // ── Reduced Motion Check ──────────────────────────
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ── Reduced Motion (live preference) ──────────────
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReducedMotion = motionQuery.matches;
+  const motionPreferenceListeners = new Set();
+
+  function onMotionPreferenceChange(callback) {
+    motionPreferenceListeners.add(callback);
+  }
+
+  function handleMotionPreferenceChange(event) {
+    prefersReducedMotion = event.matches;
+    motionPreferenceListeners.forEach(callback => callback(prefersReducedMotion));
+  }
+
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', handleMotionPreferenceChange);
+  } else if (typeof motionQuery.addListener === 'function') {
+    motionQuery.addListener(handleMotionPreferenceChange);
+  }
 
   // ── Dark Mode Helper ──────────────────────────────
   function isDarkMode() {
@@ -19,6 +36,13 @@
   function initRevealObserver() {
     const revealItems = document.querySelectorAll('.reveal-item');
     const revealSections = document.querySelectorAll('.about, .timeline__node');
+
+    // No IntersectionObserver: show everything rather than leaving it hidden
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+      revealSections.forEach(section => section.classList.add('is-visible'));
+      return;
+    }
 
     const observerOptions = {
       root: null,
@@ -50,8 +74,6 @@
 
   // ── Ambient Particles ─────────────────────────────
   function initParticles() {
-    if (prefersReducedMotion) return;
-
     const canvas = document.getElementById('particles-canvas');
     if (!canvas) return;
 
@@ -91,7 +113,7 @@
     }
 
     function startLoop() {
-      if (!isRunning && !document.hidden) {
+      if (!prefersReducedMotion && !isRunning && !document.hidden) {
         isRunning = true;
         animationId = requestAnimationFrame(drawParticles);
       }
@@ -170,12 +192,20 @@
         startLoop();
       }
     });
+
+    onMotionPreferenceChange((reduced) => {
+      if (reduced) {
+        stopLoop();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      } else {
+        resize();
+        startLoop();
+      }
+    });
   }
 
   // ── Hero Constellation Dots ───────────────────────
   function initHeroConstellation() {
-    if (prefersReducedMotion) return;
-
     const hero = document.getElementById('hero');
     const container = document.querySelector('.hero__cosmos');
     if (!hero || !container) return;
@@ -228,7 +258,7 @@
     }
 
     function startAnimation() {
-      if (!animationId && isVisible && !document.hidden) {
+      if (!prefersReducedMotion && !animationId && isVisible && !document.hidden) {
         animationId = requestAnimationFrame(animateDots);
       }
     }
@@ -257,6 +287,15 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopAnimation();
       else if (isVisible) startAnimation();
+    });
+
+    onMotionPreferenceChange((reduced) => {
+      if (reduced) {
+        stopAnimation();
+        dots.forEach(d => { d.el.style.transform = ''; });
+      } else {
+        startAnimation();
+      }
     });
   }
 
@@ -287,9 +326,12 @@
       const heroRect = hero.getBoundingClientRect();
       basePositions = floatItems.map(item => {
         const prevTransform = item.style.transform;
+        const prevAnimation = item.style.animation;
         item.style.transform = '';
+        item.style.animation = 'none';
         const r = item.getBoundingClientRect();
         item.style.transform = prevTransform;
+        item.style.animation = prevAnimation;
         return {
           x: r.left - heroRect.left + r.width / 2,
           y: r.top - heroRect.top + r.height / 2
@@ -401,7 +443,7 @@
     }
 
     function startLoop() {
-      if (!animId && isVisible && !document.hidden) {
+      if (!prefersReducedMotion && !animId && isVisible && !document.hidden) {
         animId = requestAnimationFrame(drawNetwork);
       }
     }
@@ -525,6 +567,16 @@
       if (document.hidden) stopLoop();
       else if (isVisible) startLoop();
     });
+
+    onMotionPreferenceChange((reduced) => {
+      if (reduced) {
+        stopLoop();
+        ctx.clearRect(0, 0, width, height);
+        floatItems.forEach(item => { item.style.transform = ''; });
+      } else {
+        startLoop();
+      }
+    });
   }
 
   // ── Closing Section Node & Edge Network ───────────────
@@ -554,9 +606,12 @@
       const closingRect = closing.getBoundingClientRect();
       basePositions = floatItems.map(item => {
         const prevTransform = item.style.transform;
+        const prevAnimation = item.style.animation;
         item.style.transform = '';
+        item.style.animation = 'none';
         const r = item.getBoundingClientRect();
         item.style.transform = prevTransform;
+        item.style.animation = prevAnimation;
         return {
           x: r.left - closingRect.left + r.width / 2,
           y: r.top - closingRect.top + r.height / 2
@@ -681,7 +736,7 @@
     }
 
     function startLoop() {
-      if (!animId && isVisible && !document.hidden) {
+      if (!prefersReducedMotion && !animId && isVisible && !document.hidden) {
         animId = requestAnimationFrame(drawNetwork);
       }
     }
@@ -820,6 +875,16 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopLoop();
       else if (isVisible) startLoop();
+    });
+
+    onMotionPreferenceChange((reduced) => {
+      if (reduced) {
+        stopLoop();
+        ctx.clearRect(0, 0, width, height);
+        floatItems.forEach(item => { item.style.transform = ''; });
+      } else {
+        startLoop();
+      }
     });
   }
 
@@ -1112,6 +1177,10 @@
 
     // Frame renderer for buttery-smooth fluid interpolation during scroll up and down
     function renderSmoothLine() {
+      if (prefersReducedMotion) {
+        currentDrawLength = targetDrawLength;
+      }
+
       const diff = targetDrawLength - currentDrawLength;
 
       if (Math.abs(diff) < 0.2) {
@@ -1180,8 +1249,10 @@
         const node = railNodes[i];
         if (node.getAttribute('data-section') === activeSectionId) {
           node.classList.add('is-active');
+          node.setAttribute('aria-current', 'location');
         } else {
           node.classList.remove('is-active');
+          node.removeAttribute('aria-current');
         }
       }
 
@@ -1192,19 +1263,15 @@
 
     // Floating rail navigation (side dots navigate to sections)
     railNodes.forEach(node => {
-      function handleRailAction(e) {
+      node.addEventListener('click', (e) => {
         const sectionId = node.getAttribute('data-section');
         const target = document.getElementById(sectionId);
         if (target) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      node.addEventListener('click', handleRailAction);
-      node.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          handleRailAction(e);
+          target.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
         }
       });
     });
@@ -1212,22 +1279,22 @@
     // In-page journey waypoint dots:
     // MUST NOT scroll to start of section on click!
     // Clicking/tapping toggles the cool hover message in-place without moving the viewport.
+    function closeWaypointMessages() {
+      waypoints.forEach(wp => {
+        wp.classList.remove('is-active');
+        wp.setAttribute('aria-expanded', 'false');
+      });
+    }
+
     waypoints.forEach(wp => {
-      function toggleWaypointMessage(e) {
+      wp.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const wasActive = wp.classList.contains('is-active');
-        // Dismiss other open waypoint messages
-        waypoints.forEach(other => other.classList.remove('is-active'));
+        closeWaypointMessages();
         if (!wasActive) {
           wp.classList.add('is-active');
-        }
-      }
-
-      wp.addEventListener('click', toggleWaypointMessage);
-      wp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          toggleWaypointMessage(e);
+          wp.setAttribute('aria-expanded', 'true');
         }
       });
     });
@@ -1235,7 +1302,7 @@
     // Close any active in-page waypoint message when clicking anywhere else
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.journey-waypoint')) {
-        waypoints.forEach(wp => wp.classList.remove('is-active'));
+        closeWaypointMessages();
       }
     });
 
@@ -1324,40 +1391,6 @@
     });
   }
 
-  // ── Idle Star Pulse ───────────────────────────────
-  function initIdlePulse() {
-    if (prefersReducedMotion) return;
-
-    const nodes = document.querySelectorAll('.journey-node');
-    let idleTimer;
-
-    function triggerPulse() {
-      const randomNode = nodes[Math.floor(Math.random() * nodes.length)];
-      if (randomNode) {
-        randomNode.style.transition = 'transform 1s ease, opacity 1s ease';
-        randomNode.style.transform = 'scale(2)';
-        randomNode.style.opacity = '0.9';
-        setTimeout(() => {
-          randomNode.style.transform = 'scale(1)';
-          randomNode.style.opacity = '0.5';
-        }, 1500);
-      }
-    }
-
-    let lastReset = 0;
-    function resetIdle() {
-      const now = Date.now();
-      if (now - lastReset < 200) return;
-      lastReset = now;
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(triggerPulse, 4000);
-    }
-
-    window.addEventListener('scroll', resetIdle, { passive: true });
-    window.addEventListener('mousemove', resetIdle, { passive: true });
-    resetIdle();
-  }
-
   // ── SVG Draw-line Animation Enhancement ───────────
   function initDrawLines() {
     const drawLines = document.querySelectorAll('.draw-line');
@@ -1367,6 +1400,14 @@
       line.style.strokeDasharray = length;
       line.style.strokeDashoffset = length;
     });
+
+    if (!('IntersectionObserver' in window)) {
+      drawLines.forEach(line => {
+        line.classList.add('is-drawn');
+        line.style.strokeDashoffset = '0';
+      });
+      return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1394,7 +1435,10 @@
   // ── Smooth Scroll Hint (hero prompt) ──────────────
   function initScrollHint() {
     const prompt = document.querySelector('.hero__scroll-prompt');
-    if (!prompt) return;
+    const hero = document.querySelector('.hero');
+    if (!prompt || !hero) return;
+
+    if (!('IntersectionObserver' in window)) return;
 
     const fadeObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1405,12 +1449,15 @@
       });
     }, { threshold: 0.5 });
 
-    fadeObserver.observe(document.querySelector('.hero'));
+    fadeObserver.observe(hero);
   }
 
   // ── Skill Cell Entrance Animation ─────────────────
   function initSkillCells() {
     const cells = document.querySelectorAll('.skill-cell');
+
+    // Leave the icons drawn when IntersectionObserver is unavailable
+    if (!('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, index) => {
@@ -1440,8 +1487,6 @@
 
   // ── Project Illustration Hover Breathing ──────────
   function initProjectBreathing() {
-    if (prefersReducedMotion) return;
-
     const cards = document.querySelectorAll('.project-card');
 
     cards.forEach(card => {
@@ -1449,12 +1494,13 @@
       if (!illu) return;
 
       card.addEventListener('mouseenter', () => {
+        if (prefersReducedMotion) return;
         illu.style.transition = 'transform 3s ease';
         illu.style.transform = 'scale(1.02)';
       });
 
       card.addEventListener('mouseleave', () => {
-        illu.style.transition = 'transform 2s ease';
+        illu.style.transition = prefersReducedMotion ? 'none' : 'transform 2s ease';
         illu.style.transform = 'scale(1)';
       });
     });
@@ -1517,14 +1563,14 @@
       }
 
       if (themeColorMeta) {
-        themeColorMeta.content = activeTheme === 'dark' ? '#141210' : '#F8F4F0';
+        themeColorMeta.content = activeTheme === 'dark' ? '#141210' : '#F7F5F0';
       }
 
       if (toggleBtn) {
         const isDark = activeTheme === 'dark';
-        const nextMode = isDark ? 'light' : 'dark';
-        toggleBtn.setAttribute('aria-label', `Switch to ${nextMode} theme`);
-        toggleBtn.setAttribute('title', `Switch to ${nextMode} theme`);
+        const nextMode = isDark ? 'day' : 'night';
+        toggleBtn.setAttribute('aria-label', `Switch to ${nextMode} mode`);
+        toggleBtn.setAttribute('title', `Switch to ${nextMode} mode`);
       }
 
       if (toggleLabel) {
@@ -1581,7 +1627,6 @@
     initHeroNetwork();
     initClosingNetwork();
     initJourneyLine();
-    initIdlePulse();
     initScrollHint();
     initSkillCells();
     initProjectBreathing();
@@ -1601,36 +1646,53 @@
     const openBtn = document.getElementById('resume-open-btn');
     const modal = document.getElementById('resume-modal');
     const closeBtn = document.getElementById('resume-modal-close');
-    const backdrop = document.getElementById('resume-modal-backdrop');
     const iframe = document.getElementById('resume-iframe');
-    if (!openBtn || !modal) return;
+    if (!openBtn || !modal || !closeBtn) return;
+
+    let previousOverflow = '';
 
     function openModal() {
-      modal.removeAttribute('hidden');
+      if (modal.open) return;
+
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+
       // Lazy-load the PDF only on first open
-      if (!iframe.src || iframe.src === window.location.href) {
+      if (iframe && !iframe.getAttribute('src')) {
         iframe.src = 'Mohamed%20Askar.pdf';
       }
+
+      previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       openBtn.setAttribute('aria-expanded', 'true');
       closeBtn.focus();
     }
 
-    function closeModal() {
-      modal.setAttribute('hidden', '');
-      document.body.style.overflow = '';
+    function restorePage() {
+      document.body.style.overflow = previousOverflow;
       openBtn.setAttribute('aria-expanded', 'false');
       openBtn.focus();
     }
 
+    function closeModal() {
+      if (typeof modal.close === 'function' && modal.open) {
+        modal.close();
+      } else {
+        modal.removeAttribute('open');
+        restorePage();
+      }
+    }
+
+    // Native dialog handles focus trapping, inert background, and Escape.
+    modal.addEventListener('close', restorePage);
     openBtn.addEventListener('click', openModal);
     closeBtn.addEventListener('click', closeModal);
-    backdrop.addEventListener('click', closeModal);
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
-        closeModal();
-      }
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
     });
   }
 
