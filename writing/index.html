@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing · Mohamed Askar</title>
+  <meta name="description" content="Essays and notes on forward deployed engineering by Mohamed Askar.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Writing · Mohamed Askar">
+  <meta property="og:description" content="Essays and notes on forward deployed engineering by Mohamed Askar.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Writing · Mohamed Askar">
+  <meta name="twitter:description" content="Essays and notes on forward deployed engineering by Mohamed Askar.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Writing by Mohamed Askar",
+      "description": "Essays and notes on forward deployed engineering by Mohamed Askar.",
+      "url": "https://askar-codes.vercel.app/writing/",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem",
+          "url": "https://askar-codes.vercel.app/writing/forward-deployed-engineer/",
+          "datePublished": "2026-10-20"
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261207">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="w-hero">
+      <p class="w-hero__eyebrow">dispatches from the line</p>
+      <h1 class="w-hero__title">writing</h1>
+      <p class="w-hero__intro">Essays and notes on forward deployed engineering. Written from the field, kept here first.</p>
+      <p class="w-hero__meta">1 piece · last updated 07 dec 2026</p>
+    </section>
+
+    <section class="w-section" aria-labelledby="section-fde">
+      <div class="w-section__head">
+        <span class="w-kicker">01 · forward deployed engineering</span>
+        <h2 class="w-section__title" id="section-fde">the field notes</h2>
+      </div>
+      <div class="w-list">
+        <a class="w-item" href="./forward-deployed-engineer/">
+          <div class="w-item__date">
+            <time datetime="2026-10-20">20 oct 2026</time>
+            <span class="w-badge">essay</span>
+          </div>
+          <div class="w-item__body">
+            <h3 class="w-item__title">Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem</h3>
+            <p class="w-item__desc">If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.</p>
+            <span class="w-item__meta">12 min read</span>
+          </div>
+          <span class="w-item__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>

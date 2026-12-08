@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem · Mohamed Askar</title>
+  <meta name="description" content="If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/forward-deployed-engineer/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem">
+  <meta property="og:description" content="If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/forward-deployed-engineer/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-10-20">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem">
+  <meta name="twitter:description" content="If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem",
+      "description": "If you keep seeing \"FDE\" on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.",
+      "datePublished": "2026-10-20",
+      "dateModified": "2026-10-20",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/forward-deployed-engineer/",
+      "url": "https://askar-codes.vercel.app/writing/forward-deployed-engineer/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["forward-deployed", "ai-engineering", "career"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261207">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">essay · forward deployed engineering</p>
+        <h1 class="post__title">Forward Deployed Engineer: The Software Job That Lives Inside the Customer's Problem</h1>
+        <p class="post__summary">If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-10-20">20 oct 2026</time></span>
+          <span>12 min read</span>
+          <span>forward deployed</span>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>Most software engineers build one product for thousands of customers. A Forward Deployed Engineer, or FDE, does the reverse. They take one customer, sit inside that customer's real mess of data, systems, and people, and write the code that makes the product actually work there.</p>
+        <p>The title started at Palantir. Today it shows up in job posts at OpenAI, Anthropic, Scale AI, Ramp, Google Cloud, Salesforce, and a long list of AI startups. a16z called it &quot;the hottest job in startups&quot; in June 2025, and The Pragmatic Engineer reported in May 2026 that demand was rising again.</p>
+        <p>If you keep seeing &quot;FDE&quot; on LinkedIn and want a clear picture of what it means, what the work looks like, and how people get hired, this is the full intro. Every claim below comes from a company's own careers pages, a real job post, or a credible industry write-up, all listed at the end.</p>
+
+        <h2>What an FDE is</h2>
+        <p>An FDE is a software engineer whose work is organized around one customer's problem instead of a general product roadmap.</p>
+        <p>Palantir, which created the role, puts it in one line on its careers page: a regular software engineer's focus is &quot;one capability, many customers,&quot; while a forward deployed engineer's focus is &quot;one customer, many capabilities.&quot;</p>
+        <p>A few things define the role across almost every company that hires for it:</p>
+        <ul>
+          <li>You write real code. Palantir's FDE posts ask for a &quot;strong coder&quot; in languages like Python, Java, C++, or TypeScript. OpenAI asks for people who &quot;write and review production-grade code across frontend and backend.&quot;</li>
+          <li>You embed with the customer. OpenAI says FDEs &quot;embed closely with customer teams, understand their needs, and guide adoption of what you build.&quot; Anthropic says its FDEs work &quot;within customer systems to build production applications with Claude models.&quot;</li>
+          <li>You own the outcome end to end. OpenAI lists &quot;discovery, technical scoping, system design, build, and production rollout&quot; as the FDE's job. Palantir compares the responsibilities to &quot;those of a startup CTO.&quot;</li>
+          <li>You feed what you learn back into the product. Anthropic asks FDEs to &quot;identify and codify repeatable deployment patterns and contribute insights back to our Product and Engineering teams.&quot; OpenAI wants &quot;field feedback that helps Research and Product understand where the models succeed and where they can improve.&quot;</li>
+        </ul>
+        <p>That last point is what separates an FDE from a pure consultant. The Pragmatic Engineer sums up the difference this way: FDEs work with customers and also contribute to the product their company sells.</p>
+
+        <h2>Where the role came from</h2>
+        <p>The role was created at Palantir in the early 2010s. Inside the company, forward deployed software engineers are called &quot;Deltas,&quot; and traditional product engineers are called &quot;Devs.&quot; Palantir's careers page explains the split: Devs sit in the Product Development org, while Deltas sit in Business Development, and &quot;their mandate is to achieve technical and operational outcomes for our customers.&quot;</p>
+        <p>According to The Pragmatic Engineer, Palantir had more FDEs than regular software engineers until around 2016. That year Palantir launched Foundry, its data platform for commercial and civil government customers, and many FDEs moved back into product work, bringing field experience into the core platform.</p>
+        <p>Palantir still treats the role as central. Its current FDE job post calls Forward Deployed Engineering &quot;a radical commitment to the outcome&quot; and &quot;Palantir's operating ethos,&quot; and describes FDEs working &quot;from hospital beds to factory floors.&quot;</p>
+        <p>The recent boom comes from AI. a16z's argument in &quot;Trading Margin for Moat&quot; is that complex AI products only work once someone does the hands-on integration inside each customer, and that companies willing to pay for that work early end up owning the workflows and the data. The same piece notes that model providers like OpenAI and Anthropic were hiring forward deployed engineers to win in the enterprise.</p>
+        <p>Where the title is used today:</p>
+        <ul>
+          <li>Palantir: Forward Deployed Software Engineer, the original version.</li>
+          <li>OpenAI: a Forward Deployed Engineering team with roles in cities including San Francisco, New York, Seattle, London, Paris, Munich, Zurich, Tokyo, Seoul, Singapore, and Sydney, plus industry tracks for healthcare, legal, and financial services.</li>
+          <li>Anthropic: FDEs on its Applied AI team, with posts in the US, Munich, Paris, and Tokyo.</li>
+          <li>Scale AI: forward deployed roles for Gen AI and for public sector customers.</li>
+          <li>Ramp: a &quot;Core FDE org&quot; described as &quot;an agent-first, high-pace, customer-facing engineering team.&quot;</li>
+          <li>Google Cloud and Salesforce: both covered by The Pragmatic Engineer as hiring FDEs, with Salesforce's role focused on Agentforce.</li>
+        </ul>
+
+        <h2>FDE vs software engineer vs solutions engineer</h2>
+        <p>These titles overlap, so it helps to see them side by side. This table is built from how Palantir, OpenAI, and The Pragmatic Engineer describe each role.</p>
+        <div class="table-scroll" role="region" aria-label="Comparison of software engineer, forward deployed engineer, and solutions engineer roles" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Attribute</span></th>
+                <th scope="col">Software engineer</th>
+                <th scope="col">Forward deployed engineer</th>
+                <th scope="col">Solutions engineer / architect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Main focus</th>
+                <td>One capability for many customers</td>
+                <td>Many capabilities for one customer</td>
+                <td>Helping customers evaluate and adopt the product</td>
+              </tr>
+              <tr>
+                <th scope="row">Writes production code</th>
+                <td>Yes, in the core product</td>
+                <td>Yes, often on customer infrastructure</td>
+                <td>Rarely, mostly prototypes and proofs of concept</td>
+              </tr>
+              <tr>
+                <th scope="row">Customer contact</th>
+                <td>Low</td>
+                <td>High, often on site</td>
+                <td>High</td>
+              </tr>
+              <tr>
+                <th scope="row">Feeds back into product</th>
+                <td>Owns the product</td>
+                <td>Yes, through field feedback and some core fixes</td>
+                <td>Sometimes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The solutions architect comparison comes straight from OpenAI. Colin Jarvis, Head of FDE at OpenAI, told The Pragmatic Engineer that solutions architects are more advisory: they &quot;rarely write code on customers' infrastructure&quot; and usually build MVPs or proofs of concept with anonymized or offline data. FDEs write code directly on customer infrastructure, using customer tooling, and work with more ambiguity.</p>
+        <p>One honest caveat. In May 2026 The Pragmatic Engineer argued that some newer FDE jobs, especially those in separate deployment companies set up around the big AI labs, are drifting toward something close to an AI focused solutions architect or consultant. Read each job post carefully. The title means different things at different companies.</p>
+
+        <h2>A day in the life</h2>
+        <p>There is no fixed routine, and the people who do the job say so. In a 2019 Palantir account quoted by The Pragmatic Engineer, one FDE in Abu Dhabi said most weeks he spent &quot;a couple of days working at the customer premises,&quot; split between stakeholder meetings and &quot;monitoring, debugging, deploying, or configuring our software for that customer.&quot; Back in the office he wrote smaller code changes, reviewed pull requests, and planned customer solutions. An FDE in São Paulo said her &quot;day-to-day changes month-to-month&quot;: some weeks felt like normal software engineering, others were mostly scoping with a client or working with users.</p>
+        <p>The Pragmatic Engineer breaks a typical Palantir FDE week into three buckets:</p>
+        <ol>
+          <li>Project work for the customer, which is the main focus.</li>
+          <li>Improving the platform when it gets in the way, such as configuring new data models or committing fixes.</li>
+          <li>Internal work: standups, meetings, and shared projects.</li>
+        </ol>
+        <p>OpenAI's FDE team runs customer projects in three phases, as described by Colin Jarvis:</p>
+        <ol>
+          <li>Early scoping. A couple of days on site. Sit with users, map their processes, find the biggest value areas, prototype with synthetic data, and prioritize ideas.</li>
+          <li>Validation. Confirm that the scoped problem is really the most valuable one, then build evals with user input and labeling, and improve the system against those evals.</li>
+          <li>Delivery. On site a few days per week, getting data from the customer, building the solution, and demoing the smallest end-to-end version that works.</li>
+        </ol>
+        <p>Jarvis explained why validation comes before delivery: &quot;often what the customer describes in scoping doesn't match the data/system reality on the ground.&quot;</p>
+        <p>Travel is part of the deal. Palantir's FDE posts mention travel of up to 25%. Anthropic's posts list an estimated 25% for its US roles and 25 to 50% for some roles abroad, such as Munich and Tokyo. OpenAI's posts say travel of up to 50% is required.</p>
+
+        <h2>Technical skills</h2>
+        <p>Here is what real FDE job posts actually ask for.</p>
+        <p><strong>Strong general engineering.</strong> Palantir wants a &quot;strong engineering background&quot; and a &quot;highly analytical approach&quot; to problems involving &quot;data structures, storage systems, cloud infrastructure, front-end frameworks, and other technical tools.&quot; OpenAI wants full-stack production code in &quot;Python, JavaScript, or comparable stacks.&quot;</p>
+        <p><strong>Data work at scale.</strong> Palantir's posts repeatedly mention wrangling &quot;massive-scale data&quot; and data &quot;at a scale that breaks assumptions.&quot; In practice, much of the job is getting messy enterprise data into a usable shape.</p>
+        <p><strong>Building with LLMs and agents.</strong> This is now the biggest differentiator at AI companies.</p>
+        <ul>
+          <li>Anthropic asks for &quot;production experience with LLMs including advanced prompt engineering, agent development, evaluation frameworks, and deployment at scale,&quot; and expects FDEs to deliver &quot;MCP servers, sub-agents, and agent skills.&quot;</li>
+          <li>OpenAI asks for people who &quot;have built or deployed systems powered by LLMs or generative models and understand how model behaviour affects product experience.&quot;</li>
+          <li>Ramp asks for &quot;extensive experience building with and for agents.&quot;</li>
+        </ul>
+        <p><strong>Evals.</strong> OpenAI measures FDE success partly through &quot;eval-driven feedback that changes product and model roadmaps,&quot; and its project process is built around writing evals and improving against them. If you only learn one new skill for this role, learn how to build a good eval set for a real task.</p>
+        <p><strong>Integration and debugging.</strong> The Google Cloud FDE post quoted by The Pragmatic Engineer lists &quot;integration complexities, data readiness issues, and state-management challenges&quot; as the blockers you are hired to remove.</p>
+
+        <h2>Customer-facing skills</h2>
+        <p>The technical bar is high, but the customer side is what makes the role different.</p>
+        <p><strong>Discovery.</strong> Anthropic asks for &quot;strong communication skills to conduct discovery with customers.&quot; Palantir projects often start with an open question like &quot;Why are we delaying so many flights?&quot; Your first job is to turn that into a problem you can actually solve.</p>
+        <p><strong>Talking to every level.</strong> Palantir wants FDEs to &quot;own relationships with stakeholders from the users in the weeds to the executives making the calls.&quot; OpenAI wants people who &quot;communicate clearly with engineers, product teams, and customer stakeholders.&quot;</p>
+        <p><strong>Scoping and trade-offs.</strong> OpenAI lists &quot;scope work, sequence delivery, and remove blockers early&quot; and &quot;make trade-offs between scope, speed, and quality&quot; as core duties.</p>
+        <p><strong>Working in ambiguity.</strong> Anthropic wants &quot;high agency with an ability to navigate ambiguity present in complex organizations.&quot; OpenAI wants people who &quot;spot risks early&quot; and &quot;model calm and judgment when the stakes are high.&quot;</p>
+        <p><strong>Saying no.</strong> A Palantir FDE quoted by The Pragmatic Engineer said they limit meetings by asking, &quot;does this discussion have to be a meeting, and do I have to be there?&quot; Protecting build time is a real skill in a role where everyone wants your attention.</p>
+        <p><strong>Supporting the sale.</strong> At several companies FDEs help win deals. Ramp's post asks FDEs to &quot;collaborate closely with Sales, Solutions, Customer Success, and Account Management to close deals, activate customers, and expand the value Ramp provides over time.&quot;</p>
+
+        <h2>How to get into the role</h2>
+        <p>Backgrounds that get hired. Requirements vary a lot by company:</p>
+        <ul>
+          <li>Palantir's FDE posts ask for &quot;1+ years of relevant, post-college work experience,&quot; and Palantir also runs new grad and internship programs for its forward deployed track.</li>
+          <li>Ramp prefers 3+ years of software engineering experience for its Forward Deployed role.</li>
+          <li>Anthropic asks for 4+ years &quot;in a technical, customer facing role such as Forward Deployed Engineer, or as a Software Engineer with consulting experience,&quot; and adds: &quot;Former technical founders are also encouraged to apply.&quot;</li>
+          <li>OpenAI asks for 5+ years of engineering or technical deployment experience &quot;that includes customer-facing work.&quot;</li>
+        </ul>
+        <p>Box CEO Aaron Levie, quoted by The Pragmatic Engineer, described the mix as deep technical skills, problem solving, systems thinking, strong business sense, and being &quot;very deep in AI agents,&quot; including &quot;coding agents, MCP, CLIs, Skills.&quot;</p>
+        <p><strong>Build a portfolio of real deployments.</strong> Job posts reward shipped work for real users more than side projects. OpenAI wants people who &quot;have scoped and delivered complex systems in fast-moving or ambiguous environments.&quot; Ramp says it cares &quot;less about where you trained and more about what you've built.&quot; The strongest evidence you can show is a system you built for a real, non-technical user, with a clear before and after. Palantir's own interview advice points the same way: &quot;Build an app that solves a problem in your personal life,&quot; or &quot;find a public dataset, and think of something interesting to do with it.&quot;</p>
+        <p><strong>The interview loop.</strong> Palantir is the company that has published the most about its process. Its students page says the interview process &quot;varies based on the role,&quot; FDSE or Software Engineer. Palantir's best known round is decomposition, where you get an open-ended, real-world problem and break it into a workable plan. Its careers guide on open-ended questions says to &quot;articulate the alternatives and trade-offs,&quot; be &quot;pragmatic enough to be able to arrive at some concrete approach,&quot; and &quot;deliver a functioning idea first, then expand it afterwards.&quot;</p>
+        <p>Other companies vary. The Pragmatic Engineer reported in May 2026 that Google had shortened its FDE hiring process from 4 to 6 interviews over several weeks to as few as two interviews in two days. Since loops change often, treat any single public account as an example, not a template.</p>
+        <p><strong>Pay.</strong> Some job posts publish ranges. OpenAI's San Francisco FDE post lists $185K to $300K plus equity. Ramp's Forward Deployed Software Engineer post lists $189K to $330K plus equity. These are US ranges from specific posts and will not match every company or country.</p>
+
+        <h2>Is it for you</h2>
+        <p>The role fits you if you enjoy the whole loop: sitting with a user, finding the real problem, shipping a fix, and watching it get used. It also fits if you like breadth. Palantir says FDEs &quot;learn new technologies and languages,&quot; and its own FDEs describe working across very different industries.</p>
+        <p>It may not fit if you want long, quiet stretches to build well engineered greenfield systems with other engineers. The Pragmatic Engineer said exactly that in May 2026, warning that the role suits people who &quot;enjoy shipping end-to-end&quot; and &quot;can work well with ambiguity,&quot; and may disappoint people who prefer longer projects. The same piece suggested that experienced developers who love building products may find some FDE jobs feel close to consulting.</p>
+        <p>Ask these questions before you take an FDE offer:</p>
+        <ul>
+          <li>Do FDEs here contribute to the core product, or only to customer projects?</li>
+          <li>How much travel is expected in practice?</li>
+          <li>Is the role inside the product company or a separate deployment company?</li>
+          <li>How is success measured: adoption, revenue, or something else?</li>
+        </ul>
+
+        <h2>Takeaway</h2>
+        <p>The FDE role exists because good software, and especially good AI, does not deploy itself inside a hospital, a bank, or a factory. Someone has to show up, learn the domain, wrangle the data, write the code, and stay until it works.</p>
+        <p>Palantir built the role around that idea. OpenAI, Anthropic, Scale AI, Ramp, and Google Cloud are now hiring for it at scale. If you are a software engineer who likes real users, messy problems, and visible outcomes, it is one of the most direct ways to use everything you know. If you want to start preparing, build one real system for one real user, measure whether it helped, and be ready to explain every trade-off you made.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.palantir.com/careers/students/">https://www.palantir.com/careers/students/</a></li>
+          <li><a href="https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/">https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/</a></li>
+          <li><a href="https://jobs.lever.co/palantir/5168e8fd-fec1-4fea-b7a1-81bdaea65850">https://jobs.lever.co/palantir/5168e8fd-fec1-4fea-b7a1-81bdaea65850</a></li>
+          <li><a href="https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0">https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0</a></li>
+          <li><a href="https://jobs.lever.co/palantir/98b81271-9e15-40b7-8dce-0c62f24702f9">https://jobs.lever.co/palantir/98b81271-9e15-40b7-8dce-0c62f24702f9</a></li>
+          <li><a href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/">https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/</a></li>
+          <li><a href="https://jobs.ashbyhq.com/openai/967f94aa-1706-4dba-ac89-bfbc2c38b688">https://jobs.ashbyhq.com/openai/967f94aa-1706-4dba-ac89-bfbc2c38b688</a></li>
+          <li><a href="https://fdetimes.net/en/companies/openai/">https://fdetimes.net/en/companies/openai/</a></li>
+          <li><a href="https://job-boards.greenhouse.io/anthropic/jobs/5302966008">https://job-boards.greenhouse.io/anthropic/jobs/5302966008</a></li>
+          <li><a href="https://job-boards.greenhouse.io/anthropic/jobs/5391016008">https://job-boards.greenhouse.io/anthropic/jobs/5391016008</a></li>
+          <li><a href="http://job-boards.greenhouse.io/anthropic/jobs/5115327008">http://job-boards.greenhouse.io/anthropic/jobs/5115327008</a></li>
+          <li><a href="https://scale.com/careers/4549048005">https://scale.com/careers/4549048005</a></li>
+          <li><a href="https://scale.com/careers/4481921005">https://scale.com/careers/4481921005</a></li>
+          <li><a href="https://jobs.ashbyhq.com/ramp/9916e9da-7491-4c99-afd1-e4b8158fa58b">https://jobs.ashbyhq.com/ramp/9916e9da-7491-4c99-afd1-e4b8158fa58b</a></li>
+          <li><a href="https://a16z.com/services-led-growth/">https://a16z.com/services-led-growth/</a></li>
+          <li><a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers</a></li>
+          <li><a href="https://blog.pragmaticengineer.com/the-pulse-forward-deployed-engineering-heats-up-again/">https://blog.pragmaticengineer.com/the-pulse-forward-deployed-engineering-heats-up-again/</a></li>
+        </ul>
+        <p>Note: AI Assistance is used to compile this study</p>
+        <p>Thanks</p>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/">← all writing</a>
+        <a href="https://x.com/askarthemass/status/2112479341019848948" target="_blank" rel="noopener">discuss on X <span aria-hidden="true">↗</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>

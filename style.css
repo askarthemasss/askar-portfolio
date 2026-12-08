@@ -235,6 +235,45 @@ section,
 }
 
 /* ── Celestial Theme Switcher ────────────────────────── */
+/* Writing entry point — a quiet corner link to the archive */
+.writing-corner {
+  position: fixed;
+  top: clamp(16px, 2.5vw, 24px);
+  left: clamp(16px, 3vw, 28px);
+  z-index: 1001;
+  padding: 0.3rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: var(--warm-grey-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.writing-corner:hover {
+  color: var(--terracotta-text);
+  border-bottom-color: var(--gold-dim);
+}
+
+.writing-corner:focus-visible {
+  outline: 2px solid var(--terracotta-text);
+  outline-offset: 3px;
+}
+
+.writing-corner span {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 480px) {
+  .writing-corner {
+    font-size: 0.82rem;
+  }
+}
+
 .theme-switch {
   position: fixed;
   top: clamp(16px, 2.5vw, 24px);
@@ -2461,6 +2500,13 @@ svg text[fill="#8A8580" i] {
 
 .learning__more-link:hover .cta-arrow {
   transform: translate(2px, -2px);
+}
+
+.learning__col-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
 }
 
 /* ═══════════════════════════════════════════════════════
