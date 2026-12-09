@@ -409,6 +409,8 @@ body {
 .prose img {
   max-width: 100%;
   height: auto;
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
 }
 
 .prose .sources {
