@@ -142,68 +142,53 @@ body {
   color: var(--warm-grey-text);
 }
 
-/* ── Archive sections ──────────────────────────────── */
+/* ── Archive grid ──────────────────────────────────── */
 .w-section {
   width: 100%;
   max-width: var(--w-max);
   margin: 0 auto;
-  padding: 0 var(--side-pad) clamp(2.2rem, 4.5vw, 3.4rem);
+  padding: 0 var(--side-pad) clamp(3rem, 7vw, 5rem);
 }
 
-.w-section__head {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(0.8rem, 2vw, 1.4rem);
-  padding: 0.85rem 0;
-  margin-bottom: 0.25rem;
-  border-top: 1px solid var(--gold-dim);
+.w-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.35rem);
 }
 
-.w-kicker {
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--terracotta-text);
-  white-space: nowrap;
-}
-
-.w-section__title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.18rem;
-  line-height: 1.2;
-  color: var(--soft-black);
-}
-
-.w-list {
+.w-card {
   display: flex;
   flex-direction: column;
-}
-
-.w-item {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 24px;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  align-items: start;
-  padding: clamp(1.3rem, 2.8vw, 1.9rem) 0;
-  border-bottom: 1px solid rgba(196, 149, 106, 0.14);
+  padding: clamp(1.25rem, 2.4vw, 1.7rem);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--card-glass);
   color: inherit;
   text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--ease-out),
+              border-color 0.25s var(--ease-out),
+              background 0.25s var(--ease-out),
+              box-shadow 0.25s var(--ease-out);
 }
 
-.w-item__date {
+.w-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--terracotta);
+  background: var(--card-glass-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.w-card__top {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding-top: 0.38rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--warm-grey-text);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 2vw, 1.4rem);
 }
 
 .w-badge {
-  align-self: flex-start;
   padding: 0.16rem 0.45rem;
   border: 1px solid var(--gold-dim);
   border-radius: 999px;
@@ -213,44 +198,45 @@ body {
   color: var(--terracotta-text);
 }
 
-.w-item__title {
-  margin-bottom: 0.45rem;
+.w-card__arrow {
+  font-size: 0.95rem;
+  color: var(--light-grey);
+  transition: transform 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+.w-card__title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.32rem, 2.3vw, 1.72rem);
-  line-height: 1.2;
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
+  line-height: 1.22;
   color: var(--charcoal);
   transition: color 0.25s var(--ease-out);
 }
 
-.w-item__desc {
-  max-width: 44rem;
+.w-card__desc {
+  margin-top: 0.65rem;
   font-size: 0.84rem;
   line-height: 1.68;
   color: var(--warm-grey-text);
 }
 
-.w-item__meta {
-  display: inline-block;
-  margin-top: 0.7rem;
+.w-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--warm-grey-text);
 }
 
-.w-item__arrow {
-  padding-top: 0.55rem;
-  font-size: 0.95rem;
-  color: var(--light-grey);
-  transition: transform 0.25s var(--ease-out), color 0.25s var(--ease-out);
-}
-
-.w-item:hover .w-item__title {
+.w-card:hover .w-card__title {
   color: var(--terracotta-text);
 }
 
-.w-item:hover .w-item__arrow {
+.w-card:hover .w-card__arrow {
   transform: translateX(4px);
   color: var(--terracotta-text);
 }
@@ -610,26 +596,8 @@ body {
 
 /* ── Responsive ────────────────────────────────────── */
 @media (max-width: 720px) {
-  .w-item {
-    grid-template-columns: minmax(0, 1fr) 20px;
-    gap: 0.55rem 1rem;
-  }
-
-  .w-item__date {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.7rem;
-    padding-top: 0;
-  }
-
-  .w-item__body {
-    grid-column: 1;
-  }
-
-  .w-item__arrow {
-    grid-column: 2;
-    grid-row: 2;
+  .w-grid {
+    grid-template-columns: 1fr;
   }
 
   .post-nav {
@@ -655,9 +623,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .w-item,
-  .w-item__title,
-  .w-item__arrow,
+  .w-card,
+  .w-card__title,
+  .w-card__arrow,
   .w-nav a,
   .w-footer a,
   .post-nav__title {
