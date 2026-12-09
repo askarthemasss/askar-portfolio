@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL and Data Pipelines: Getting Customer Data Into Shape · Mohamed Askar</title>
+  <meta name="description" content="An FDE's model is only as good as the table it reads. Constraints, idempotent upserts, watermarks and validation queries turn a fragile export into a pipeline you can rerun at any time without fear.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/sql-and-data-pipelines/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="SQL and Data Pipelines: Getting Customer Data Into Shape">
+  <meta property="og:description" content="An FDE's model is only as good as the table it reads. Constraints, idempotent upserts, watermarks and validation queries turn a fragile export into a pipeline you can rerun at any time without fear.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/sql-and-data-pipelines/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-10-21">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="SQL and Data Pipelines: Getting Customer Data Into Shape">
+  <meta name="twitter:description" content="An FDE's model is only as good as the table it reads. Constraints, idempotent upserts, watermarks and validation queries turn a fragile export into a pipeline you can rerun at any time without fear.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "SQL and Data Pipelines: Getting Customer Data Into Shape",
+      "description": "An FDE's model is only as good as the table it reads. Constraints, idempotent upserts, watermarks and validation queries turn a fragile export into a pipeline you can rerun at any time without fear.",
+      "datePublished": "2026-10-21",
+      "dateModified": "2026-10-21",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/sql-and-data-pipelines/",
+      "url": "https://askar-codes.vercel.app/writing/sql-and-data-pipelines/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["forward-deployed", "sql", "data-pipelines"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261210">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">essay · forward deployed engineering</p>
+        <h1 class="post__title">SQL and Data Pipelines: Getting Customer Data Into Shape</h1>
+        <p class="post__summary">This part covers the SQL an FDE uses every week and the shape of a pipeline that can run every hour without breaking: a schema with constraints, idempotent upserts, incremental sync with a watermark, validation checks, and window functions for reporting.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-10-21">21 oct 2026</time></span>
+          <span>5 min read</span>
+          <span>forward deployed</span>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>Part 2 of the FDE skills series.</p>
+        <p>In Part 1 we validated messy rows in Python. Now they need a home.</p>
+        <p>Every AI deployment ends up depending on data that lives in a customer database. OpenAI's Forward Deployed Software Engineer post lists &quot;experience with relational databases like Postgres/MySQL.&quot; Decagon wants engineers who can build integrations with &quot;data pipelines, CRMs, ticketing systems.&quot; Ramp's AI Solutions post asks for comfort &quot;across APIs, integrations, data pipelines, customer systems, and cloud infrastructure.&quot; Palantir's Forward Deployed AI Engineer post talks about &quot;data processing pipelines.&quot;</p>
+        <p>The model is the exciting part. The pipeline is what decides whether its answers are right.</p>
+        <p>This part covers the SQL an FDE uses every week and the shape of a pipeline that can run every hour without breaking: a schema with constraints, idempotent upserts, incremental sync with a watermark, validation checks, and window functions for reporting.</p>
+        <p>All code runs with Python's built in sqlite3 module (SQLite 3.46 on my box), so you need nothing installed. Every SQL statement here also works on Postgres, which is what you will usually meet at a customer.</p>
+
+        <img src="./img/pipeline-shape.png" alt="Diagram of a customer data pipeline: customer source system, extract since watermark, transform and validate, upsert into table, report, with INSERT ... ON CONFLICT (id) DO UPDATE marked safe to re-run." width="1200" height="675" loading="lazy">
+
+        <h2>Start with a schema that says no</h2>
+        <p>The cheapest data quality tool is a constraint. If the database refuses bad data, every downstream consumer is protected, including the model.</p>
+        <pre><code class="language-sql">CREATE TABLE IF NOT EXISTS tickets (
+    id          INTEGER PRIMARY KEY,
+    customer    TEXT    NOT NULL,
+    priority    TEXT    NOT NULL CHECK (priority IN ('low', 'medium', 'high')),
+    status      TEXT    NOT NULL,
+    updated_at  TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sync_state (
+    source      TEXT PRIMARY KEY,
+    watermark   TEXT NOT NULL
+);</code></pre>
+        <ul>
+          <li>NOT NULL and CHECK encode the same business rules as the Pydantic model from Part 1. Defense in depth: the script can have a bug, the table still says no.</li>
+          <li>sync_state stores how far each source has been synced. That single row is what makes the pipeline incremental.</li>
+          <li>Timestamps are ISO 8601 text here because SQLite has no native timestamp type. On Postgres you would use timestamptz.</li>
+        </ul>
+
+        <h2>Idempotent loads with upsert</h2>
+        <p>A pipeline will run twice. A cron overlaps, someone reruns it by hand, a retry fires after a timeout. If running it twice creates duplicates, you will spend a week cleaning up.</p>
+        <p>The fix is an upsert keyed on the source system's ID. Both SQLite and Postgres support INSERT ... ON CONFLICT ... DO UPDATE.</p>
+        <pre><code class="language-python">UPSERT = """
+INSERT INTO tickets (id, customer, priority, status, updated_at)
+VALUES (:id, :customer, :priority, :status, :updated_at)
+ON CONFLICT (id) DO UPDATE SET
+    customer   = excluded.customer,
+    priority   = excluded.priority,
+    status     = excluded.status,
+    updated_at = excluded.updated_at
+WHERE excluded.updated_at &gt; tickets.updated_at
+"""</code></pre>
+        <p>Two details matter:</p>
+        <ul>
+          <li>excluded refers to the row you tried to insert. It is the same keyword in SQLite and Postgres.</li>
+          <li>The WHERE excluded.updated_at &gt; tickets.updated_at clause means an older copy of a record can never overwrite a newer one, even if batches arrive out of order.</li>
+        </ul>
+
+        <h2>Incremental sync with a watermark</h2>
+        <p>Pulling the full table every hour works until the table has ten million rows. The standard pattern is a watermark: remember the latest updated_at you have seen, and ask the source only for rows changed after it.</p>
+        <pre><code class="language-python">def sync(conn: sqlite3.Connection, source: str = "crm") -&gt; int:
+    row = conn.execute("SELECT watermark FROM sync_state WHERE source = ?", (source,)).fetchone()
+    since = row[0] if row else "1970-01-01T00:00:00"
+    rows = extract(since)
+    if not rows:
+        return 0
+    with conn:  # one transaction: rows and watermark move together or not at all
+        conn.executemany(UPSERT, rows)
+        new_mark = max(r["updated_at"] for r in rows)
+        conn.execute(
+            "INSERT INTO sync_state (source, watermark) VALUES (?, ?) "
+            "ON CONFLICT (source) DO UPDATE SET watermark = excluded.watermark",
+            (source, new_mark),
+        )
+    return len(rows)</code></pre>
+        <p>The with conn: block is the most important line. The rows and the new watermark are committed in one transaction. If the load fails halfway, the watermark does not move, and the next run picks up the same rows. Combined with the idempotent upsert, that makes reruns safe.</p>
+        <p>Running three syncs against the fake source in <code>pipeline.py</code>:</p>
+        <pre><code class="language-plaintext">first sync: 3
+second sync (nothing new): 0
+third sync (one update): 1</code></pre>
+
+        <img src="./img/incremental-watermark.png" alt="Diagram of incremental loads: run 1 pulls records r5 to r7 past the watermark, and run 2 moves the watermark forward to pull r8 to r10." width="1200" height="675" loading="lazy">
+
+        <h2>Validate after every load</h2>
+        <p>Constraints catch bad rows. They do not catch bad batches: a day with zero records, a customer with ten times the usual volume, a column that is suddenly always blank.</p>
+        <p>Write a few checks that run after each sync and fail loudly:</p>
+        <pre><code class="language-sql">SELECT COUNT(*) FROM tickets WHERE TRIM(customer) = '';
+
+SELECT customer, COUNT(*)
+FROM tickets
+GROUP BY customer
+HAVING COUNT(*) &gt; 100;</code></pre>
+        <p>Start with three or four checks the customer actually cares about. In <code>pipeline.py</code> they live in a validate() function that returns a list of problems, so a scheduler can alert when the list is not empty.</p>
+
+        <img src="./img/window-functions.png" alt="Table showing window functions ranking and counting tickets per customer: acme has three open tickets ranked 1 to 3, globex has two, and initech has two." width="1200" height="675" loading="lazy">
+
+        <h2>Window functions for the questions people actually ask</h2>
+        <p>Customers ask things like &quot;what is the latest open ticket for each account&quot; or &quot;how many open tickets does each customer have.&quot; Without window functions you write subqueries. With them it is one pass.</p>
+        <pre><code class="language-python">REPORT = """
+SELECT customer,
+       id,
+       priority,
+       updated_at,
+       ROW_NUMBER() OVER (PARTITION BY customer ORDER BY updated_at DESC) AS recency_rank,
+       COUNT(*)     OVER (PARTITION BY customer)                         AS open_for_customer
+FROM tickets
+WHERE status = 'open'
+ORDER BY customer, recency_rank
+"""</code></pre>
+        <p>Output after the third sync, where ticket 2 was closed:</p>
+        <pre><code class="language-plaintext">('Acme', 3, 'medium', '2026-10-02T08:00:00', 1, 2)
+('Acme', 1, 'high', '2026-10-01T09:00:00', 2, 2)</code></pre>
+        <p>ROW_NUMBER() ranks rows inside each customer. COUNT(*) OVER adds a per customer total without collapsing the rows. Filter on recency_rank = 1 in an outer query and you have the latest ticket per customer. This is also exactly the query you run to build fresh context for a RAG system in Part 7.</p>
+
+        <h2>Case study</h2>
+        <p>This is an illustrative scenario, not a real customer story.</p>
+        <p>An insurance company wants an LLM assistant that summarizes a claim's history for adjusters. Claims live in a Postgres database fed by a nightly batch from a mainframe.</p>
+        <p>The FDE's first version reads the claims table directly. In week two, adjusters report summaries that mention payments that were reversed. The cause: the nightly batch inserts a reversal as a new row instead of updating the original, and the assistant sees both.</p>
+        <p>The FDE builds a small pipeline into a separate schema the team owns. It upserts claims by claim ID, applies reversals, records a watermark, and runs four validation checks after each load, including &quot;no claim with a negative total.&quot; The assistant now reads from that clean table.</p>
+        <p>The fix was SQL, not prompt engineering. The adjusters only noticed that the summaries stopped being wrong.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li>Plain INSERT in a pipeline that can run twice.</li>
+          <li>Moving the watermark in a separate transaction from the data.</li>
+          <li>Using the time the pipeline ran as the watermark instead of the source's own updated_at.</li>
+          <li>Writing into the customer's production tables instead of a schema you own.</li>
+          <li>Validating rows but never validating batch volume.</li>
+          <li>Pulling SELECT * on huge tables when you need four columns.</li>
+        </ul>
+
+        <h2>Best practices</h2>
+        <ol>
+          <li>Put business rules in constraints as well as in code.</li>
+          <li>Upsert on the source system's primary key, and guard against stale overwrites.</li>
+          <li>Commit data and watermark in one transaction.</li>
+          <li>Keep pipeline tables in their own schema with read only access to the source.</li>
+          <li>Run a short list of validation queries after every load and alert on failures.</li>
+          <li>Learn window functions. They replace most of the reporting subqueries you would otherwise write.</li>
+        </ol>
+
+        <h2>Takeaway</h2>
+        <p>An FDE's model is only as good as the table it reads. Constraints, idempotent upserts, watermarks and validation queries turn a fragile export into a pipeline you can rerun at any time without fear.</p>
+        <p>Next in the series: Part 3, FastAPI, where this data gets an API the customer's systems can call.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://jobs.ashbyhq.com/openai/00207abc-49b7-465c-a219-f7c1140f8047">https://jobs.ashbyhq.com/openai/00207abc-49b7-465c-a219-f7c1140f8047</a></li>
+          <li><a href="https://jobs.ashbyhq.com/decagon/8c40fb7a-5f25-4112-a1df-f1c22b81042c">https://jobs.ashbyhq.com/decagon/8c40fb7a-5f25-4112-a1df-f1c22b81042c</a></li>
+          <li><a href="https://jobs.ashbyhq.com/ramp/b614563f-3ce6-4dca-b5ba-0e5a6c8bda27">https://jobs.ashbyhq.com/ramp/b614563f-3ce6-4dca-b5ba-0e5a6c8bda27</a></li>
+          <li><a href="https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488">https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488</a></li>
+          <li><a href="https://www.sqlite.org/lang_upsert.html">https://www.sqlite.org/lang_upsert.html</a></li>
+          <li><a href="https://www.postgresql.org/docs/current/sql-insert.html">https://www.postgresql.org/docs/current/sql-insert.html</a></li>
+          <li><a href="https://www.sqlite.org/windowfunctions.html">https://www.sqlite.org/windowfunctions.html</a></li>
+          <li><a href="https://docs.python.org/3/library/sqlite3.html">https://docs.python.org/3/library/sqlite3.html</a></li>
+        </ul>
+        <p>Note: AI Assistance is used to compile this study</p>
+        <p>Thanks</p>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/">← all writing</a>
+        <a href="https://x.com/askarthemass/article/2112882352502546514" target="_blank" rel="noopener">read on X <span aria-hidden="true">↗</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
