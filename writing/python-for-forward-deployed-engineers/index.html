@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python for FDEs: The Glue Language of Every Deployment · Mohamed Askar</title>
+  <meta name="description" content="The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/python-for-forward-deployed-engineers/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Python for FDEs: The Glue Language of Every Deployment">
+  <meta property="og:description" content="The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/python-for-forward-deployed-engineers/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-10-21">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Python for FDEs: The Glue Language of Every Deployment">
+  <meta name="twitter:description" content="The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Python for FDEs: The Glue Language of Every Deployment",
+      "description": "The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.",
+      "datePublished": "2026-10-21",
+      "dateModified": "2026-10-21",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/python-for-forward-deployed-engineers/",
+      "url": "https://askar-codes.vercel.app/writing/python-for-forward-deployed-engineers/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["forward-deployed", "python", "systems"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261209">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">essay · forward deployed engineering</p>
+        <h1 class="post__title">Python for FDEs: The Glue Language of Every Deployment</h1>
+        <p class="post__summary">The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-10-21">21 oct 2026</time></span>
+          <span>6 min read</span>
+          <span>forward deployed</span>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>Part 1 of the FDE skills series.</p>
+        <p>Every Forward Deployed Engineer post I read this week names Python first.</p>
+        <p>Anthropic asks for &quot;proficiency in Python.&quot; OpenAI wants production code &quot;using Python, JavaScript, or comparable stacks.&quot; Cursor, Scale AI and Palantir say the same thing in their own words.</p>
+        <p>That is not because FDEs write machine learning research code all day. It is because Python is the glue. You use it to pull data out of a customer system, clean it, call a model, and push the result somewhere useful. Usually on day three of an engagement, usually against a deadline.</p>
+        <p>This part is not a Python tutorial. It covers the four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.</p>
+        <p>Every example below was run on Python 3.13 with Pydantic 2.14 and httpx 0.28. Nothing needs an API key. The &quot;customer API&quot; is a local fake, which I will point out where it appears.</p>
+
+        <h2>Why Python, specifically</h2>
+        <p>Three reasons show up again and again in real deployments.</p>
+        <ul>
+          <li><strong>The AI ecosystem lives there.</strong> The official OpenAI and Anthropic SDKs, the MCP Python SDK, FastAPI, Pydantic, pandas, and almost every embedding and vector database client ship Python first.</li>
+          <li><strong>It reads like a spec.</strong> You will hand code to customer engineers who did not write it. Typed Python with clear models is something they can review in a meeting.</li>
+          <li><strong>It scales from script to service.</strong> The same validation model you write for a one-off CSV import becomes the request schema of a FastAPI service in Part 3. You do not rewrite, you promote.</li>
+        </ul>
+
+        <h2>Habit 1: validate at the edge</h2>
+        <p>Customer data is never clean. Dates come in two formats. Required fields are blank. Someone typed &quot;urgent&quot; into a column that only allows low, medium or high.</p>
+        <p>Here is a small, realistic export:</p>
+        <pre><code class="language-plaintext">id,customer,created_at,priority,amount
+101, Acme Corp ,2026-10-01,HIGH,1200.50
+102,Globex,2026/10/02,low,
+103,Initech,not a date,medium,300
+104,,2026-10-03,urgent,99.9</code></pre>
+        <p>The worst thing you can do is load this straight into a dict and hope. The bad rows will not crash. They will quietly flow into your prompts and your dashboards.</p>
+        <p>Pydantic lets you describe what a valid row looks like once, then rejects everything else with a readable reason.</p>
+        <pre><code class="language-python">import csv
+from datetime import date, datetime
+from typing import Literal
+
+from pydantic import BaseModel, ValidationError, field_validator
+
+
+class Ticket(BaseModel):
+    id: int
+    customer: str
+    created_at: date
+    priority: Literal["low", "medium", "high"]
+    amount: float | None = None
+
+    @field_validator("customer")
+    @classmethod
+    def strip_and_require(cls, v: str) -&gt; str:
+        v = v.strip()
+        if not v:
+            raise ValueError("customer is empty")
+        return v
+
+    @field_validator("created_at", mode="before")
+    @classmethod
+    def parse_date(cls, v: str) -&gt; date:
+        for fmt in ("%Y-%m-%d", "%Y/%m/%d"):
+            try:
+                return datetime.strptime(v.strip(), fmt).date()
+            except ValueError:
+                pass
+        raise ValueError(f"unknown date format: {v!r}")
+
+    @field_validator("priority", mode="before")
+    @classmethod
+    def lower(cls, v: str) -&gt; str:
+        return v.strip().lower()
+
+    @field_validator("amount", mode="before")
+    @classmethod
+    def blank_is_none(cls, v: str):
+        return None if v in ("", None) else v
+
+
+def load(path: str) -&gt; tuple[list[Ticket], list[dict]]:
+    good, bad = [], []
+    with open(path, newline="", encoding="utf-8") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            try:
+                good.append(Ticket.model_validate(row))
+            except ValidationError as e:
+                bad.append({"line": line_no, "errors": [err["msg"] for err in e.errors()]})
+    return good, bad</code></pre>
+        <p>Running it:</p>
+        <pre><code class="language-plaintext">2 clean rows
+{"id":101,"customer":"Acme Corp","created_at":"2026-10-01","priority":"high","amount":1200.5}
+{"id":102,"customer":"Globex","created_at":"2026-10-02","priority":"low","amount":null}
+2 rejected rows
+{'line': 4, 'errors': ["Value error, unknown date format: 'not a date'"]}
+{'line': 5, 'errors': ['Value error, customer is empty', "Input should be 'low', 'medium' or 'high'"]}</code></pre>
+        <p>A few things are doing real work here.</p>
+        <ul>
+          <li><code>Literal["low", "medium", "high"]</code> turns a business rule into a type. &quot;urgent&quot; is rejected instead of silently becoming a fourth priority.</li>
+          <li><code>mode="before"</code> validators run on the raw string, so you can normalize case, whitespace and date formats before type checks.</li>
+          <li>Rejected rows are kept with their line number. That list is what you send back to the customer, and it is often the most valuable output of the first week.</li>
+        </ul>
+
+        <h2>Habit 2: call APIs like they will fail</h2>
+        <p>Customer APIs rate limit you, time out, and return 503 during their deploy window. Your code should expect that.</p>
+        <p>The rules are simple:</p>
+        <ul>
+          <li>Always set a timeout.</li>
+          <li>Retry only errors that can succeed on retry: connection errors, 429, and 5xx.</li>
+          <li>Back off with jitter so ten workers do not retry in lockstep.</li>
+          <li>Never retry a 400 or 401. Those are your bug or your credentials.</li>
+        </ul>
+        <p>httpx has a built in retries option on its transport, but it only retries connection failures, not HTTP status codes. So for status based retries you write a small loop.</p>
+        <p>The example below uses httpx.MockTransport, which is part of httpx itself, as a fake customer CRM. It returns 503 on the first call for every account, then succeeds. That lets you watch the retry logic work with no network.</p>
+        <pre><code class="language-python">import asyncio
+import random
+
+import httpx
+
+RETRYABLE = {429, 500, 502, 503, 504}
+
+
+async def get_with_retry(client: httpx.AsyncClient, url: str, attempts: int = 4) -&gt; dict:
+    for attempt in range(1, attempts + 1):
+        try:
+            r = await client.get(url)
+            if r.status_code not in RETRYABLE:
+                r.raise_for_status()
+                return r.json()
+        except httpx.TransportError:
+            if attempt == attempts:
+                raise
+        if attempt == attempts:
+            r.raise_for_status()
+        await asyncio.sleep(min(2 ** attempt * 0.1, 2) + random.random() * 0.1)
+    raise RuntimeError("unreachable")
+
+
+async def fetch_all(client: httpx.AsyncClient, ids: list[int], limit: int = 5) -&gt; list[dict]:
+    sem = asyncio.Semaphore(limit)
+
+    async def one(i: int) -&gt; dict:
+        async with sem:
+            return await get_with_retry(client, f"/accounts/{i}")
+
+    return await asyncio.gather(*(one(i) for i in ids))
+
+
+# A fake customer API so this runs with no network. It fails the first call per id.
+seen: set[str] = set()
+
+
+def fake_api(request: httpx.Request) -&gt; httpx.Response:
+    path = request.url.path
+    if path not in seen:
+        seen.add(path)
+        return httpx.Response(503)
+    return httpx.Response(200, json={"id": int(path.rsplit("/", 1)[1]), "status": "active"})
+
+
+async def main() -&gt; None:
+    transport = httpx.MockTransport(fake_api)
+    async with httpx.AsyncClient(base_url="https://crm.example.com", transport=transport, timeout=10) as client:
+        rows = await fetch_all(client, list(range(1, 11)))
+    print(len(rows), "accounts fetched, first:", rows[0])
+
+
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+        <p>Output:</p>
+        <pre><code class="language-plaintext">10 accounts fetched, first: {'id': 1, 'status': 'active'}</code></pre>
+        <p>In a real engagement you delete fake_api and the transport= argument, point base_url at the customer system, and the rest stays the same. Keeping a mock transport around is also how you write tests that do not depend on the customer's staging environment being up.</p>
+
+        <h2>Habit 3: do slow work concurrently, but politely</h2>
+        <p>Most FDE scripts are I/O bound. You wait on HTTP calls, database queries, and model responses. Running them one by one wastes almost all of that time.</p>
+        <p>asyncio.gather runs them concurrently. The asyncio.Semaphore in fetch_all caps how many run at once. That cap matters more than the concurrency itself. Hitting a customer's on premise API with 500 parallel requests is a fast way to lose their trust, and to get your IP blocked.</p>
+        <p>Start with a limit of around 5, ask the customer what their API can handle, and write that number down in the config, not buried in code.</p>
+
+        <h2>Habit 4: make it runnable by someone else</h2>
+        <p>Your code will outlive your time on site. A customer engineer will run it at 2 AM when something breaks. Make that easy.</p>
+        <pre><code class="language-python">import argparse
+import os
+
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description="Clean a ticket export")
+    parser.add_argument("path", help="CSV file to clean")
+    parser.add_argument("--limit", type=int, default=int(os.environ.get("FETCH_LIMIT", "5")))
+    args = parser.parse_args()
+    print(args.path, args.limit)
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+        <pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate
+pip install pydantic httpx
+python clean.py tickets.csv --limit 3</code></pre>
+        <ul>
+          <li>Secrets and environment specific values come from environment variables, never from the file.</li>
+          <li><code>--help</code> works for free with argparse, and it is the first thing someone will try.</li>
+          <li>A <code>requirements.txt</code> or <code>pyproject.toml</code> with pinned versions saves a day of &quot;works on my machine.&quot;</li>
+        </ul>
+
+        <h2>Case study</h2>
+        <p>This is an illustrative scenario, not a real customer story.</p>
+        <p>A regional logistics company wants an assistant that answers &quot;where is my shipment&quot; questions from their support team. The FDE asks for a sample of shipment data and gets a 40,000 row CSV exported from three different warehouse systems.</p>
+        <p>On day one the FDE writes a Pydantic Shipment model and runs the file through it. 6 percent of rows are rejected. The rejected list shows that one warehouse writes dates as day/month/year and another leaves the carrier column blank for internal transfers.</p>
+        <p>That list goes into the next customer meeting. The warehouse team fixes the export for one system. For the other, the FDE adds a second date format and maps a blank carrier to &quot;internal.&quot; Then the same model becomes the input schema of the API the assistant calls.</p>
+        <p>No model was involved yet, and the project already moved faster because the data problems surfaced in week one instead of in a confusing wrong answer in week four.</p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li>Using plain dicts for customer data and finding out about bad fields in production.</li>
+          <li>Dropping invalid rows silently instead of keeping them with a reason.</li>
+          <li>Calling APIs with no timeout. httpx defaults to 5 seconds, but many other clients default to waiting forever.</li>
+          <li>Retrying 4xx errors, which hides bugs and can lock a service account.</li>
+          <li>Unbounded concurrency against a customer system.</li>
+          <li>Hard coding URLs and tokens, then pasting the script into a customer chat.</li>
+        </ul>
+
+        <h2>Best practices</h2>
+        <ul>
+          <li>Model every external input with Pydantic before it touches business logic.</li>
+          <li>Keep rejected records with line numbers and reasons, and share them.</li>
+          <li>Set explicit timeouts and retry only 429, 5xx and connection errors, with backoff and jitter.</li>
+          <li>Cap concurrency with a semaphore and make the limit configurable.</li>
+          <li>Use httpx.MockTransport or similar fakes so tests run without the customer's environment.</li>
+          <li>Read config from environment variables and ship a pinned dependency file.</li>
+        </ul>
+
+        <h2>Takeaway</h2>
+        <p>Python is in every FDE job post because it is how you turn a customer's messy systems into something a model can use. Validate at the edge, expect failure, work concurrently within limits, and leave behind code someone else can run.</p>
+        <p>Next in the series: Part 2, SQL and data pipelines, where the clean rows from this part land in a real database.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://job-boards.greenhouse.io/anthropic/jobs/5391016008">https://job-boards.greenhouse.io/anthropic/jobs/5391016008</a></li>
+          <li><a href="https://jobs.ashbyhq.com/openai/05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef">https://jobs.ashbyhq.com/openai/05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef</a></li>
+          <li><a href="https://jobs.ashbyhq.com/cursor/34cecd0c-c392-4454-8ef5-261310541011">https://jobs.ashbyhq.com/cursor/34cecd0c-c392-4454-8ef5-261310541011</a></li>
+          <li><a href="https://job-boards.greenhouse.io/scaleai/jobs/4481921005">https://job-boards.greenhouse.io/scaleai/jobs/4481921005</a></li>
+          <li><a href="https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488">https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488</a></li>
+          <li><a href="https://docs.pydantic.dev/latest/concepts/validators/">https://docs.pydantic.dev/latest/concepts/validators/</a></li>
+          <li><a href="https://www.python-httpx.org/advanced/transports/">https://www.python-httpx.org/advanced/transports/</a></li>
+          <li><a href="https://www.python-httpx.org/advanced/timeouts/">https://www.python-httpx.org/advanced/timeouts/</a></li>
+          <li><a href="https://docs.python.org/3/library/asyncio-sync.html">https://docs.python.org/3/library/asyncio-sync.html</a></li>
+        </ul>
+        <p>Note: AI Assistance is used to compile this study</p>
+        <p>Thanks</p>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/">← all writing</a>
+        <a href="https://x.com/askarthemass/status/2112790367737201138" target="_blank" rel="noopener">discuss on X <span aria-hidden="true">↗</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
