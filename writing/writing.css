@@ -142,12 +142,93 @@ body {
   color: var(--warm-grey-text);
 }
 
-/* ── Archive grid ──────────────────────────────────── */
+.w-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--gold-dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+.w-tracks a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--warm-grey-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.w-tracks a:hover {
+  color: var(--terracotta-text);
+  border-bottom-color: var(--gold-dim);
+}
+
+.w-tracks__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6rem;
+  color: var(--light-grey);
+}
+
+/* ── Archive grid & topic groups ───────────────────── */
 .w-section {
   width: 100%;
   max-width: var(--w-max);
   margin: 0 auto;
-  padding: 0 var(--side-pad) clamp(3rem, 7vw, 5rem);
+  padding: 0 var(--side-pad) clamp(2.8rem, 6vw, 4.4rem);
+  scroll-margin-top: 2rem;
+}
+
+.w-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.05rem;
+  margin-bottom: clamp(1.3rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.w-section__eyebrow {
+  margin-bottom: 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terracotta-text);
+}
+
+.w-section__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--charcoal);
+}
+
+.w-section__desc {
+  margin-top: 0.45rem;
+  max-width: 40rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--warm-grey-text);
+}
+
+.w-section__count {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--warm-grey-text);
+  white-space: nowrap;
 }
 
 .w-grid {
@@ -297,6 +378,55 @@ body {
   color: var(--gold);
 }
 
+/* ── Lesson outline (TOC) ──────────────────────────── */
+.post-toc {
+  margin-bottom: clamp(1.8rem, 3.5vw, 2.5rem);
+  padding: 1.15rem 0 1.25rem;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.post-toc__label {
+  margin-bottom: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--warm-grey-text);
+}
+
+.post-toc__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem 1.5rem;
+}
+
+.post-toc__list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--soft-black);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.post-toc__list a:hover {
+  color: var(--terracotta-text);
+  border-bottom-color: var(--gold-dim);
+}
+
+.post-toc__num {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--terracotta-text);
+  flex-shrink: 0;
+}
+
 /* ── Prose ─────────────────────────────────────────── */
 .prose {
   font-size: clamp(1rem, 1.25vw, 1.07rem);
@@ -316,6 +446,11 @@ body {
   line-height: 1.22;
   letter-spacing: -0.01em;
   color: var(--charcoal);
+  scroll-margin-top: 2rem;
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
 }
 
 .prose h3 {
@@ -326,10 +461,16 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--terracotta-text);
+  scroll-margin-top: 2rem;
 }
 
 .prose p {
   text-wrap: pretty;
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--charcoal);
 }
 
 .prose a,
@@ -357,6 +498,12 @@ body {
 
 .prose li + li {
   margin-top: 0.5em;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.25em;
 }
 
 .prose li::marker {
@@ -598,7 +745,8 @@ body {
 
 /* ── Responsive ────────────────────────────────────── */
 @media (max-width: 720px) {
-  .w-grid {
+  .w-grid,
+  .post-toc__list {
     grid-template-columns: 1fr;
   }
 
@@ -629,6 +777,8 @@ body {
   .w-card__title,
   .w-card__arrow,
   .w-nav a,
+  .w-tracks a,
+  .post-toc__list a,
   .w-footer a,
   .post-nav__title {
     transition: none;

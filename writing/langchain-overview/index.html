@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LangChain Overview: The Stack, Core Primitives, and Ecosystem · Mohamed Askar</title>
+  <meta name="description" content="The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-overview/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="LangChain Overview: The Stack, Core Primitives, and Ecosystem">
+  <meta property="og:description" content="The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-overview/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="LangChain Overview: The Stack, Core Primitives, and Ecosystem">
+  <meta name="twitter:description" content="The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "LangChain Overview: The Stack, Core Primitives, and Ecosystem",
+      "description": "The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-overview/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-overview/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "langgraph", "langsmith", "ai-agents"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261211">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 01 · langchain</p>
+        <h1 class="post__title">LangChain Overview: The Stack, Core Primitives, and Ecosystem</h1>
+        <p class="post__summary">The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-10">10 dec 2026</time></span>
+          <span>9 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#the-langchain-stack"><span class="post-toc__num">01</span>The Big Picture: The LangChain Stack</a></li>
+          <li><a href="#core-primitives"><span class="post-toc__num">02</span>Core LangChain Primitives</a></li>
+          <li><a href="#context-engineering-middleware-safety"><span class="post-toc__num">03</span>Context Engineering, Middleware &amp; Safety</a></li>
+          <li><a href="#memory-and-persistence"><span class="post-toc__num">04</span>Memory &amp; Persistence</a></li>
+          <li><a href="#rag-and-data-ingestion"><span class="post-toc__num">05</span>RAG &amp; Data Ingestion</a></li>
+          <li><a href="#multi-agent-patterns"><span class="post-toc__num">06</span>Multi-Agent Patterns</a></li>
+          <li><a href="#langgraph-keywords"><span class="post-toc__num">07</span>LangGraph Keywords</a></li>
+          <li><a href="#langsmith-keywords"><span class="post-toc__num">08</span>LangSmith Keywords</a></li>
+          <li><a href="#legacy-terms"><span class="post-toc__num">09</span>Legacy Terms You'll Still See Online</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="the-langchain-stack">1. The Big Picture: The LangChain Stack</h2>
+        <p>LangChain is an ecosystem of four complementary layers:</p>
+        <ul>
+          <li><strong>LangChain (Agent Framework)</strong> — High-level abstractions for building agents quickly: <code>create_agent</code>, models, tools, messages, and middleware. Built on top of LangGraph.</li>
+          <li><strong>LangGraph (Agent Runtime)</strong> — Low-level orchestration engine for stateful, long-running workflows. Provides durable execution, streaming, persistence, and human-in-the-loop.</li>
+          <li><strong>Deep Agents (Agent Harness)</strong> — Batteries-included harness built on LangGraph for complex, autonomous tasks (adds built-in planning/to-dos, virtual filesystem, subagents, and context compression).</li>
+          <li><strong>LangSmith (Observability &amp; Platform)</strong> — Tracing, debugging, evaluation, prompt management, Studio (visual/no-code builder), and Agent Server deployment.</li>
+        </ul>
+
+        <h2 id="core-primitives">2. Core LangChain Primitives</h2>
+
+        <h3>Models</h3>
+        <ul>
+          <li><strong>Chat Models</strong> — LLMs that take a list of messages and return a message (e.g., <code>init_chat_model("openai:...")</code>, <code>anthropic</code>, <code>google_genai</code>).</li>
+          <li><strong>Embedding Models</strong> — Convert text into numerical vectors for semantic search and similarity matching.</li>
+          <li><strong>Model Profiles</strong> — Metadata describing a model's capabilities (e.g., whether it supports native structured output or tool calling).</li>
+        </ul>
+
+        <h3>Messages &amp; Content Blocks</h3>
+        <ul>
+          <li><strong>Message Types</strong> — Standardized roles across providers:
+            <ul>
+              <li><code>SystemMessage</code> — Developer instructions/persona.</li>
+              <li><code>HumanMessage</code> — User input.</li>
+              <li><code>AIMessage</code> — Model response (text, reasoning, and/or tool calls).</li>
+              <li><code>ToolMessage</code> — Output returned from executing a tool.</li>
+            </ul>
+          </li>
+          <li><code>content_blocks</code> — Standardized, multimodal content representation (text, images, audio, citations, reasoning blocks) consistent across model providers.</li>
+        </ul>
+
+        <h3>Tools &amp; MCP</h3>
+        <ul>
+          <li><strong>Tools (<code>@tool</code>)</strong> — Functions/APIs an LLM can decide to call (e.g., search, database query, send email). Tool docstrings and type schemas tell the model when and how to call them.</li>
+          <li><strong>Tool Calling</strong> — The model outputs a structured request to invoke one or more tools; the harness executes them and feeds results back as <code>ToolMessage</code>s.</li>
+          <li><strong>MCP (Model Context Protocol)</strong> — Open standard for connecting agents to external tool servers and data sources via LangChain MCP adapters.</li>
+        </ul>
+
+        <h3>Agents &amp; The Agent Loop</h3>
+        <ul>
+          <li><strong>Agent = Model + Harness</strong> — The model reasons; the harness (prompt + tools + middleware) drives the execution loop.</li>
+          <li><code>create_agent</code> — The main entry point in LangChain v1+ for building an agent.</li>
+          <li><strong>Agent Loop</strong> — Repeatedly:
+            <ol>
+              <li>Model call (LLM decides to answer or request tools).</li>
+              <li>Tool execution (run tools, return results to model).</li>
+              <li>Stop when the model returns a final answer with no more tool calls.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>Structured Output</h3>
+        <ul>
+          <li><code>response_format</code> — Forces an agent/model to return validated data (Pydantic model, dataclass, or JSON Schema) instead of free-form text, stored under <code>structured_response</code> in state.</li>
+          <li><code>ProviderStrategy</code> — Uses the LLM provider's native structured output API.</li>
+          <li><code>ToolStrategy</code> — Uses tool calling under the hood to enforce the schema when native structured output isn't supported.</li>
+        </ul>
+
+        <h3>Runtime &amp; Streaming</h3>
+        <ul>
+          <li><strong>Runtime</strong> — Object injected into tools and middleware providing:
+            <ul>
+              <li><code>context</code> (<code>context_schema</code>) — Static dependency injection per run (user ID, DB connections, auth tokens).</li>
+              <li><code>store</code> — Long-term memory store.</li>
+              <li><code>stream_writer</code> — Emit custom streaming updates.</li>
+              <li><strong>Execution / Server info</strong> — <code>thread_id</code>, <code>run_id</code>, retry attempt, authenticated user.</li>
+            </ul>
+          </li>
+          <li><strong>Streaming</strong> — Incremental delivery of tokens, state updates, or custom events during execution.</li>
+        </ul>
+
+        <h2 id="context-engineering-middleware-safety">3. Context Engineering, Middleware &amp; Safety</h2>
+        <ul>
+          <li><strong>Context Engineering</strong> — Providing the right information and tools in the right format at each step of the agent loop. Three layers:
+            <ul>
+              <li><strong>Model Context (Transient)</strong> — What the LLM sees on a single call (dynamic prompts, filtered messages, selected tools) without mutating saved state.</li>
+              <li><strong>Tool Context (Persistent)</strong> — What tools read/write in state, store, and runtime context.</li>
+              <li><strong>Life-cycle Context (Persistent)</strong> — Cross-cutting logic between model and tool calls.</li>
+            </ul>
+          </li>
+          <li><strong>Middleware</strong> — Hooks that run before/after model calls and tool calls inside <code>create_agent</code>. Common built-in uses:
+            <ul>
+              <li><code>SummarizationMiddleware</code> (compress long message history).</li>
+              <li><code>HumanInTheLoopMiddleware</code> (pause for human approval on sensitive tools).</li>
+              <li>Tool retries, model fallbacks, call/rate limits, dynamic tool selection, and PII detection.</li>
+            </ul>
+          </li>
+          <li><strong>Guardrails</strong> — Input/output validation and policy checks (e.g., PII redaction, safety filters) enforced via middleware or dedicated steps.</li>
+          <li><strong>Human-in-the-Loop (HITL)</strong> — Pausing agent execution so a human can inspect, approve, edit, or reject an action before resuming.</li>
+        </ul>
+
+        <h2 id="memory-and-persistence">4. Memory &amp; Persistence</h2>
+        <div class="table-scroll" role="region" aria-label="Comparison of short-term and long-term memory in LangChain" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Concept</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Mechanism</th>
+                <th scope="col">Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Short-Term Memory</th>
+                <td>Single conversation (Thread)</td>
+                <td>Checkpointer (e.g., <code>InMemorySaver</code>, Postgres)</td>
+                <td>Chat history, resuming runs, HITL, fault tolerance</td>
+              </tr>
+              <tr>
+                <th scope="row">Long-Term Memory</th>
+                <td>Across threads / sessions</td>
+                <td>Store (<code>BaseStore</code>, namespaced)</td>
+                <td>User preferences, facts, shared knowledge</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Key memory terms:</p>
+        <ul>
+          <li><strong>Thread (<code>thread_id</code>)</strong> — Identifies a single conversation/session.</li>
+          <li><strong>Checkpoint</strong> — Snapshot of graph state saved after each step.</li>
+          <li><strong>Time Travel</strong> — Rewinding to a prior checkpoint and replaying/forking execution from there.</li>
+          <li><strong>Memory Types (Long-Term)</strong> — Semantic (facts), Episodic (past experiences/actions), and Procedural (rules/instructions).</li>
+        </ul>
+
+        <h2 id="rag-and-data-ingestion">5. RAG (Retrieval-Augmented Generation) &amp; Data Ingestion</h2>
+        <p>Pipeline for grounding an LLM in external knowledge:</p>
+        <ul>
+          <li><strong>Document Loaders</strong> — Ingest raw data (PDFs, web pages, SQL, Notion, etc.) into <code>Document</code> objects (<code>page_content</code> + <code>metadata</code>).</li>
+          <li><strong>Text Splitters (Chunking)</strong> — Break large documents into smaller, searchable chunks.</li>
+          <li><strong>Embedding Models</strong> — Turn chunks (and user queries) into dense vectors.</li>
+          <li><strong>Vector Stores</strong> — Databases (e.g., Chroma, Pinecone, FAISS, pgvector) that store vectors and run similarity/hybrid search.</li>
+          <li><strong>Retrievers</strong> — Standardized interface that takes a query and returns relevant <code>Document</code>s.</li>
+          <li><strong>Agentic RAG</strong> — Letting an agent decide when to retrieve, rewrite queries, or search multiple sources as a tool.</li>
+        </ul>
+
+        <h2 id="multi-agent-patterns">6. Multi-Agent Patterns</h2>
+        <ul>
+          <li><strong>Subagents</strong> — A supervisor/main agent invokes specialized subagents as tools.</li>
+          <li><strong>Handoffs</strong> — State changes dynamically switch the active agent (or its tools/prompt) mid-conversation.</li>
+          <li><strong>Skills</strong> — On-demand specialized prompts/knowledge loaded by a single agent only when needed.</li>
+          <li><strong>Router</strong> — Classifies an input and dispatches it to one or more specialized agents, then synthesizes results.</li>
+          <li><strong>Custom Workflow</strong> — Explicit LangGraph topology mixing deterministic code nodes and agent nodes.</li>
+        </ul>
+
+        <h2 id="langgraph-keywords">7. LangGraph Keywords (Orchestration Under the Hood)</h2>
+        <ul>
+          <li><code>StateGraph</code> — Builder for defining a stateful workflow graph.</li>
+          <li><code>State</code> — Shared typed schema (e.g., <code>TypedDict</code> / Pydantic) passed and updated across nodes, often with reducers (e.g., appending messages rather than overwriting).</li>
+          <li><strong>Nodes</strong> — Functions that read state, do work (LLM call, tool, code), and return state updates.</li>
+          <li><strong>Edges</strong> — Fixed or conditional transitions between <code>START</code>, nodes, and <code>END</code>.</li>
+          <li><strong>Pregel &amp; Super-steps</strong> — Message-passing execution model where parallel nodes execute in the same super-step and sequential nodes execute in separate super-steps.</li>
+          <li><code>Command</code> — Return type from a node/tool that updates state and dynamically routes to the next node (also used to resume from an interrupt).</li>
+          <li><code>Send</code> — Dynamically fans out work to multiple parallel node instances (map-reduce pattern).</li>
+          <li><code>interrupt()</code> — Pauses graph execution at a checkpoint until external/human input resumes it.</li>
+          <li><strong>Subgraphs</strong> — Nesting a compiled graph (or a <code>create_agent</code> instance) inside a larger graph as a node.</li>
+          <li><strong>Durable Execution</strong> — Resuming from the last checkpoint after crashes or long pauses without redoing completed work.</li>
+        </ul>
+
+        <h2 id="langsmith-keywords">8. LangSmith Keywords (Production &amp; Evals)</h2>
+        <ul>
+          <li><strong>Trace / Run (Span)</strong> — Full execution tree of an agent call (Trace) and each individual step inside it (Run: LLM call, tool call, retriever).</li>
+          <li><strong>Datasets &amp; Examples</strong> — Collections of inputs and expected reference outputs for testing.</li>
+          <li><strong>Evaluators</strong> — Scoring functions for outputs: Code evaluators, LLM-as-a-Judge, Pairwise, and Trajectory evals (evaluating intermediate tool steps).</li>
+          <li><strong>Experiments</strong> — Running an agent/prompt version against a dataset to compare metrics.</li>
+          <li><strong>Annotation Queues</strong> — Workflows for humans to review and label production traces.</li>
+          <li><strong>Studio</strong> — Visual debugger and no-code/low-code playground for inspecting graphs and state.</li>
+          <li><strong>Agent Server</strong> — Managed or self-hosted runtime that handles persistence, threads, background runs, cron jobs, and streaming APIs.</li>
+        </ul>
+
+        <h2 id="legacy-terms">9. Legacy Terms You'll Still See Online</h2>
+        <p>If you read older LangChain v0.1–v0.3 tutorials, you may see:</p>
+        <ul>
+          <li><strong>LCEL (LangChain Expression Language) &amp; <code>Runnable</code> / <code>|</code> (pipe operator)</strong> — Composing prompts, models, and output parsers (<code>prompt | model | parser</code>). Still exists in <code>langchain-core</code>, though modern apps usually use <code>create_agent</code> or LangGraph.</li>
+          <li><strong>Chains (<code>LLMChain</code>, <code>RetrievalQA</code>, <code>AgentExecutor</code>)</strong> — Older abstractions largely replaced by <code>create_agent</code> and LangGraph <code>StateGraph</code>.</li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
