@@ -76,7 +76,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css?v=20261202_a11y">
-  <link rel="stylesheet" href="/writing/writing.css?v=20261210">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
   <noscript>
     <style>
       .w-theme { display: none !important; }
@@ -121,7 +121,7 @@
   <main id="main" tabindex="-1">
     <article class="post">
       <header class="post__header">
-        <p class="post__kicker">essay · forward deployed engineering</p>
+        <p class="post__kicker">essay 02 · forward deployed engineering</p>
         <h1 class="post__title">Python for FDEs: The Glue Language of Every Deployment</h1>
         <p class="post__summary">The four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.</p>
         <div class="post__meta">
@@ -131,15 +131,31 @@
         </div>
       </header>
 
+      <nav class="post-toc" aria-label="Essay sections">
+        <p class="post-toc__label">in this essay</p>
+        <ol class="post-toc__list">
+          <li><a href="#why-python"><span class="post-toc__num">01</span>Why Python, specifically</a></li>
+          <li><a href="#habit-1-validate-at-the-edge"><span class="post-toc__num">02</span>Habit 1: Validate at the edge</a></li>
+          <li><a href="#habit-2-call-apis-like-they-will-fail"><span class="post-toc__num">03</span>Habit 2: Call APIs like they will fail</a></li>
+          <li><a href="#habit-3-concurrency"><span class="post-toc__num">04</span>Habit 3: Do slow work concurrently, but politely</a></li>
+          <li><a href="#habit-4-make-it-runnable"><span class="post-toc__num">05</span>Habit 4: Make it runnable by someone else</a></li>
+          <li><a href="#case-study"><span class="post-toc__num">06</span>Case study</a></li>
+          <li><a href="#common-mistakes"><span class="post-toc__num">07</span>Common mistakes</a></li>
+          <li><a href="#best-practices"><span class="post-toc__num">08</span>Best practices</a></li>
+          <li><a href="#takeaway"><span class="post-toc__num">09</span>Takeaway</a></li>
+          <li><a href="#sources"><span class="post-toc__num">10</span>Sources</a></li>
+        </ol>
+      </nav>
+
       <div class="prose">
         <p>Part 1 of the FDE skills series.</p>
         <p>Every Forward Deployed Engineer post I read this week names Python first.</p>
         <p>Anthropic asks for &quot;proficiency in Python.&quot; OpenAI wants production code &quot;using Python, JavaScript, or comparable stacks.&quot; Cursor, Scale AI and Palantir say the same thing in their own words.</p>
         <p>That is not because FDEs write machine learning research code all day. It is because Python is the glue. You use it to pull data out of a customer system, clean it, call a model, and push the result somewhere useful. Usually on day three of an engagement, usually against a deadline.</p>
         <p>This part is not a Python tutorial. It covers the four Python habits that matter most when the code runs against someone else's data: validate everything at the edge, call APIs like they will fail, do slow work concurrently, and make the script easy for someone else to run.</p>
-        <p>Every example below was run on Python 3.13 with Pydantic 2.14 and httpx 0.28. Nothing needs an API key. The &quot;customer API&quot; is a local fake, which I will point out where it appears.</p>
+        <p>Every example below was run on Python 3.13 with Pydantic 2.14 and <code>httpx</code> 0.28. Nothing needs an API key. The &quot;customer API&quot; is a local fake, which I will point out where it appears.</p>
 
-        <h2>Why Python, specifically</h2>
+        <h2 id="why-python">1. Why Python, specifically</h2>
         <p>Three reasons show up again and again in real deployments.</p>
         <ul>
           <li><strong>The AI ecosystem lives there.</strong> The official OpenAI and Anthropic SDKs, the MCP Python SDK, FastAPI, Pydantic, pandas, and almost every embedding and vector database client ship Python first.</li>
@@ -147,7 +163,7 @@
           <li><strong>It scales from script to service.</strong> The same validation model you write for a one-off CSV import becomes the request schema of a FastAPI service in Part 3. You do not rewrite, you promote.</li>
         </ul>
 
-        <h2>Habit 1: validate at the edge</h2>
+        <h2 id="habit-1-validate-at-the-edge">2. Habit 1: Validate at the edge</h2>
         <p>Customer data is never clean. Dates come in two formats. Required fields are blank. Someone typed &quot;urgent&quot; into a column that only allows low, medium or high.</p>
         <p>Here is a small, realistic export:</p>
         <pre><code class="language-plaintext">id,customer,created_at,priority,amount
@@ -223,17 +239,17 @@ def load(path: str) -&gt; tuple[list[Ticket], list[dict]]:
           <li>Rejected rows are kept with their line number. That list is what you send back to the customer, and it is often the most valuable output of the first week.</li>
         </ul>
 
-        <h2>Habit 2: call APIs like they will fail</h2>
-        <p>Customer APIs rate limit you, time out, and return 503 during their deploy window. Your code should expect that.</p>
+        <h2 id="habit-2-call-apis-like-they-will-fail">3. Habit 2: Call APIs like they will fail</h2>
+        <p>Customer APIs rate limit you, time out, and return <code>503</code> during their deploy window. Your code should expect that.</p>
         <p>The rules are simple:</p>
         <ul>
           <li>Always set a timeout.</li>
-          <li>Retry only errors that can succeed on retry: connection errors, 429, and 5xx.</li>
+          <li>Retry only errors that can succeed on retry: connection errors, <code>429</code>, and <code>5xx</code>.</li>
           <li>Back off with jitter so ten workers do not retry in lockstep.</li>
-          <li>Never retry a 400 or 401. Those are your bug or your credentials.</li>
+          <li>Never retry a <code>400</code> or <code>401</code>. Those are your bug or your credentials.</li>
         </ul>
-        <p>httpx has a built in retries option on its transport, but it only retries connection failures, not HTTP status codes. So for status based retries you write a small loop.</p>
-        <p>The example below uses httpx.MockTransport, which is part of httpx itself, as a fake customer CRM. It returns 503 on the first call for every account, then succeeds. That lets you watch the retry logic work with no network.</p>
+        <p><code>httpx</code> has a built-in retries option on its transport, but it only retries connection failures, not HTTP status codes. So for status-based retries you write a small loop.</p>
+        <p>The example below uses <code>httpx.MockTransport</code>, which is part of <code>httpx</code> itself, as a fake customer CRM. It returns <code>503</code> on the first call for every account, then succeeds. That lets you watch the retry logic work with no network.</p>
         <pre><code class="language-python">import asyncio
 import random
 
@@ -291,14 +307,14 @@ if __name__ == "__main__":
     asyncio.run(main())</code></pre>
         <p>Output:</p>
         <pre><code class="language-plaintext">10 accounts fetched, first: {'id': 1, 'status': 'active'}</code></pre>
-        <p>In a real engagement you delete fake_api and the transport= argument, point base_url at the customer system, and the rest stays the same. Keeping a mock transport around is also how you write tests that do not depend on the customer's staging environment being up.</p>
+        <p>In a real engagement you delete <code>fake_api</code> and the <code>transport=</code> argument, point <code>base_url</code> at the customer system, and the rest stays the same. Keeping a mock transport around is also how you write tests that do not depend on the customer's staging environment being up.</p>
 
-        <h2>Habit 3: do slow work concurrently, but politely</h2>
+        <h2 id="habit-3-concurrency">4. Habit 3: Do slow work concurrently, but politely</h2>
         <p>Most FDE scripts are I/O bound. You wait on HTTP calls, database queries, and model responses. Running them one by one wastes almost all of that time.</p>
-        <p>asyncio.gather runs them concurrently. The asyncio.Semaphore in fetch_all caps how many run at once. That cap matters more than the concurrency itself. Hitting a customer's on premise API with 500 parallel requests is a fast way to lose their trust, and to get your IP blocked.</p>
+        <p><code>asyncio.gather</code> runs them concurrently. The <code>asyncio.Semaphore</code> in <code>fetch_all</code> caps how many run at once. That cap matters more than the concurrency itself. Hitting a customer's on premise API with 500 parallel requests is a fast way to lose their trust, and to get your IP blocked.</p>
         <p>Start with a limit of around 5, ask the customer what their API can handle, and write that number down in the config, not buried in code.</p>
 
-        <h2>Habit 4: make it runnable by someone else</h2>
+        <h2 id="habit-4-make-it-runnable">5. Habit 4: Make it runnable by someone else</h2>
         <p>Your code will outlive your time on site. A customer engineer will run it at 2 AM when something breaks. Make that easy.</p>
         <pre><code class="language-python">import argparse
 import os
@@ -320,42 +336,42 @@ pip install pydantic httpx
 python clean.py tickets.csv --limit 3</code></pre>
         <ul>
           <li>Secrets and environment specific values come from environment variables, never from the file.</li>
-          <li><code>--help</code> works for free with argparse, and it is the first thing someone will try.</li>
+          <li><code>--help</code> works for free with <code>argparse</code>, and it is the first thing someone will try.</li>
           <li>A <code>requirements.txt</code> or <code>pyproject.toml</code> with pinned versions saves a day of &quot;works on my machine.&quot;</li>
         </ul>
 
-        <h2>Case study</h2>
+        <h2 id="case-study">6. Case study</h2>
         <p>This is an illustrative scenario, not a real customer story.</p>
         <p>A regional logistics company wants an assistant that answers &quot;where is my shipment&quot; questions from their support team. The FDE asks for a sample of shipment data and gets a 40,000 row CSV exported from three different warehouse systems.</p>
-        <p>On day one the FDE writes a Pydantic Shipment model and runs the file through it. 6 percent of rows are rejected. The rejected list shows that one warehouse writes dates as day/month/year and another leaves the carrier column blank for internal transfers.</p>
+        <p>On day one the FDE writes a Pydantic <code>Shipment</code> model and runs the file through it. 6 percent of rows are rejected. The rejected list shows that one warehouse writes dates as day/month/year and another leaves the carrier column blank for internal transfers.</p>
         <p>That list goes into the next customer meeting. The warehouse team fixes the export for one system. For the other, the FDE adds a second date format and maps a blank carrier to &quot;internal.&quot; Then the same model becomes the input schema of the API the assistant calls.</p>
         <p>No model was involved yet, and the project already moved faster because the data problems surfaced in week one instead of in a confusing wrong answer in week four.</p>
 
-        <h2>Common mistakes</h2>
+        <h2 id="common-mistakes">7. Common mistakes</h2>
         <ul>
           <li>Using plain dicts for customer data and finding out about bad fields in production.</li>
           <li>Dropping invalid rows silently instead of keeping them with a reason.</li>
-          <li>Calling APIs with no timeout. httpx defaults to 5 seconds, but many other clients default to waiting forever.</li>
-          <li>Retrying 4xx errors, which hides bugs and can lock a service account.</li>
+          <li>Calling APIs with no timeout. <code>httpx</code> defaults to 5 seconds, but many other clients default to waiting forever.</li>
+          <li>Retrying <code>4xx</code> errors, which hides bugs and can lock a service account.</li>
           <li>Unbounded concurrency against a customer system.</li>
           <li>Hard coding URLs and tokens, then pasting the script into a customer chat.</li>
         </ul>
 
-        <h2>Best practices</h2>
+        <h2 id="best-practices">8. Best practices</h2>
         <ul>
           <li>Model every external input with Pydantic before it touches business logic.</li>
           <li>Keep rejected records with line numbers and reasons, and share them.</li>
-          <li>Set explicit timeouts and retry only 429, 5xx and connection errors, with backoff and jitter.</li>
+          <li>Set explicit timeouts and retry only <code>429</code>, <code>5xx</code> and connection errors, with backoff and jitter.</li>
           <li>Cap concurrency with a semaphore and make the limit configurable.</li>
-          <li>Use httpx.MockTransport or similar fakes so tests run without the customer's environment.</li>
+          <li>Use <code>httpx.MockTransport</code> or similar fakes so tests run without the customer's environment.</li>
           <li>Read config from environment variables and ship a pinned dependency file.</li>
         </ul>
 
-        <h2>Takeaway</h2>
+        <h2 id="takeaway">9. Takeaway</h2>
         <p>Python is in every FDE job post because it is how you turn a customer's messy systems into something a model can use. Validate at the edge, expect failure, work concurrently within limits, and leave behind code someone else can run.</p>
-        <p>Next in the series: Part 2, SQL and data pipelines, where the clean rows from this part land in a real database.</p>
+        <p>Next in the series: <a href="/writing/sql-and-data-pipelines/">Part 2, SQL and data pipelines</a>, where the clean rows from this part land in a real database.</p>
 
-        <h2>Sources</h2>
+        <h2 id="sources">10. Sources</h2>
         <ul class="sources">
           <li><a href="https://job-boards.greenhouse.io/anthropic/jobs/5391016008">https://job-boards.greenhouse.io/anthropic/jobs/5391016008</a></li>
           <li><a href="https://jobs.ashbyhq.com/openai/05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef">https://jobs.ashbyhq.com/openai/05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef</a></li>
@@ -372,7 +388,7 @@ python clean.py tickets.csv --limit 3</code></pre>
       </div>
 
       <footer class="post__footer">
-        <a href="/writing/">← all writing</a>
+        <a href="/writing/#forward-deployed-engineering">← all fde essays</a>
         <a href="https://x.com/askarthemass/status/2112790367737201138" target="_blank" rel="noopener">discuss on X <span aria-hidden="true">↗</span></a>
       </footer>
     </article>
