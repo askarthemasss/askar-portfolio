@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools &amp; Tool Calling · LangChain Lesson 02 · Mohamed Askar</title>
+  <meta name="description" content="Defining typed tools with @tool and Pydantic args_schema, running the manual bind_tools execution loop, injecting trusted context via ToolRuntime, and connecting provider tools and MCP servers.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-tools-and-tool-calling/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Tools &amp; Tool Calling · LangChain Lesson 02">
+  <meta property="og:description" content="Defining typed tools with @tool and Pydantic args_schema, running the manual bind_tools execution loop, injecting trusted context via ToolRuntime, and connecting provider tools and MCP servers.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-tools-and-tool-calling/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Tools &amp; Tool Calling · LangChain Lesson 02">
+  <meta name="twitter:description" content="Defining typed tools with @tool and Pydantic args_schema, running the manual bind_tools execution loop, injecting trusted context via ToolRuntime, and connecting provider tools and MCP servers.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lesson 2: Tools & Tool Calling",
+      "description": "Defining typed tools with @tool and Pydantic args_schema, running the manual bind_tools execution loop, injecting trusted context via ToolRuntime, and connecting provider tools and MCP servers.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-tools-and-tool-calling/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-tools-and-tool-calling/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "tools", "tool-calling", "mcp", "ai-agents"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 02 · langchain</p>
+        <h1 class="post__title">Tools &amp; Tool Calling</h1>
+        <p class="post__summary">Defining typed tools with <code>@tool</code> and Pydantic <code>args_schema</code>, running the manual <code>bind_tools</code> execution loop, injecting trusted context via <code>ToolRuntime</code>, and connecting provider tools and MCP servers.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-11">11 dec 2026</time></span>
+          <span>7 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#what-is-a-tool"><span class="post-toc__num">01</span>What is a Tool?</a></li>
+          <li><a href="#defining-tools"><span class="post-toc__num">02</span>Defining Tools with @tool</a></li>
+          <li><a href="#complex-input-schemas"><span class="post-toc__num">03</span>Complex Input Schemas (args_schema)</a></li>
+          <li><a href="#binding-tools"><span class="post-toc__num">04</span>Binding Tools &amp; The Manual Loop</a></li>
+          <li><a href="#tool-runtime"><span class="post-toc__num">05</span>Accessing Context with ToolRuntime</a></li>
+          <li><a href="#server-side-tools-and-mcp"><span class="post-toc__num">06</span>Server-Side Tools &amp; MCP</a></li>
+          <li><a href="#key-takeaways"><span class="post-toc__num">07</span>Key Takeaways</a></li>
+          <li><a href="#sources"><span class="post-toc__num">08</span>Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="what-is-a-tool">1. What is a Tool?</h2>
+        <p>A <strong>Tool</strong> is a callable function with a typed schema and description that you give to a chat model so it can <strong>fetch real-time data, query databases, call APIs, or take actions</strong> in the outside world.</p>
+        <blockquote>
+          <strong>Important mental model:</strong> The LLM <strong>never executes tools itself</strong>. It only outputs a <em>structured request</em> (<code>tool_calls</code>) saying which tool to run and with what arguments. Your code (or an Agent harness) executes the tool and sends the result back as a <code>ToolMessage</code>.
+        </blockquote>
+
+        <img src="./img/tools-in-langchain.png" alt="Diagram of Tools in LangChain showing the LLM emitting tool_calls, the Agent or Runtime executing code, returning a ToolMessage with a matching tool_call_id, and defining custom tools with the @tool decorator." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="defining-tools">2. Defining Tools with <code>@tool</code></h2>
+        <p>The simplest way to create a tool is the <code>@tool</code> decorator:</p>
+        <pre><code class="language-python">from langchain.tools import tool
+
+@tool
+def search_database(query: str, limit: int = 10) -&gt; str:
+    """Search the customer database for records matching the query.
+
+    Args:
+        query: Search terms to look for
+        limit: Maximum number of results to return
+    """
+    return f"Found {limit} results for '{query}'"</code></pre>
+
+        <p><strong>Three rules to remember:</strong></p>
+        <ol>
+          <li><strong>Type hints are required</strong> — LangChain converts them into the JSON schema the model sees.</li>
+          <li><strong>The docstring matters</strong> — It becomes the tool's description, which tells the LLM <em>when</em> to use the tool.</li>
+          <li><strong>Use <code>snake_case</code> names</strong> — Avoid spaces or special characters (some providers reject them).</li>
+        </ol>
+
+        <p>You can also customize the name and description explicitly:</p>
+        <pre><code class="language-python">@tool("web_search", description="Search the web for up-to-date information.")
+def search(query: str) -&gt; str:
+    return f"Results for: {query}"</code></pre>
+
+        <h2 id="complex-input-schemas">3. Complex Input Schemas (<code>args_schema</code>)</h2>
+        <p>When a tool needs strict validation, enums (<code>Literal</code>), or field descriptions, pass a Pydantic model via <code>args_schema</code>:</p>
+        <pre><code class="language-python">from typing import Literal
+from pydantic import BaseModel, Field
+from langchain.tools import tool
+
+class WeatherInput(BaseModel):
+    location: str = Field(description="City name or coordinates")
+    units: Literal["celsius", "fahrenheit"] = Field(
+        default="celsius",
+        description="Temperature unit preference",
+    )
+    include_forecast: bool = Field(default=False, description="Include 5-day forecast")
+
+@tool(args_schema=WeatherInput)
+def get_weather(location: str, units: str = "celsius", include_forecast: bool = False) -&gt; str:
+    """Get current weather and optional forecast."""
+    temp = 22 if units == "celsius" else 72
+    result = f"Current weather in {location}: {temp}°{units[0].upper()}"
+    if include_forecast:
+        result += "\nNext 5 days: Sunny"
+    return result</code></pre>
+
+        <img src="./img/advanced-tools.png" alt="Diagram of Advanced Tools in LangChain comparing Pydantic args_schema input validation on the left with the 3-step Manual Tool-Calling Loop (Model, Execute Tools, Final Answer) on the right." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="binding-tools">4. Binding Tools &amp; The Manual Tool-Calling Loop (<code>bind_tools</code>)</h2>
+        <p>When calling a model <strong>directly</strong> (outside an agent), attach tools with <code>model.bind_tools(...)</code>:</p>
+        <pre><code class="language-python">from langchain.chat_models import init_chat_model
+
+model = init_chat_model("openai:gpt-5-nano")
+tools = [get_weather]
+tools_by_name = {t.name: t for t in tools}
+
+model_with_tools = model.bind_tools(tools)
+
+# Step 1: Model generates tool_calls
+messages = [{"role": "user", "content": "What's the weather in Boston and Tokyo?"}]
+ai_msg = model_with_tools.invoke(messages)
+messages.append(ai_msg)
+
+print(ai_msg.tool_calls)
+# [
+#   {'name': 'get_weather', 'args': {'location': 'Boston'}, 'id': 'call_1'},
+#   {'name': 'get_weather', 'args': {'location': 'Tokyo'},  'id': 'call_2'},
+# ]
+
+# Step 2: Execute each requested tool (notice parallel tool calls!)
+for tool_call in ai_msg.tool_calls:
+    tool_result = tools_by_name[tool_call["name"]].invoke(tool_call)
+    messages.append(tool_result)  # Automatically returns a ToolMessage with matching tool_call_id
+
+# Step 3: Send ToolMessages back to the model for the final answer
+final_response = model_with_tools.invoke(messages)
+print(final_response.content)</code></pre>
+
+        <p>Useful <code>bind_tools</code> options:</p>
+        <ul>
+          <li><code>tool_choice="any"</code> — Force the model to call <em>some</em> bound tool.</li>
+          <li><code>tool_choice="get_weather"</code> — Force a <em>specific</em> tool.</li>
+          <li><code>parallel_tool_calls=False</code> — Disable calling multiple tools in one turn (enabled by default on most models).</li>
+        </ul>
+
+        <h2 id="tool-runtime">5. Accessing Context Inside Tools (<code>ToolRuntime</code>)</h2>
+        <p>In real apps, tools shouldn't trust the LLM to pass sensitive values like <code>user_id</code>. Instead, inject them safely via <strong><code>ToolRuntime</code></strong> (which is hidden from the LLM's tool schema):</p>
+        <pre><code class="language-python">from langchain.tools import tool, ToolRuntime
+
+@tool
+def create_document(title: str, body: str, runtime: ToolRuntime) -&gt; str:
+    """Create a document in the application database."""
+    # Trusted identity from invoke-time context, NOT supplied by the LLM
+    user_id = runtime.context.user_id
+    # Also available: runtime.state, runtime.store, runtime.stream_writer
+    return f"Created '{title}' for user {user_id}"</code></pre>
+        <blockquote>
+          <strong>Reserved argument names:</strong> Never name your own LLM-facing tool arguments <code>runtime</code> or <code>config</code> — LangChain reserves them for <code>ToolRuntime</code> and <code>RunnableConfig</code>.
+        </blockquote>
+
+        <img src="./img/toolruntime-and-mcp.png" alt="Diagram comparing ToolRuntime for safely injecting trusted context like user_id into tools with MCPAdapter for discovering and loading tools from external MCP servers." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="server-side-tools-and-mcp">6. Server-Side Tools &amp; MCP (<code>MCPAdapter</code>)</h2>
+        <p>Beyond custom Python functions, LangChain supports two more tool sources:</p>
+        <ol>
+          <li><strong>Server-side (provider built-in) tools</strong> — Executed directly on the model provider's servers (e.g., web search, code interpreter):</li>
+        </ol>
+        <pre><code class="language-python">model_with_tools = model.bind_tools([{"type": "web_search"}])</code></pre>
+        <ol start="2">
+          <li><strong>MCP (Model Context Protocol) tools</strong> — Connect to any MCP server and automatically convert its tools into LangChain tools using <code>MCPAdapter</code> (<code>pip install "langchain[mcp]"</code>):</li>
+        </ol>
+        <pre><code class="language-python">from langchain.mcp import MCPAdapter
+
+async with MCPAdapter("https://docs.langchain.com/mcp") as adapter:
+    tools = await adapter.list_tools()</code></pre>
+
+        <h2 id="key-takeaways">7. Key Takeaways</h2>
+        <ul>
+          <li>Define tools with <code>@tool</code> (+ type hints + clear docstring + <code>snake_case</code> name), or <code>args_schema=MyPydanticModel</code> for complex inputs.</li>
+          <li><code>model.bind_tools([...])</code> lets the model request tools via <code>ai_msg.tool_calls</code>; executing <code>tool.invoke(tool_call)</code> returns a <code>ToolMessage</code> linked by <code>tool_call_id</code>.</li>
+          <li>Use <code>runtime: ToolRuntime</code> to access trusted <code>context</code>, <code>state</code>, <code>store</code>, and <code>stream_writer</code> without exposing them to the LLM.</li>
+          <li>Use <code>MCPAdapter</code> to plug external MCP servers straight into your tools list.</li>
+        </ul>
+
+        <h2 id="sources">8. Sources</h2>
+        <ul class="sources">
+          <li><a href="https://docs.langchain.com/oss/python/langchain/tools" target="_blank" rel="noopener">LangChain Docs — Tools</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/models#tool-calling" target="_blank" rel="noopener">LangChain Docs — Models: Tool Calling</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/mcp" target="_blank" rel="noopener">LangChain Docs — MCP</a></li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="Lesson navigation">
+      <a href="/writing/langchain-models-and-messages/">
+        <span class="post-nav__label">← previous · lesson 01</span>
+        <span class="post-nav__title">Models &amp; Messages</span>
+      </a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
