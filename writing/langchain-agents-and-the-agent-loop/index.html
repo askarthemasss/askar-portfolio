@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents (create_agent) &amp; The Agent Loop · LangChain Lesson 03 · Mohamed Askar</title>
+  <meta name="description" content="How create_agent automates the model-tool execution loop on top of LangGraph, defining custom AgentState schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-agents-and-the-agent-loop/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Agents (create_agent) &amp; The Agent Loop · LangChain Lesson 03">
+  <meta property="og:description" content="How create_agent automates the model-tool execution loop on top of LangGraph, defining custom AgentState schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-agents-and-the-agent-loop/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Agents (create_agent) &amp; The Agent Loop · LangChain Lesson 03">
+  <meta name="twitter:description" content="How create_agent automates the model-tool execution loop on top of LangGraph, defining custom AgentState schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lesson 3: Agents (create_agent) & The Agent Loop",
+      "description": "How create_agent automates the model-tool execution loop on top of LangGraph, defining custom AgentState schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-agents-and-the-agent-loop/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-agents-and-the-agent-loop/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "agents", "create_agent", "langgraph", "streaming"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 03 · langchain</p>
+        <h1 class="post__title">Agents (<code>create_agent</code>) &amp; The Agent Loop</h1>
+        <p class="post__summary">How <code>create_agent</code> automates the model-tool execution loop on top of LangGraph, defining custom <code>AgentState</code> schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-11">11 dec 2026</time></span>
+          <span>7 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#what-is-an-agent"><span class="post-toc__num">01</span>What is an Agent?</a></li>
+          <li><a href="#creating-an-agent"><span class="post-toc__num">02</span>Creating an Agent with create_agent</a></li>
+          <li><a href="#agent-state"><span class="post-toc__num">03</span>Agent State (AgentState &amp; state_schema)</a></li>
+          <li><a href="#multi-turn-threads"><span class="post-toc__num">04</span>Multi-Turn Invocation (Threads)</a></li>
+          <li><a href="#streaming-agent-progress"><span class="post-toc__num">05</span>Streaming Agent Progress</a></li>
+          <li><a href="#key-takeaways"><span class="post-toc__num">06</span>Key Takeaways</a></li>
+          <li><a href="#sources"><span class="post-toc__num">07</span>Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="what-is-an-agent">1. What is an Agent?</h2>
+        <p>An <strong>Agent</strong> is a model calling tools in a loop until a task is complete:</p>
+        <ol>
+          <li><strong>Model call</strong> — The LLM inspects the conversation and decides to either call one or more tools or answer directly.</li>
+          <li><strong>Tool execution</strong> — The harness executes the requested tools and appends <code>ToolMessage</code> results to state.</li>
+          <li><strong>Repeat or finish</strong> — The loop repeats until the model returns a final <code>AIMessage</code> with no tool calls.</li>
+        </ol>
+        <blockquote>
+          <strong>Core formula: <code>Agent = Model + Harness</code>.</strong> The <strong>harness</strong> is everything around that loop — the system prompt, tools, state, and middleware. Its job is to get the model the right context at the right time.
+        </blockquote>
+        <p><em>In <a href="/writing/langchain-tools-and-tool-calling/">Lesson 2</a> you wrote the <code>for tool_call in ai_msg.tool_calls</code> loop manually. <code>create_agent</code> automates that entire loop — and compiles to a LangGraph graph under the hood.</em></p>
+
+        <img src="./img/agents-and-loop.png" alt="Diagram of Agents and the Agent Loop showing the cycle of 1. Model Call, 2. Tool Execution, and 3. Repeat or Finish, alongside create_agent configuration and AgentState typed state container." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="creating-an-agent">2. Creating an Agent with <code>create_agent</code></h2>
+        <pre><code class="language-python">from langchain.agents import create_agent
+from langchain.tools import tool
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Get current weather for a city."""
+    return f"It's 72°F and sunny in {city}."
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",   # "provider:model" string or an initialized model
+    tools=[get_weather],          # @tool functions, Python callables, or tool dicts
+    system_prompt="You are a helpful assistant. Be concise and accurate.",
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
+)
+print(result["messages"][-1].content)</code></pre>
+
+        <p><strong>Key <code>create_agent</code> parameters to know:</strong></p>
+        <ul>
+          <li><code>model</code> — <code>"provider:model"</code> string or an <code>init_chat_model(...)</code> instance.</li>
+          <li><code>tools</code> — Tools the agent can call.</li>
+          <li><code>system_prompt</code> — Static string or <code>SystemMessage</code> (use middleware for dynamic runtime prompts).</li>
+          <li><code>state_schema</code> — Custom <code>AgentState</code> subclass for extra state fields.</li>
+          <li><code>context_schema</code> — Static invoke-time dependency injection (<code>Runtime.context</code>).</li>
+          <li><code>response_format</code> — Structured output schema <em>(Lesson 4)</em>.</li>
+          <li><code>checkpointer</code> / <code>store</code> — Short-term and long-term memory <em>(Lesson 5)</em>.</li>
+          <li><code>middleware</code> — Hooks around model/tool calls <em>(Lesson 6)</em>.</li>
+        </ul>
+
+        <h2 id="agent-state">3. Agent State (<code>AgentState</code> &amp; <code>state_schema</code>)</h2>
+        <p>Every agent tracks execution through <strong><code>AgentState</code></strong>, a typed dict passed between steps.</p>
+        <ul>
+          <li>Built-in field: <code>messages: list[BaseMessage]</code> (append-only conversation history).</li>
+          <li>Need custom fields (like <code>user_id</code> or <code>call_count</code>)? Subclass <code>AgentState</code> and pass <code>state_schema=</code>:</li>
+        </ul>
+        <pre><code class="language-python">from langchain.agents import AgentState, create_agent
+
+class MyState(AgentState):
+    user_id: str
+    call_count: int
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[],
+    state_schema=MyState,
+)</code></pre>
+
+        <h2 id="multi-turn-threads">4. Multi-Turn Invocation (Threads)</h2>
+        <p>Calling <code>agent.invoke(...)</code> updates state for one run. To keep conversation history across turns, attach a <strong>checkpointer</strong> and pass the same <code>thread_id</code>:</p>
+        <pre><code class="language-python">from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[get_weather],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": str(uuid7())}}
+
+# Turn 1
+agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config=config,
+)
+
+# Turn 2 — reusing thread_id preserves history
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
+    config=config,
+)</code></pre>
+
+        <img src="./img/multi-turn-and-streaming.png" alt="Diagram of Multi-Turn Agents and Streaming comparing thread_id state persistence via a Checkpointer on the left with real-time streamed tool calls, tool results, and message tokens on the right." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="streaming-agent-progress">5. Streaming Agent Progress</h2>
+        <p><code>invoke</code> waits for the entire loop to finish. To show live progress (tool calls + intermediate messages), stream events:</p>
+        <pre><code class="language-python">from langchain.messages import AIMessage, HumanMessage
+
+stream = agent.stream_events(
+    {"messages": [{"role": "user", "content": "Search for AI news and summarize the findings"}]},
+    version="v3",
+)
+for snapshot in stream.values:
+    latest = snapshot["messages"][-1]
+    if latest.content:
+        role = "User" if isinstance(latest, HumanMessage) else "Agent"
+        print(f"{role}: {latest.content}")
+    elif latest.tool_calls:
+        print(f"Calling tools: {[tc['name'] for tc in latest.tool_calls]}")</code></pre>
+
+        <h2 id="key-takeaways">6. Key Takeaways</h2>
+        <ul>
+          <li><strong>Agent = Model + Harness</strong>; <code>create_agent</code> replaces legacy <code>AgentExecutor</code> and runs on LangGraph under the hood.</li>
+          <li>Subclass <code>AgentState</code> (<code>state_schema=</code>) to track custom state alongside <code>messages</code>.</li>
+          <li>Attach a <code>checkpointer</code> + <code>thread_id</code> for multi-turn conversations, and use streaming for real-time UX.</li>
+          <li>Extend <code>create_agent</code> with <strong>middleware</strong> for retries, summarization, guardrails, and HITL (or use <strong>Deep Agents</strong> for a batteries-included harness).</li>
+        </ul>
+
+        <h2 id="sources">7. Sources</h2>
+        <ul class="sources">
+          <li><a href="https://docs.langchain.com/oss/python/langchain/agents" target="_blank" rel="noopener">LangChain Docs — Agents</a></li>
+          <li><a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent" target="_blank" rel="noopener">LangChain Reference — <code>create_agent</code> API</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/streaming" target="_blank" rel="noopener">LangChain Docs — Streaming</a></li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="Lesson navigation">
+      <a href="/writing/langchain-tools-and-tool-calling/">
+        <span class="post-nav__label">← previous · lesson 02</span>
+        <span class="post-nav__title">Tools &amp; Tool Calling</span>
+      </a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
