@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models &amp; Messages · LangChain Lesson 01 · Mohamed Askar</title>
+  <meta name="description" content="How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with content_blocks.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-models-and-messages/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Models &amp; Messages · LangChain Lesson 01">
+  <meta property="og:description" content="How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with content_blocks.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-models-and-messages/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Models &amp; Messages · LangChain Lesson 01">
+  <meta name="twitter:description" content="How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with content_blocks.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lesson 1: Models & Messages",
+      "description": "How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with content_blocks.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-models-and-messages/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-models-and-messages/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "chat-models", "messages", "streaming", "ai-agents"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 01 · langchain</p>
+        <h1 class="post__title">Models &amp; Messages</h1>
+        <p class="post__summary">How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with <code>content_blocks</code>.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-11">11 dec 2026</time></span>
+          <span>6 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#roadmap"><span class="post-toc__num">00</span>Series Roadmap</a></li>
+          <li><a href="#what-is-a-chat-model"><span class="post-toc__num">01</span>What is a Chat Model?</a></li>
+          <li><a href="#what-are-messages"><span class="post-toc__num">02</span>What are Messages?</a></li>
+          <li><a href="#three-ways-to-call-a-model"><span class="post-toc__num">03</span>Three Ways to Call a Model</a></li>
+          <li><a href="#streaming-and-content-blocks"><span class="post-toc__num">04</span>Streaming &amp; content_blocks</a></li>
+          <li><a href="#key-takeaways"><span class="post-toc__num">05</span>Key Takeaways</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="roadmap">Series Roadmap</h2>
+        <p>We are going through modern LangChain step by step across nine focused lessons:</p>
+        <ol>
+          <li><strong>Models &amp; Messages</strong> <em>(this lesson)</em></li>
+          <li><strong>Tools &amp; Tool Calling</strong></li>
+          <li><strong>Agents (<code>create_agent</code>) &amp; The Agent Loop</strong></li>
+          <li><strong>Structured Output</strong></li>
+          <li><strong>Memory &amp; Persistence (Short-Term vs. Long-Term)</strong></li>
+          <li><strong>Middleware, Context Engineering &amp; Human-in-the-Loop</strong></li>
+          <li><strong>RAG (Documents, Splitters, Embeddings, Vector Stores, Retrievers)</strong></li>
+          <li><strong>LangGraph (<code>StateGraph</code>, Nodes, Edges, <code>Command</code>, <code>Send</code>)</strong></li>
+          <li><strong>Multi-Agent Patterns &amp; LangSmith</strong></li>
+        </ol>
+
+        <h2 id="what-is-a-chat-model">1. What is a Chat Model?</h2>
+        <p>A <strong>Chat Model</strong> is the reasoning engine in LangChain. Instead of coupling your code to a single LLM vendor's SDK, LangChain gives you <strong>one unified interface</strong> that works across OpenAI, Anthropic, Google Gemini, and more.</p>
+
+        <img src="./img/chat-models.png" alt="Diagram of Chat Models in LangChain showing OpenAI, Anthropic, and Google Gemini connecting through a Unified Interface with three execution methods: invoke(), stream(), and batch()." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <p>The modern way to create one is <code>init_chat_model</code>:</p>
+        <pre><code class="language-python">from langchain.chat_models import init_chat_model
+
+# Switch providers by changing just the string!
+model = init_chat_model("openai:gpt-5-nano")
+# or: init_chat_model("anthropic:claude-sonnet-4-6")
+# or: init_chat_model("google_genai:gemini-2.5-flash-lite")</code></pre>
+
+        <p>Every chat model supports three core execution methods:</p>
+        <ul>
+          <li><code>model.invoke(input)</code> — Run once and wait for the full response.</li>
+          <li><code>model.stream(input)</code> — Stream tokens/chunks as they are generated.</li>
+          <li><code>model.batch([input1, input2])</code> — Run multiple inputs in parallel.</li>
+        </ul>
+
+        <h2 id="what-are-messages">2. What are Messages?</h2>
+        <p><strong>Messages</strong> are the fundamental unit of conversation passed into and returned by a chat model. Every message has three parts:</p>
+        <ol>
+          <li><strong>Role</strong> — Who is speaking.</li>
+          <li><strong>Content</strong> — Text or multimodal data (images, audio, files, reasoning).</li>
+          <li><strong>Metadata</strong> — Message ID, token usage (<code>usage_metadata</code>), provider details.</li>
+        </ol>
+
+        <img src="./img/messages-in-langchain.png" alt="Diagram of Messages in LangChain showing the three parts (Role, Content, Metadata) and four message types: SystemMessage, HumanMessage, AIMessage, and ToolMessage." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <p>There are <strong>4 message types</strong> to know:</p>
+        <div class="table-scroll" role="region" aria-label="LangChain message types, roles, and purposes" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Message Type</th>
+                <th scope="col">Role</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>SystemMessage</code></th>
+                <td><code>system</code></td>
+                <td>Sets rules, persona, and instructions for the model</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>HumanMessage</code></th>
+                <td><code>user</code></td>
+                <td>Input from the end user</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>AIMessage</code></th>
+                <td><code>assistant</code></td>
+                <td>Response from the model (text, reasoning, and/or tool calls)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ToolMessage</code></th>
+                <td><code>tool</code></td>
+                <td>Result returned after executing a tool the model requested</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="three-ways-to-call-a-model">3. Three Ways to Call a Model</h2>
+
+        <img src="./img/three-ways-to-call.png" alt="Visual comparison of three ways to call a model: A. Simple Text Prompt, B. Message Objects, and C. Dictionary Format." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h3>A. Simple text prompt</h3>
+        <p>Best for a quick, one-off request with no conversation history:</p>
+        <pre><code class="language-python">response = model.invoke("Explain recursion in one sentence.")
+print(response.content)</code></pre>
+
+        <h3>B. Message objects</h3>
+        <p>Best for multi-turn conversations and full typed control:</p>
+        <pre><code class="language-python">from langchain.messages import SystemMessage, HumanMessage
+
+messages = [
+    SystemMessage("You are a concise Python tutor."),
+    HumanMessage("What is a list comprehension?"),
+]
+
+response = model.invoke(messages)  # Returns an AIMessage
+print(response.content)
+print(response.usage_metadata)     # Token counts (input, output, total)</code></pre>
+
+        <h3>C. Dictionary format</h3>
+        <p>OpenAI-style shorthand when working with plain JSON/dict structures:</p>
+        <pre><code class="language-python">messages = [
+    {"role": "system", "content": "You are a concise Python tutor."},
+    {"role": "user", "content": "What is a list comprehension?"},
+]
+response = model.invoke(messages)</code></pre>
+
+        <h2 id="streaming-and-content-blocks">4. Streaming &amp; <code>content_blocks</code></h2>
+
+        <img src="./img/streaming-and-content-blocks.png" alt="Diagram of streaming and content_blocks showing live tokens streaming in real time and assembling into Text, Reasoning, Citation, and Image content blocks." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <ul>
+          <li><strong>Streaming</strong> prints output as it arrives instead of waiting for the full reply:</li>
+        </ul>
+        <pre><code class="language-python">for chunk in model.stream("Write a 3-line poem about coding."):
+    print(chunk.content, end="", flush=True)</code></pre>
+        <ul>
+          <li><strong><code>content_blocks</code></strong> — Modern models can return more than plain text (e.g., reasoning/thinking blocks, citations, images). <code>response.content_blocks</code> gives you a standardized list of typed blocks across all providers, rather than raw provider-specific formats.</li>
+        </ul>
+
+        <h2 id="key-takeaways">5. Key Takeaways</h2>
+        <ul>
+          <li>Use <code>init_chat_model("provider:model")</code> for a provider-agnostic model interface.</li>
+          <li>Know the 3 methods: <code>.invoke()</code>, <code>.stream()</code>, <code>.batch()</code>.</li>
+          <li>Know the 4 message types: <code>SystemMessage</code>, <code>HumanMessage</code>, <code>AIMessage</code>, <code>ToolMessage</code>.</li>
+          <li><code>AIMessage</code> carries <code>.content</code>, <code>.content_blocks</code>, and <code>.usage_metadata</code>.</li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="Lesson navigation">
+      <a href="/writing/langchain-overview/">
+        <span class="post-nav__label">← previous · overview</span>
+        <span class="post-nav__title">LangChain Overview: The Stack, Core Primitives, and Ecosystem</span>
+      </a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
