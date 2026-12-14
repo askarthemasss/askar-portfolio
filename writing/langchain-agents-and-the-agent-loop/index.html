@@ -187,7 +187,7 @@ print(result["messages"][-1].content)</code></pre>
           <li><code>system_prompt</code> — Static string or <code>SystemMessage</code> (use middleware for dynamic runtime prompts).</li>
           <li><code>state_schema</code> — Custom <code>AgentState</code> subclass for extra state fields.</li>
           <li><code>context_schema</code> — Static invoke-time dependency injection (<code>Runtime.context</code>).</li>
-          <li><code>response_format</code> — Structured output schema <em>(Lesson 4)</em>.</li>
+          <li><code>response_format</code> — Structured output schema <em>(<a href="/writing/langchain-structured-output/">Lesson 4</a>)</em>.</li>
           <li><code>checkpointer</code> / <code>store</code> — Short-term and long-term memory <em>(Lesson 5)</em>.</li>
           <li><code>middleware</code> — Hooks around model/tool calls <em>(Lesson 6)</em>.</li>
         </ul>
@@ -313,7 +313,10 @@ for snapshot in stream.values:
         <span class="post-nav__label">← previous · lesson 02</span>
         <span class="post-nav__title">Tools &amp; Tool Calling</span>
       </a>
-      <span></span>
+      <a href="/writing/langchain-structured-output/">
+        <span class="post-nav__label">next · lesson 04 →</span>
+        <span class="post-nav__title">Structured Output</span>
+      </a>
     </nav>
   </main>
 

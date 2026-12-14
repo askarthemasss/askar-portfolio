@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structured Output · LangChain Lesson 04 · Mohamed Askar</title>
+  <meta name="description" content="Constraining chat models and agents to return schema-validated data with with_structured_output, response_format, ProviderStrategy, ToolStrategy, handle_errors, and ModelRefusalMiddleware.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-structured-output/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Structured Output · LangChain Lesson 04">
+  <meta property="og:description" content="Constraining chat models and agents to return schema-validated data with with_structured_output, response_format, ProviderStrategy, ToolStrategy, handle_errors, and ModelRefusalMiddleware.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-structured-output/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Structured Output · LangChain Lesson 04">
+  <meta name="twitter:description" content="Constraining chat models and agents to return schema-validated data with with_structured_output, response_format, ProviderStrategy, ToolStrategy, handle_errors, and ModelRefusalMiddleware.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lesson 4: Structured Output",
+      "description": "Constraining chat models and agents to return schema-validated data with with_structured_output, response_format, ProviderStrategy, ToolStrategy, handle_errors, and ModelRefusalMiddleware.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-structured-output/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-structured-output/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "structured-output", "pydantic", "response_format", "ai-agents"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 04 · langchain</p>
+        <h1 class="post__title">Structured Output</h1>
+        <p class="post__summary">Constraining chat models and agents to return schema-validated data with <code>with_structured_output</code>, <code>response_format</code>, <code>ProviderStrategy</code>, <code>ToolStrategy</code>, <code>handle_errors</code>, and <code>ModelRefusalMiddleware</code>.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-14">14 dec 2026</time></span>
+          <span>7 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#what-is-structured-output"><span class="post-toc__num">01</span>What is Structured Output?</a></li>
+          <li><a href="#with-structured-output"><span class="post-toc__num">02</span>Standalone Model Structured Output</a></li>
+          <li><a href="#agent-structured-output"><span class="post-toc__num">03</span>Agent Structured Output (response_format)</a></li>
+          <li><a href="#provider-strategy"><span class="post-toc__num">04</span>ProviderStrategy (Native Output)</a></li>
+          <li><a href="#tool-strategy"><span class="post-toc__num">05</span>ToolStrategy (Tool-Calling Output)</a></li>
+          <li><a href="#validation-and-refusals"><span class="post-toc__num">06</span>Validation Error Handling &amp; Refusals</a></li>
+          <li><a href="#key-takeaways"><span class="post-toc__num">07</span>Key Takeaways</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">08</span>Keywords &amp; Definitions</a></li>
+          <li><a href="#sources"><span class="post-toc__num">09</span>Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="what-is-structured-output">1. What is Structured Output?</h2>
+        <p><strong>Structured Output</strong> is the technique of constraining a chat model or agent to return data that strictly conforms to a predefined, machine-readable format (such as a Pydantic model, dataclass, <code>TypedDict</code>, or JSON object) instead of free-form natural language.</p>
+        <p>An <strong>Output Schema</strong> is the formal definition of the fields, types, constraints, and descriptions that the model's response must satisfy.</p>
+        <p>Supported schema types:</p>
+        <ul>
+          <li><strong>Pydantic <code>BaseModel</code></strong> — Returns a validated Pydantic instance (best for field constraints like <code>ge</code>/<code>le</code>, <code>Literal</code>, and descriptions).</li>
+          <li><strong>Dataclass / <code>TypedDict</code></strong> — Lightweight typed structures (returns a <code>dict</code>, or dataclass with <code>ToolStrategy</code>).</li>
+          <li><strong>JSON Schema <code>dict</code></strong> — Dynamic schemas (must include top-level <code>title</code> and <code>description</code>, and must be wrapped explicitly in a strategy for agents).</li>
+          <li><strong><code>Union[SchemaA, SchemaB]</code></strong> — Lets the model choose the most appropriate schema based on context (with <code>ToolStrategy</code>).</li>
+        </ul>
+
+        <h2 id="with-structured-output">2. Standalone Model Structured Output (<code>with_structured_output</code>)</h2>
+        <p><strong><code>model.with_structured_output(schema)</code></strong> wraps a standalone chat model (outside an agent loop) so every <code>.invoke()</code> call directly returns an object matching your schema instead of a plain <code>AIMessage</code>:</p>
+
+        <img src="./img/with-structured-output.png" alt="Diagram of Structured Output in LangChain showing with_structured_output() transforming a free-form text response about Inception into structured JSON data matching the Movie schema (title, year, director, rating)." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <pre><code class="language-python">from pydantic import BaseModel, Field
+from langchain.chat_models import init_chat_model
+
+class Movie(BaseModel):
+    """A movie with details."""
+    title: str = Field(description="The title of the movie")
+    year: int = Field(description="The year the movie was released")
+    director: str = Field(description="The director of the movie")
+    rating: float = Field(description="The movie's rating out of 10")
+
+model = init_chat_model("openai:gpt-5-nano")
+model_with_structure = model.with_structured_output(Movie)
+
+response = model_with_structure.invoke("Provide details about the movie Inception")
+print(response)
+# Movie(title='Inception', year=2010, director='Christopher Nolan', rating=8.8)</code></pre>
+
+        <h2 id="agent-structured-output">3. Agent Structured Output (<code>response_format</code> &amp; <code>structured_response</code>)</h2>
+        <p><strong><code>response_format</code></strong> is the parameter on <code>create_agent</code> that tells the agent to capture and validate its final output against a schema. Once generated, the validated object is returned under the <strong><code>structured_response</code></strong> key of the agent's final state.</p>
+        <p>When you pass a schema class directly (e.g., <code>response_format=ContactInfo</code>), LangChain checks the model's profile and automatically picks:</p>
+        <ul>
+          <li><strong><code>ProviderStrategy</code></strong> — if the provider natively supports structured output (OpenAI, Anthropic, Gemini, xAI).</li>
+          <li><strong><code>ToolStrategy</code></strong> — for all other models that support tool calling.</li>
+        </ul>
+        <blockquote>
+          <strong>Note:</strong> Raw JSON Schema dicts are not auto-detected — wrap them explicitly in <code>ProviderStrategy(schema)</code> or <code>ToolStrategy(schema)</code>.
+        </blockquote>
+
+        <img src="./img/agent-structured-output.png" alt="Diagram of Agent Structured Output showing 1. User Message flowing into 2. Agent with response_format and returning 3. structured_response, comparing ProviderStrategy (Native) and ToolStrategy (Fallback)." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="provider-strategy">4. <code>ProviderStrategy</code> (Native Structured Output)</h2>
+        <p><strong><code>ProviderStrategy</code></strong> uses a model provider's built-in structured output API (constrained decoding) so the vendor enforces your schema directly during generation — making it the most reliable option when available.</p>
+        <pre><code class="language-python">from pydantic import BaseModel, Field
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ProviderStrategy
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+    name: str = Field(description="The name of the person")
+    email: str = Field(description="The email address of the person")
+    phone: str = Field(description="The phone number of the person")
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    response_format=ContactInfo,  # Auto-selects ProviderStrategy when supported
+    # Or explicitly with strict mode (langchain&gt;=1.2, supported by OpenAI/xAI):
+    # response_format=ProviderStrategy(ContactInfo, strict=True),
+)
+
+result = agent.invoke({
+    "messages": [
+        {"role": "user", "content": "Extract contact info: John Doe, john@example.com, (555) 123-4567"}
+    ]
+})
+print(result["structured_response"])
+# ContactInfo(name='John Doe', email='john@example.com', phone='(555) 123-4567')</code></pre>
+
+        <h2 id="tool-strategy">5. <code>ToolStrategy</code> (Tool-Calling Structured Output)</h2>
+        <p><strong><code>ToolStrategy</code></strong> enforces structured output by turning your schema into a synthetic tool call under the hood. It works with any tool-calling model and unlocks <strong>Union schemas</strong>, custom <strong><code>tool_message_content</code></strong>, and <strong>automatic retry on validation errors</strong>.</p>
+        <pre><code class="language-python">from typing import Literal, Union
+from pydantic import BaseModel, Field
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+
+class ProductReview(BaseModel):
+    rating: int | None = Field(description="Rating 1-5", ge=1, le=5)
+    sentiment: Literal["positive", "negative"]
+    key_points: list[str]
+
+class CustomerComplaint(BaseModel):
+    issue_type: Literal["product", "service", "shipping", "billing"]
+    severity: Literal["low", "medium", "high"]
+    description: str
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[],
+    response_format=ToolStrategy(
+        schema=Union[ProductReview, CustomerComplaint],
+        tool_message_content="Feedback recorded!",
+    ),
+)
+
+result = agent.invoke({
+    "messages": [{"role": "user", "content": "Analyze: 'Great product: 5/5 stars. Fast shipping, but expensive'"}]
+})
+print(result["structured_response"])
+# ProductReview(rating=5, sentiment='positive', key_points=['fast shipping', 'expensive'])</code></pre>
+
+        <h2 id="validation-and-refusals">6. Validation Error Handling &amp; Model Refusals</h2>
+
+        <img src="./img/toolstrategy-validation.png" alt="Diagram of ToolStrategy and Validation showing Schema flowing through ToolStrategy, Model Output, and Validation Check, branching to structured_response on success or Retry with feedback on error alongside handle_errors options." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <ul>
+          <li><strong>Validation Error Handling (<code>handle_errors</code>)</strong> — The mechanism in <code>ToolStrategy</code> that catches schema validation errors (e.g., <code>rating=10</code> when <code>le=5</code>) or multiple structured output calls, returns the error to the model as a <code>ToolMessage</code>, and lets the model self-correct automatically:
+            <ul>
+              <li><code>handle_errors=True</code> <em>(default)</em> — Retry with the default error feedback template.</li>
+              <li><code>handle_errors="Custom guidance..."</code> — Always retry with a fixed message.</li>
+              <li><code>handle_errors=ValueError</code> or <code>(ValueError, TypeError)</code> — Retry only on specific exception types.</li>
+              <li><code>handle_errors=my_fn</code> — Custom <code>Callable[[Exception], str]</code> (can branch on <code>StructuredOutputValidationError</code> / <code>MultipleStructuredOutputsError</code>).</li>
+              <li><code>handle_errors=False</code> — No retries; raise immediately.</li>
+            </ul>
+          </li>
+          <li><strong>Model Refusal (<code>ModelRefusalMiddleware</code>)</strong> — A refusal occurs when an LLM declines to answer and produces no structured output. Adding <code>ModelRefusalMiddleware()</code> (<code>langchain&gt;=1.4.9</code>) raises a consistent <code>ModelRefusalError</code> across both strategies.</li>
+        </ul>
+
+        <h2 id="key-takeaways">7. Key Takeaways</h2>
+        <ul>
+          <li>Use <code>model.with_structured_output(Schema)</code> for standalone models and <code>create_agent(..., response_format=Schema)</code> for agents (read from <code>result["structured_response"]</code>).</li>
+          <li>Passing a schema class directly auto-selects <strong><code>ProviderStrategy</code></strong> when supported, falling back to <strong><code>ToolStrategy</code></strong>.</li>
+          <li>Use <strong><code>ToolStrategy</code></strong> explicitly for <code>Union</code> schemas, custom <code>tool_message_content</code>, or customized validation retries via <code>handle_errors</code>.</li>
+        </ul>
+
+        <h2 id="keywords-and-definitions">8. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>Structured Output</dt>
+            <dd>Constraining a chat model or agent to return data that strictly conforms to a predefined, machine-readable format (Pydantic model, dataclass, <code>TypedDict</code>, or JSON object) instead of free-form natural language.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Output Schema</dt>
+            <dd>The formal definition of the fields, types, constraints, and descriptions that a model's response must satisfy.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>model.with_structured_output(schema)</code></dt>
+            <dd>Wraps a standalone chat model (outside an agent loop) so every <code>.invoke()</code> call directly returns an object matching your schema instead of a plain <code>AIMessage</code>.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>response_format</code> &amp; <code>structured_response</code></dt>
+            <dd><code>response_format</code> configures <code>create_agent</code> to validate its final output against a schema, and <code>structured_response</code> is the key in the agent's final state holding that validated object.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>ProviderStrategy</code></dt>
+            <dd>Uses a model provider's built-in structured output API (constrained decoding) so the vendor enforces your schema directly during generation.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>ToolStrategy</code></dt>
+            <dd>Enforces structured output by turning your schema into a synthetic tool call under the hood, enabling <code>Union</code> schemas, custom <code>tool_message_content</code>, and automatic validation retries on any tool-calling model.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Validation Error Handling (<code>handle_errors</code>)</dt>
+            <dd>The <code>ToolStrategy</code> option that catches schema validation errors or multiple structured output calls, returns error feedback as a <code>ToolMessage</code>, and lets the model self-correct automatically.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Model Refusal (<code>ModelRefusalMiddleware</code>)</dt>
+            <dd>Handles cases where an LLM declines to answer and produces no structured output by raising a consistent <code>ModelRefusalError</code> across both strategies.</dd>
+          </div>
+        </dl>
+
+        <h2 id="sources">9. Sources</h2>
+        <ul class="sources">
+          <li><a href="https://docs.langchain.com/oss/python/langchain/structured-output" target="_blank" rel="noopener">LangChain Docs — Structured Output</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/models#structured-output" target="_blank" rel="noopener">LangChain Docs — Models: Structured Output</a></li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="Lesson navigation">
+      <a href="/writing/langchain-agents-and-the-agent-loop/">
+        <span class="post-nav__label">← previous · lesson 03</span>
+        <span class="post-nav__title">Agents (create_agent) &amp; The Agent Loop</span>
+      </a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
