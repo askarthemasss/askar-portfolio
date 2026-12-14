@@ -38,7 +38,7 @@
       "headline": "Lesson 3: Agents (create_agent) & The Agent Loop",
       "description": "How create_agent automates the model-tool execution loop on top of LangGraph, defining custom AgentState schemas, persisting multi-turn threads with a checkpointer, and streaming live agent events.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "author": {
         "@type": "Person",
         "name": "Mohamed Askar",
@@ -76,7 +76,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css?v=20261202_a11y">
-  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
   <noscript>
     <style>
       .w-theme { display: none !important; }
@@ -140,7 +140,8 @@
           <li><a href="#multi-turn-threads"><span class="post-toc__num">04</span>Multi-Turn Invocation (Threads)</a></li>
           <li><a href="#streaming-agent-progress"><span class="post-toc__num">05</span>Streaming Agent Progress</a></li>
           <li><a href="#key-takeaways"><span class="post-toc__num">06</span>Key Takeaways</a></li>
-          <li><a href="#sources"><span class="post-toc__num">07</span>Sources</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">07</span>Keywords &amp; Definitions</a></li>
+          <li><a href="#sources"><span class="post-toc__num">08</span>Sources</a></li>
         </ol>
       </nav>
 
@@ -261,7 +262,39 @@ for snapshot in stream.values:
           <li>Extend <code>create_agent</code> with <strong>middleware</strong> for retries, summarization, guardrails, and HITL (or use <strong>Deep Agents</strong> for a batteries-included harness).</li>
         </ul>
 
-        <h2 id="sources">7. Sources</h2>
+        <h2 id="keywords-and-definitions">7. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>The Agent Loop</dt>
+            <dd>The iterative execution cycle of model reasoning → tool execution → feeding tool results back to the model until no more tools are needed.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>create_agent</code></dt>
+            <dd>LangChain v1+'s primary agent factory that wires a model, tools, system prompt, state, memory, and middleware into a compiled LangGraph agent loop under the hood.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Agent State (<code>AgentState</code>)</dt>
+            <dd>The shared, structured snapshot of data (starting with conversation messages) that persists and updates across steps of an agent's execution.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Thread (<code>thread_id</code>)</dt>
+            <dd>A unique identifier that groups multiple turns into a single persistent conversation session.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Checkpointer</dt>
+            <dd>A persistence backend that saves snapshots of agent state after each step so conversations can continue across turns or resume after interruptions.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Agent Streaming</dt>
+            <dd>Emitting live intermediate events—such as tool calls, tool results, and state snapshots—while the agent loop is still running, rather than waiting for <code>invoke</code> to finish.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Middleware</dt>
+            <dd>Modular execution hooks that run before or after model and tool calls inside <code>create_agent</code>, letting you add cross-cutting capabilities (like summarization, retries, or human approval) without rewriting the agent loop.</dd>
+          </div>
+        </dl>
+
+        <h2 id="sources">8. Sources</h2>
         <ul class="sources">
           <li><a href="https://docs.langchain.com/oss/python/langchain/agents" target="_blank" rel="noopener">LangChain Docs — Agents</a></li>
           <li><a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent" target="_blank" rel="noopener">LangChain Reference — <code>create_agent</code> API</a></li>

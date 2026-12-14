@@ -703,6 +703,41 @@ footer a:focus-visible {
   word-break: break-word;
 }
 
+/* ── Keywords & Definitions glossary ───────────────── */
+.prose .glossary {
+  margin: 1.15em 0 0;
+  padding: 0;
+  border-top: 1px solid var(--gold-dim);
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.prose .glossary__item {
+  display: grid;
+  grid-template-columns: minmax(175px, 34%) minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  padding: 0.72rem 0;
+  align-items: baseline;
+}
+
+.prose .glossary__item + .glossary__item {
+  border-top: 1px solid var(--gold-dim);
+}
+
+.prose .glossary dt {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--charcoal);
+}
+
+.prose .glossary dd {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--soft-black);
+}
+
 /* ── Tables ────────────────────────────────────────── */
 .prose .table-scroll {
   max-width: 100%;
@@ -948,6 +983,12 @@ footer a:focus-visible {
   .prose pre {
     padding: 0.75rem 0.85rem;
     font-size: 0.75rem;
+  }
+
+  .prose .glossary__item {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 0.65rem 0;
   }
 
   .w-footer__inner {

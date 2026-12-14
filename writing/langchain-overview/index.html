@@ -38,7 +38,7 @@
       "headline": "LangChain Overview: The Stack, Core Primitives, and Ecosystem",
       "description": "The big picture of modern LangChain (v1+): the four-layer stack, core primitives, context engineering and middleware, memory, RAG, multi-agent patterns, LangGraph, LangSmith, and legacy terms.",
       "datePublished": "2026-12-10",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-14",
       "author": {
         "@type": "Person",
         "name": "Mohamed Askar",
@@ -76,7 +76,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css?v=20261202_a11y">
-  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
   <noscript>
     <style>
       .w-theme { display: none !important; }
@@ -143,6 +143,7 @@
           <li><a href="#langgraph-keywords"><span class="post-toc__num">07</span>LangGraph Keywords</a></li>
           <li><a href="#langsmith-keywords"><span class="post-toc__num">08</span>LangSmith Keywords</a></li>
           <li><a href="#legacy-terms"><span class="post-toc__num">09</span>Legacy Terms You'll Still See Online</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">10</span>Keywords &amp; Definitions</a></li>
         </ol>
       </nav>
 
@@ -325,6 +326,58 @@
           <li><strong>LCEL (LangChain Expression Language) &amp; <code>Runnable</code> / <code>|</code> (pipe operator)</strong> — Composing prompts, models, and output parsers (<code>prompt | model | parser</code>). Still exists in <code>langchain-core</code>, though modern apps usually use <code>create_agent</code> or LangGraph.</li>
           <li><strong>Chains (<code>LLMChain</code>, <code>RetrievalQA</code>, <code>AgentExecutor</code>)</strong> — Older abstractions largely replaced by <code>create_agent</code> and LangGraph <code>StateGraph</code>.</li>
         </ul>
+
+        <h2 id="keywords-and-definitions">10. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>Models</dt>
+            <dd>The AI reasoning and representation engines in LangChain that interpret inputs, generate responses, or convert text into numerical vectors through a single, provider-agnostic interface.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Messages</dt>
+            <dd>The fundamental unit of context passed into and returned by chat models, carrying a speaker role, content (text or multimodal), and metadata such as message IDs and token usage.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Tools &amp; External Integrations</dt>
+            <dd>Mechanisms that extend a model beyond plain text generation by allowing it to request external functions, APIs, databases, or standardized tool servers.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Agent</dt>
+            <dd>An AI system in which a model autonomously calls tools in a loop until a given task is complete.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Structured Output</dt>
+            <dd>Constraining a model or agent to return data conforming to a strict, machine-readable schema (Pydantic model, dataclass, or JSON Schema) instead of free-form prose.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Execution Runtime</dt>
+            <dd>The underlying environment (powered by LangGraph) that injects dependencies, memory stores, streaming channels, and execution metadata into tools and middleware while an agent runs.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Agent Control &amp; Safety Layer</dt>
+            <dd>The techniques and execution hooks used to shape what an LLM sees at every step, enforce safety policies, and keep agent behavior reliable in production.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Memory &amp; Persistence</dt>
+            <dd>The systems that let an agent retain and recall information beyond a single model call—either within one conversation (short-term) or across separate sessions (long-term)—by saving state to durable storage.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>RAG (Retrieval-Augmented Generation)</dt>
+            <dd>A technique that retrieves relevant information from external data sources at query time and injects it into the model's context so the LLM can answer accurately using up-to-date or private knowledge.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Multi-Agent Systems</dt>
+            <dd>Architectures that coordinate multiple specialized agents (or dynamically switch agent roles, tools, and prompts) to manage limited context windows, parallelize subtasks, and let teams develop capabilities independently.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>LangGraph</dt>
+            <dd>LangChain's low-level orchestration framework and runtime that models stateful, long-running agent workflows as graphs of shared state, nodes, and edges.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>LangSmith</dt>
+            <dd>LangChain's observability, evaluation, and deployment platform for tracing agent runs, testing quality against datasets, debugging visually in Studio, and hosting agents via Agent Server.</dd>
+          </div>
+        </dl>
       </div>
 
       <footer class="post__footer">

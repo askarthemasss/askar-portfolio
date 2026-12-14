@@ -38,7 +38,7 @@
       "headline": "Lesson 2: Tools & Tool Calling",
       "description": "Defining typed tools with @tool and Pydantic args_schema, running the manual bind_tools execution loop, injecting trusted context via ToolRuntime, and connecting provider tools and MCP servers.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "author": {
         "@type": "Person",
         "name": "Mohamed Askar",
@@ -76,7 +76,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css?v=20261202_a11y">
-  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
   <noscript>
     <style>
       .w-theme { display: none !important; }
@@ -141,7 +141,8 @@
           <li><a href="#tool-runtime"><span class="post-toc__num">05</span>Accessing Context with ToolRuntime</a></li>
           <li><a href="#server-side-tools-and-mcp"><span class="post-toc__num">06</span>Server-Side Tools &amp; MCP</a></li>
           <li><a href="#key-takeaways"><span class="post-toc__num">07</span>Key Takeaways</a></li>
-          <li><a href="#sources"><span class="post-toc__num">08</span>Sources</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">08</span>Keywords &amp; Definitions</a></li>
+          <li><a href="#sources"><span class="post-toc__num">09</span>Sources</a></li>
         </ol>
       </nav>
 
@@ -281,7 +282,39 @@ async with MCPAdapter("https://docs.langchain.com/mcp") as adapter:
           <li>Use <code>MCPAdapter</code> to plug external MCP servers straight into your tools list.</li>
         </ul>
 
-        <h2 id="sources">8. Sources</h2>
+        <h2 id="keywords-and-definitions">8. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>Tool Calling</dt>
+            <dd>The capability of a chat model to decide when a tool is needed and emit a structured request (<code>tool_calls</code>) specifying the tool name and arguments.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>@tool</code> Decorator</dt>
+            <dd>A decorator that wraps a standard Python function—using its name, type hints, and docstring—into a schema-backed LangChain tool object that a chat model can understand and request.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Input Schema (<code>args_schema</code>)</dt>
+            <dd>The formal specification of a tool's parameter names, types, defaults, and constraints that tells the LLM how to format arguments and validates them before execution.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Tool Binding (<code>model.bind_tools(...)</code>)</dt>
+            <dd>Registering one or more tool schemas with a chat model so the model knows those tools exist and can emit <code>tool_calls</code> for them.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt><code>ToolRuntime</code></dt>
+            <dd>A special, LLM-hidden parameter automatically injected by LangChain at execution time that gives a tool access to trusted runtime context, conversation state, long-term memory, and streaming.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Server-Side Tools</dt>
+            <dd>Provider-hosted capabilities (such as web search or code interpreters) that execute directly on the model vendor's infrastructure within a single conversational turn.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>MCP (Model Context Protocol) &amp; <code>MCPAdapter</code></dt>
+            <dd>An open standard for exposing external tools and data sources from standalone servers so any compatible agent can discover and call them, bridged into LangChain tools via <code>MCPAdapter</code>.</dd>
+          </div>
+        </dl>
+
+        <h2 id="sources">9. Sources</h2>
         <ul class="sources">
           <li><a href="https://docs.langchain.com/oss/python/langchain/tools" target="_blank" rel="noopener">LangChain Docs — Tools</a></li>
           <li><a href="https://docs.langchain.com/oss/python/langchain/models#tool-calling" target="_blank" rel="noopener">LangChain Docs — Models: Tool Calling</a></li>

@@ -38,7 +38,7 @@
       "headline": "Lesson 1: Models & Messages",
       "description": "How LangChain's unified Chat Model interface works across providers, the four message types that power conversations, three ways to invoke a model, and streaming with content_blocks.",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "author": {
         "@type": "Person",
         "name": "Mohamed Askar",
@@ -76,7 +76,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css?v=20261202_a11y">
-  <link rel="stylesheet" href="/writing/writing.css?v=20261212">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
   <noscript>
     <style>
       .w-theme { display: none !important; }
@@ -140,6 +140,7 @@
           <li><a href="#three-ways-to-call-a-model"><span class="post-toc__num">03</span>Three Ways to Call a Model</a></li>
           <li><a href="#streaming-and-content-blocks"><span class="post-toc__num">04</span>Streaming &amp; content_blocks</a></li>
           <li><a href="#key-takeaways"><span class="post-toc__num">05</span>Key Takeaways</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">06</span>Keywords &amp; Definitions</a></li>
         </ol>
       </nav>
 
@@ -273,6 +274,34 @@ response = model.invoke(messages)</code></pre>
           <li>Know the 4 message types: <code>SystemMessage</code>, <code>HumanMessage</code>, <code>AIMessage</code>, <code>ToolMessage</code>.</li>
           <li><code>AIMessage</code> carries <code>.content</code>, <code>.content_blocks</code>, and <code>.usage_metadata</code>.</li>
         </ul>
+
+        <h2 id="keywords-and-definitions">6. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>Model (LLM) &amp; Chat Model</dt>
+            <dd>A Model (LLM) is the AI engine that interprets input and generates output (or vector embeddings); a Chat Model is a conversational LLM—the primary reasoning engine in LangChain—that accepts a sequence of structured messages and returns a response message.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Model Initialization (<code>init_chat_model</code>)</dt>
+            <dd>Creating a configured, callable model client tied to a specific provider and model identifier.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Model Invocation</dt>
+            <dd>Sending input to a model and receiving its generated output—synchronously (<code>.invoke()</code>), incrementally (<code>.stream()</code>), or in parallel (<code>.batch()</code>).</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Prompt</dt>
+            <dd>The input—plain text, structured message objects, or role/content dictionaries—sent to a chat model to elicit a response.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Streaming</dt>
+            <dd>Receiving and processing a model's output incrementally as chunks are generated, rather than waiting for the entire response to complete.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Content Blocks (<code>response.content_blocks</code>)</dt>
+            <dd>A standardized, provider-agnostic list of typed blocks representing every part of a model's output (text, reasoning/thinking, citations, images, or tool calls) in one uniform structure.</dd>
+          </div>
+        </dl>
       </div>
 
       <footer class="post__footer">
