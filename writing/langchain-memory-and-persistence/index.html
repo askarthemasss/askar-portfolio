@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory &amp; Persistence · LangChain Lesson 05 · Mohamed Askar</title>
+  <meta name="description" content="How checkpointers continue a single conversation thread while stores carry facts and preferences across sessions—and why memory scope is separate from in-memory vs. durable storage.">
+  <meta name="author" content="Mohamed Askar">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://askar-codes.vercel.app/writing/langchain-memory-and-persistence/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohamed Askar">
+  <meta property="og:title" content="Memory &amp; Persistence · LangChain Lesson 05">
+  <meta property="og:description" content="How checkpointers continue a single conversation thread while stores carry facts and preferences across sessions—and why memory scope is separate from in-memory vs. durable storage.">
+  <meta property="og:url" content="https://askar-codes.vercel.app/writing/langchain-memory-and-persistence/">
+  <meta property="og:image" content="https://askar-codes.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Mohamed Askar">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@askarthemass">
+  <meta name="twitter:creator" content="@askarthemass">
+  <meta name="twitter:title" content="Memory &amp; Persistence · LangChain Lesson 05">
+  <meta name="twitter:description" content="How checkpointers continue a single conversation thread while stores carry facts and preferences across sessions—and why memory scope is separate from in-memory vs. durable storage.">
+  <meta name="twitter:image" content="https://askar-codes.vercel.app/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lesson 5: Memory & Persistence",
+      "description": "How checkpointers continue a single conversation thread while stores carry facts and preferences across sessions—and why memory scope is separate from in-memory vs. durable storage.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Person",
+        "name": "Mohamed Askar",
+        "url": "https://askar-codes.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohamed Askar"
+      },
+      "mainEntityOfPage": "https://askar-codes.vercel.app/writing/langchain-memory-and-persistence/",
+      "url": "https://askar-codes.vercel.app/writing/langchain-memory-and-persistence/",
+      "image": "https://askar-codes.vercel.app/og-image.png",
+      "keywords": ["langchain", "memory", "persistence", "checkpointer", "store", "langgraph"]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=20261202_a11y">
+  <link rel="stylesheet" href="/writing/writing.css?v=20261214">
+  <noscript>
+    <style>
+      .w-theme { display: none !important; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="w-header">
+    <a class="w-wordmark" href="/">mohamed askar</a>
+    <nav class="w-nav" aria-label="Site">
+      <a href="/writing/">writing</a>
+      <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+      <div class="w-theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="theme-toggle__disc" aria-hidden="true">
+            <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="#D4A373" stroke="none" />
+            </svg>
+          </span>
+          <span class="theme-toggle__text" id="theme-toggle-label">night mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post">
+      <header class="post__header">
+        <p class="post__kicker">lesson 05 · langchain</p>
+        <h1 class="post__title">Memory &amp; Persistence</h1>
+        <p class="post__summary">How checkpointers continue a single conversation thread while stores carry facts and preferences across sessions — and why memory scope is separate from in-memory vs. durable storage.</p>
+        <div class="post__meta">
+          <span><time datetime="2026-12-15">15 dec 2026</time></span>
+          <span>5 min read</span>
+          <span>langchain</span>
+        </div>
+      </header>
+
+      <nav class="post-toc" aria-label="Lesson sections">
+        <p class="post-toc__label">in this lesson</p>
+        <ol class="post-toc__list">
+          <li><a href="#short-term-memory"><span class="post-toc__num">01</span>Short-Term Memory: Continue the Same Conversation</a></li>
+          <li><a href="#long-term-memory"><span class="post-toc__num">02</span>Long-Term Memory: Recall Information in a New Conversation</a></li>
+          <li><a href="#scope-vs-durability"><span class="post-toc__num">03</span>“Long-Term” Doesn’t Mean “Survives a Restart”</a></li>
+          <li><a href="#keywords-and-definitions"><span class="post-toc__num">04</span>Keywords &amp; Definitions</a></li>
+          <li><a href="#sources"><span class="post-toc__num">05</span>Sources</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>A <strong>checkpointer</strong> remembers where a conversation left off. A <strong>store</strong> remembers selected facts or preferences that can carry over into a new conversation.</p>
+        <p><strong>Memory</strong> is information your application keeps for later use. <strong>Persistence</strong> is saving that information so it can be loaded again. Neither changes the model’s weights: the model only sees the information your application supplies for the current call.</p>
+
+        <img src="./img/memory-and-persistence.png" alt="Diagram of Memory &amp; Persistence comparing Short-Term Memory (thread-based checkpoints across turns) with Long-Term Persistence (a shared vector and fact store across threads), and showing how reusing a thread_id continues a conversation while a new thread_id starts fresh." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <h2 id="short-term-memory">1. Short-Term Memory: Continue the Same Conversation</h2>
+        <p>A <strong>thread</strong> groups related interactions. A <strong>checkpoint</strong> is a snapshot of the agent’s state, including its messages. A <strong>checkpointer</strong> saves and loads those snapshots using the <code>thread_id</code>.</p>
+        <pre><code class="language-python">from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model="openai:gpt-5-nano",
+    tools=[],
+    checkpointer=InMemorySaver(),
+    system_prompt="If the conversation doesn't give the user's name, say you don't know.",
+)
+
+def ask(text: str, thread_id: str) -&gt; str:
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": text}]},
+        config={"configurable": {"thread_id": thread_id}},
+    )
+    return result["messages"][-1].text
+
+ask("My name is Maya.", "chat-a")
+print(ask("What's my name?", "chat-a"))  # Expected: Maya
+print(ask("What's my name?", "chat-b"))  # Expected: I don't know</code></pre>
+
+        <p>Notice that each call sends <strong>only the new message</strong>. For <code>chat-a</code>, the checkpointer loads the earlier state. For <code>chat-b</code>, there’s no earlier state to load.</p>
+
+        <h2 id="long-term-memory">2. Long-Term Memory: Recall Information in a New Conversation</h2>
+        <p>A <strong>store</strong> holds application records outside the conversation. A <strong>namespace</strong> groups records, like a folder; a <strong>key</strong> identifies a record within it.</p>
+        <pre><code class="language-python">from langgraph.store.memory import InMemoryStore
+
+store = InMemoryStore()
+namespace = ("users", "user-42", "preferences")
+
+store.put(namespace, "reply_language", {"language": "Spanish"})
+
+# A different conversation can read the same user's preference.
+item = store.get(namespace, "reply_language")
+language = item.value["language"] if item else "English"</code></pre>
+
+        <p>The store doesn’t automatically tell the model to reply in Spanish. Your application must read the preference and include it in the prompt, or give the agent a tool that retrieves it. An exact-key lookup like this doesn’t need embeddings.</p>
+
+        <img src="./img/long-term-memory.png" alt="Diagram of Long-term Memory showing a central Store organized by Namespace and Key, supporting Semantic (facts), Episodic (events), and Procedural (instructions) memory types, and comparing In-Memory (RAM) against Durable (Database) storage." width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+
+        <p>Three common kinds of long-term memory:</p>
+        <ul>
+          <li><strong>Semantic:</strong> facts or preferences, such as “Maya prefers Spanish.”</li>
+          <li><strong>Episodic:</strong> past events, such as “The agent generated a report last Friday.”</li>
+          <li><strong>Procedural:</strong> instructions, such as “Put the summary first in weekly reports.”</li>
+        </ul>
+
+        <h2 id="scope-vs-durability">3. “Long-Term” Doesn’t Mean “Survives a Restart”</h2>
+        <p><code>InMemorySaver</code> and <code>InMemoryStore</code> both keep data in RAM. <strong>Short-term vs. long-term describes scope</strong>: one thread or many. <strong>In-memory vs. durable describes whether the data survives a restart.</strong> For that, use a durable backend such as <code>PostgresSaver</code> for checkpoints or <code>PostgresStore</code> for records.</p>
+        <blockquote>
+          <strong>Quick exercise:</strong> Maya opens a new chat. Should the agent remember her name? If the name was only in the previous thread’s checkpoint, no. If your app saved it in her user store and retrieves it for the new chat, yes.
+        </blockquote>
+
+        <h2 id="keywords-and-definitions">4. Keywords &amp; Definitions</h2>
+        <dl class="glossary">
+          <div class="glossary__item">
+            <dt>Memory</dt>
+            <dd>Information your application keeps for later use and supplies back to the model on future calls (without altering the model’s weights).</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Persistence</dt>
+            <dd>Saving memory or agent state so it can be loaded again across turns, sessions, or process restarts.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Thread (<code>thread_id</code>)</dt>
+            <dd>A logical identifier that groups related turns into one continuous conversation.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Checkpoint &amp; Checkpointer</dt>
+            <dd>A checkpoint is a snapshot of the agent’s state (including its messages) at a step; a checkpointer (e.g., <code>InMemorySaver</code>, <code>PostgresSaver</code>) saves and loads those snapshots by <code>thread_id</code> for short-term memory.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Store</dt>
+            <dd>An application-level storage interface (e.g., <code>InMemoryStore</code>, <code>PostgresStore</code>) that holds records outside any single conversation thread for long-term memory.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Namespace &amp; Key</dt>
+            <dd>A namespace is a hierarchical tuple (like a folder) that groups related store records, while a key uniquely identifies an individual record within that namespace.</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Semantic, Episodic &amp; Procedural Memory</dt>
+            <dd>Three long-term memory categories: semantic (facts and preferences), episodic (past events and experiences), and procedural (instructions and workflow rules).</dd>
+          </div>
+          <div class="glossary__item">
+            <dt>Scope vs. Durability</dt>
+            <dd>Short-term vs. long-term describes scope (one thread vs. across threads), whereas in-memory (RAM) vs. durable (database) describes whether stored data survives a process restart.</dd>
+          </div>
+        </dl>
+
+        <h2 id="sources">5. Sources</h2>
+        <ul class="sources">
+          <li><a href="https://docs.langchain.com/oss/python/langchain/short-term-memory" target="_blank" rel="noopener">LangChain Docs — Short-Term Memory</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/long-term-memory" target="_blank" rel="noopener">LangChain Docs — Long-Term Memory</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener">LangGraph Docs — Persistence</a></li>
+        </ul>
+      </div>
+
+      <footer class="post__footer">
+        <a href="/writing/#langchain">← all langchain lessons</a>
+        <a href="/writing/">all writing</a>
+      </footer>
+    </article>
+
+    <nav class="post-nav" aria-label="Lesson navigation">
+      <a href="/writing/langchain-structured-output/">
+        <span class="post-nav__label">← previous · lesson 04</span>
+        <span class="post-nav__title">Structured Output</span>
+      </a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="w-footer">
+    <div class="w-footer__inner">
+      <span>© 2026 mohamed askar</span>
+      <nav class="w-footer__links" aria-label="Elsewhere">
+        <a href="/">portfolio</a>
+        <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/askarthemasss/" target="_blank" rel="noopener">github</a>
+        <a href="mailto:mohamedaskar476@gmail.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/writing/writing.js?v=20261207" defer></script>
+</body>
+
+</html>
