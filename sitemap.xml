@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://askar-codes.vercel.app/writing/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://askar-codes.vercel.app/writing/forward-deployed-engineer/</loc>
@@ -55,5 +55,9 @@
   <url>
     <loc>https://askar-codes.vercel.app/writing/langchain-langgraph-control-flow/</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://askar-codes.vercel.app/writing/langchain-multi-agent-and-langsmith/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
