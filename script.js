@@ -1144,13 +1144,6 @@
       });
 
       lastDocHeight = docHeight;
-      if (waypointCoords[0]) {
-        lastHeroAnchorX = waypointCoords[0].x;
-        lastHeroAnchorY = waypointCoords[0].y;
-      }
-      if (waypointCoords[1]) {
-        lastAnchorY = waypointCoords[1].y;
-      }
 
       // Cache section geometry for fast lookup in animateLine without reading DOM
       sectionBounds = allSections.map(s => ({
@@ -1163,9 +1156,6 @@
     }
 
     let lastDocHeight = 0;
-    let lastHeroAnchorX = 0;
-    let lastHeroAnchorY = 0;
-    let lastAnchorY = 0;
     let sectionBounds = [];
 
     // ── Floating Rail Elements & Synchronization ──
@@ -1460,7 +1450,7 @@
     if (!('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const cell = entry.target;
           const icon = cell.querySelector('.skill-cell__icon svg');
@@ -1505,8 +1495,6 @@
       });
     });
   }
-
-
 
   // ── Timeline Node Expand ──────────────────────────
   function initTimelineExpand() {
