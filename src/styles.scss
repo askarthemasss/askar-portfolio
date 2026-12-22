@@ -2894,4 +2894,11 @@ html.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion: reduce){
   .reveal-item,html.reveal-ready .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
   .hero__circle,.hero__name,.hero__tagline,.hero__reflection,.hero__scroll-prompt,.hero__float-item,.hero__network-canvas{opacity:1!important;animation:none!important}
+  .draw-line{stroke-dashoffset:0!important;transition:none!important}
 }
+
+/* Project/about SVG draw-in: strokes are visible by default and only
+   start hidden once JS has armed the draw observer (html.reveal-ready),
+   so a JS/hydration failure can never leave illustrations undrawn.
+   The transition itself is driven by .is-drawn (see initDrawLines). */
+html:not(.reveal-ready) .draw-line{stroke-dashoffset:0}
