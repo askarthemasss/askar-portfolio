@@ -20,12 +20,4 @@ npm test
 `dist/askar-portfolio/browser`, immutable cache headers for hashed assets.
 Production stays on the previous static site until this branch merges.
 
-### Merge-time asset moves (required)
-Binary/legacy assets could not be moved by the migration tooling. Before/with merge:
-```bash
-git mv og-image.png public/og-image.png
-git mv "Mohamed Askar.pdf" "public/Mohamed Askar.pdf"
-git mv writing public/writing
-git mv favicon.svg public/favicon.svg   # replaces the placeholder favicon
-```
-Then redeploy and verify `/og-image.png`, `/Mohamed%20Askar.pdf`, `/writing/`.
+Root `og-image.png`, `Mohamed Askar.pdf` and `writing/**` are copied into the build output via the `angular.json` assets configuration, and the favicon lives in `public/favicon.svg`; no merge-time file moves are required.
