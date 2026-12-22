@@ -24,10 +24,12 @@
         <span>View Resume</span>
         <span class="resume-open-btn__arrow" aria-hidden="true">↗</span>
       </button>
-      <noscript>
-        <p><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
+      <!-- No <noscript> here: inside a hydrated component its contents are
+           elements on the server but a text node in the browser, which
+           breaks hydration (NG0500) and kills every behaviour. The fallback
+           link is hidden by CSS once JS behaviours arm (html.reveal-ready). -->
+      <p class="resume-section__fallback"><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
             the resume (PDF)</a></p>
-      </noscript>
     </div>
   </section>
 <!-- Resume Modal -->

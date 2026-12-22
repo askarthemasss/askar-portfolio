@@ -2902,3 +2902,7 @@ html.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
    so a JS/hydration failure can never leave illustrations undrawn.
    The transition itself is driven by .is-drawn (see initDrawLines). */
 html:not(.reveal-ready) .draw-line{stroke-dashoffset:0}
+
+/* Resume fallback download: shown until JS behaviours arm, then the
+   modal button takes over (replaces the old <noscript> fallback). */
+html.reveal-ready .resume-section__fallback{display:none}
