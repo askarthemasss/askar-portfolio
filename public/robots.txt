@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://askar-codes.vercel.app/sitemap.xml
