@@ -20,7 +20,23 @@ export class App {
 
   constructor() {
     this.dark.set(this.doc.documentElement.getAttribute('data-theme') === 'dark');
-    afterNextRender(() => initPortfolioBehaviours());
+    afterNextRender(() => {
+      initPortfolioBehaviours();
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      media.addEventListener('change', (e) => {
+        try { if (!localStorage.getItem('color-scheme')) this.applyTheme(e.matches); } catch { this.applyTheme(e.matches); }
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'color-scheme') this.applyTheme(e.newValue ? e.newValue === 'dark' : media.matches);
+      });
+    });
+  }
+
+  private applyTheme(dark: boolean): void {
+    this.dark.set(dark);
+    this.doc.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    const themeColor = this.doc.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', dark ? '#141210' : '#F7F5F0');
   }
 
   protected toggleTheme(): void {
