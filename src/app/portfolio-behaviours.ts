@@ -39,6 +39,21 @@ export function initPortfolioBehaviours(): void {
     const revealItems = document.querySelectorAll('.reveal-item');
     const revealSections = document.querySelectorAll('.about, .timeline__node');
 
+    // Arm the hidden-until-reveal state only now that JS is running.
+    // Without JS (or if behaviours fail earlier) content stays visible.
+    document.documentElement.classList.add('reveal-ready');
+
+    // Safety net: anything already in the viewport must be visible
+    // shortly after load, even if the observer never fires.
+    window.setTimeout(() => {
+      revealItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          item.classList.add('is-visible');
+        }
+      });
+    }, 1200);
+
     // No IntersectionObserver: show everything rather than leaving it hidden
     if (!('IntersectionObserver' in window)) {
       revealItems.forEach(item => item.classList.add('is-visible'));
