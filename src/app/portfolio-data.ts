@@ -74,3 +74,84 @@ export const SKILL_COLUMNS: readonly SkillColumn[] = [
     ],
   },
 ];
+
+export type ProjectIllustrationId =
+  | 'ozzlo'
+  | 'lector'
+  | 'rolementor'
+  | 'lumina'
+  | 'devtoolbox'
+  | 'sigil'
+  | 'ltreee';
+
+export interface ProjectLink {
+  readonly href: string;
+  readonly label: string;
+}
+
+export interface Project {
+  readonly id: ProjectIllustrationId;
+  readonly title: string;
+  /** Description text; when `link` is present it ends with the lead-in
+   *  (e.g. "Live at ") and the template appends the link plus a full stop. */
+  readonly description: string;
+  readonly link?: ProjectLink;
+  readonly caption: string;
+}
+
+export const PROJECTS: readonly Project[] = [
+  {
+    id: 'ozzlo',
+    title: "ozzlo",
+    description:
+      "Cinematic AI video production studio: short AI cinema clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing. Built with Angular, TypeScript, Express, Gemini and Firebase.",
+    caption: "a studio for AI cinema",
+  },
+  {
+    id: 'lector',
+    title: "lector",
+    description:
+      "Hands-free AI voice tutor connected to official documentation MCP servers, with interactive speech lessons and progress tracking. Built with Angular, TypeScript, Gemini, the MCP SDK, Firebase and Express.",
+    caption: "learn by listening, hands free",
+  },
+  {
+    id: 'rolementor',
+    title: "RoleMentor AI",
+    description:
+      "AI interview platform exploring prompt-constrained conversation architecture, role requirement decoding, and structured agent evaluation. Live product at ",
+    link: { href: "https://rolementor.lovable.app", label: "rolementor.lovable.app" },
+    caption: "a mirror made of questions",
+  },
+  {
+    id: 'lumina',
+    title: "lumina",
+    description:
+      "Native macOS search and RAG over your own local files — illuminate your local knowledge, privately on your machine. Built with Swift. Open source at ",
+    link: { href: "https://github.com/askarthemasss/lumina", label: "github.com/askarthemasss/lumina" },
+    caption: "your files, answering back",
+  },
+  {
+    id: 'devtoolbox',
+    title: "DevToolbox",
+    description:
+      "129 private, browser-based developer utilities — JSON, Base64, JWT, regex, CSS, cron, subnets and more. Built with React, TypeScript and Tailwind CSS; zero backend, everything runs locally in the browser. Open source at ",
+    link: { href: "https://github.com/askarthemasss/dev-essentials-hub", label: "github.com/askarthemasss/dev-essentials-hub" },
+    caption: "129 tools, nothing leaves the browser",
+  },
+  {
+    id: 'sigil',
+    title: "Sigil",
+    description:
+      "Nine living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner) sharing one obsidian design system. Zero-config URL generation, resilient never-error edge caching, and MIT open-source. Live at ",
+    link: { href: "https://sigil-profile.vercel.app", label: "sigil-profile.vercel.app" },
+    caption: "a sigil struck in obsidian",
+  },
+  {
+    id: 'ltreee',
+    title: "LTReee",
+    description:
+      "Ultra-lightweight link-in-bio page builder engineered for speed and minimal bandwidth. Zero bloat, instant rendering on slow connections. Live product at ",
+    link: { href: "https://ltreee.app", label: "ltreee.app" },
+    caption: "one link, your whole universe",
+  },
+];
