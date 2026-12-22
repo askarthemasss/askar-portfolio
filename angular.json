@@ -27,6 +27,21 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "og-image.png",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "Mohamed Askar.pdf",
+                "input": ".",
+                "output": "."
+              },
+              {
+                "glob": "**/*",
+                "input": "writing",
+                "output": "writing"
               }
             ],
             "styles": [
