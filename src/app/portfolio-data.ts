@@ -142,7 +142,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'sigil',
     title: "Sigil",
     description:
-      "Nine living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner) sharing one obsidian design system. Zero-config URL generation, resilient never-error edge caching, and MIT open-source. Live at ",
+      "Thirteen living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner, constellation, almanac, pinned ledger, rhythm dial) sharing one obsidian design system. Zero-config URL generation, resilient never-error edge caching, and MIT open-source. Live at ",
     link: { href: "https://sigil-profile.vercel.app", label: "sigil-profile.vercel.app" },
     caption: "a sigil struck in obsidian",
   },
