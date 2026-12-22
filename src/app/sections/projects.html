@@ -1,0 +1,302 @@
+<section id="projects" class="projects">
+    <div class="projects__header reveal-group">
+      <button type="button" class="journey-waypoint journey-waypoint--right" data-section="projects"
+        aria-label="things I have made or am making" aria-expanded="false" aria-controls="waypoint-message-projects">
+        <span class="journey-waypoint__dot"></span>
+        <span class="journey-waypoint__message" id="waypoint-message-projects">DevToolbox, ozzlo, lector, lumina &amp; more: tools
+          built with deliberate momentum</span>
+      </button>
+      <h2 class="section-title reveal-item" id="projects-title">things I have made or am making</h2>
+    </div>
+
+    <div class="projects__list">
+      @for (project of projects; track project.id) {
+        <article class="project-card reveal-group" id="project-{{ project.id }}">
+          <div class="project-card__illustration reveal-item" aria-hidden="true">
+            @switch (project.id) {
+            @case ('ozzlo') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Film frame -->
+                <rect x="64" y="34" width="272" height="112" rx="6" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <line x1="64" y1="56" x2="336" y2="56" stroke="#1A1A1A" stroke-width="0.4" stroke-dasharray="2,2" opacity="0.6" class="draw-line" />
+                <line x1="64" y1="124" x2="336" y2="124" stroke="#1A1A1A" stroke-width="0.4" stroke-dasharray="2,2" opacity="0.6" class="draw-line" />
+                <rect x="82" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="82" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="112" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="112" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="142" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="142" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="172" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="172" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="202" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="202" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="232" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="232" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="262" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="262" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="292" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="292" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="322" y="42" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" /><rect x="322" y="131" width="12" height="7" rx="1.5" fill="#1A1A1A" opacity="0.18" />
+                <!-- Scene markers -->
+                <line x1="132" y1="56" x2="132" y2="124" stroke="#1A1A1A" stroke-width="0.4" opacity="0.45" class="draw-line" />
+                <line x1="268" y1="56" x2="268" y2="124" stroke="#1A1A1A" stroke-width="0.4" opacity="0.45" class="draw-line" />
+                <text x="98" y="72" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">scene 01</text>
+                <text x="302" y="72" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">scene 02</text>
+                <!-- Play button -->
+                <circle cx="200" cy="90" r="21" fill="none" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                <polygon points="193,79 193,101 212,90" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                <circle cx="200" cy="90" r="2" fill="#C4956A" />
+                <!-- Timeline -->
+                <line x1="70" y1="168" x2="330" y2="168" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <line x1="84" y1="168" x2="84" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="122" y1="168" x2="122" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="160" y1="168" x2="160" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="198" y1="168" x2="198" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="236" y1="168" x2="236" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="274" y1="168" x2="274" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" /><line x1="312" y1="168" x2="312" y2="174" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <rect x="70" y="164.5" width="118" height="7" rx="2" fill="#C4956A" opacity="0.55" />
+                <line x1="188" y1="158" x2="188" y2="178" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                <circle cx="188" cy="158" r="2.5" fill="#C4956A" />
+                <text x="70" y="190" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="start">start frame</text>
+                <text x="330" y="190" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="end">extend · edit · upscale</text>
+              </svg>
+            }
+            @case ('lector') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Documentation sources -->
+                <circle cx="66" cy="62" r="15" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="66" y="65" font-size="5.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">docs</text>
+                <circle cx="66" cy="140" r="15" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="66" y="143" font-size="5.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">mcp</text>
+                <circle cx="334" cy="100" r="16" fill="none" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <text x="334" y="103" font-size="5.5" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">you</text>
+                <line x1="80" y1="70" x2="138" y2="102" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="80" y1="132" x2="138" y2="118" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="262" y1="110" x2="318" y2="102" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <!-- Voice waveform -->
+                <line x1="164" y1="47.0" x2="164" y2="57.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="173" y1="42.0" x2="173" y2="62.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="182" y1="36.0" x2="182" y2="68.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="191" y1="30.0" x2="191" y2="74.0" stroke="#C4956A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="200" y1="37.0" x2="200" y2="67.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="209" y1="43.0" x2="209" y2="61.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="218" y1="34.0" x2="218" y2="70.0" stroke="#C4956A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="227" y1="40.0" x2="227" y2="64.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" /><line x1="236" y1="46.0" x2="236" y2="58.0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" class="draw-line" />
+                <!-- Open book -->
+                <path d="M200,104 C178,92 152,90 132,96 L132,156 C152,150 178,152 200,164 Z" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <path d="M200,104 C222,92 248,90 268,96 L268,156 C248,150 222,152 200,164 Z" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <line x1="200" y1="104" x2="200" y2="164" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <!-- Lesson lines -->
+                <line x1="144" y1="108" x2="188" y2="112" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="144" y1="120" x2="188" y2="124" stroke="#C4956A" stroke-width="0.5" class="draw-line" />
+                <line x1="144" y1="132" x2="180" y2="135" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="212" y1="112" x2="256" y2="108" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="212" y1="124" x2="256" y2="120" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="220" y1="135" x2="256" y2="132" stroke="#C4956A" stroke-width="0.5" class="draw-line" />
+                <text x="200" y="186" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">speak · listen · progress</text>
+              </svg>
+            }
+            @case ('rolementor') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Conversation nodes -->
+                <circle cx="80" cy="100" r="20" fill="none" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <circle cx="160" cy="60" r="14" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <circle cx="160" cy="140" r="14" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <circle cx="240" cy="80" r="16" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <circle cx="240" cy="130" r="12" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <circle cx="320" cy="100" r="18" fill="none" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <!-- Connection lines -->
+                <line x1="100" y1="90" x2="146" y2="65" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="100" y1="110" x2="146" y2="135" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="174" y1="60" x2="224" y2="75" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="174" y1="140" x2="228" y2="128" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="256" y1="85" x2="302" y2="95" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <line x1="252" y1="128" x2="302" y2="105" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <!-- Small labels inside nodes -->
+                <text x="75" y="103" font-size="6" fill="#1A1A1A" font-family="'Inter', sans-serif">you</text>
+                <text x="312" y="103" font-size="6" fill="#C4956A" font-family="'Inter', sans-serif">role</text>
+              </svg>
+            }
+            @case ('lumina') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Stack of local files -->
+                <rect x="58" y="52" width="104" height="118" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.4" opacity="0.45" class="draw-line" />
+                <rect x="72" y="40" width="104" height="118" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <path d="M156,40 L176,60 L156,60 Z" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="84" y="58" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="start">your files</text>
+                <line x1="86" y1="76" x2="162" y2="76" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="86" y1="90" x2="162" y2="90" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <line x1="86" y1="104" x2="146" y2="104" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="86" y1="132" x2="162" y2="132" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <line x1="86" y1="146" x2="132" y2="146" stroke="#1A1A1A" stroke-width="0.4" opacity="0.55" class="draw-line" />
+                <!-- Magnifier sweeping the page -->
+                <circle cx="150" cy="108" r="30" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                <line x1="172" y1="130" x2="200" y2="158" stroke="#C4956A" stroke-width="1.1" stroke-linecap="round" class="draw-line" />
+                <circle cx="150" cy="108" r="2.5" fill="#C4956A" />
+                <!-- Retrieval nodes to answer -->
+                <line x1="196" y1="84" x2="252" y2="62" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <circle cx="262" cy="60" r="11" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="262" y="63" font-size="5.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">rag</text>
+                <line x1="204" y1="116" x2="288" y2="108" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <circle cx="312" cy="106" r="17" fill="none" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <text x="312" y="109" font-size="5.5" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">answer</text>
+                <line x1="273" y1="68" x2="300" y2="92" stroke="#1A1A1A" stroke-width="0.4" class="draw-line" />
+                <text x="312" y="146" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">on your mac · private</text>
+              </svg>
+            }
+            @case ('devtoolbox') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Toolbox window -->
+                <rect x="40" y="20" width="320" height="160" rx="6" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <line x1="40" y1="46" x2="360" y2="46" stroke="#1A1A1A" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6" class="draw-line" />
+                <circle cx="58" cy="33" r="4" fill="none" stroke="#C4956A" stroke-width="0.7" class="draw-line" />
+                <circle cx="58" cy="33" r="1.5" fill="#C4956A" />
+                <line x1="70" y1="33" x2="150" y2="33" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <rect x="282" y="26" width="64" height="14" rx="2" fill="none" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <text x="314" y="35.5" font-size="5" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">129 TOOLS</text>
+                <!-- Tool tiles assemble -->
+                <g transform="translate(56,58)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">&#123; &#125;</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">json</text>
+                </g>
+                <g transform="translate(132,58)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">aA=</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">base64</text>
+                </g>
+                <g transform="translate(208,58)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">eyJ</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">jwt</text>
+                </g>
+                <g transform="translate(284,58)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">.*</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">regex</text>
+                </g>
+                <g transform="translate(56,114)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">#</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">css</text>
+                </g>
+                <g transform="translate(132,114)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">* *</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">cron</text>
+                </g>
+                <g transform="translate(208,114)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">id</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">uuid</text>
+                </g>
+                <g transform="translate(284,114)">
+                  <rect x="0" y="0" width="64" height="44" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="32" y="21" font-size="8" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">sha</text>
+                  <text x="32" y="36" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">hash</text>
+                </g>
+                <text x="200" y="192" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">zero backend · nothing leaves the browser</text>
+              </svg>
+            }
+            @case ('sigil') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Outer obsidian card boundary -->
+                <rect x="40" y="20" width="320" height="160" rx="6" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <!-- Card header bar -->
+                <line x1="40" y1="52" x2="360" y2="52" stroke="#1A1A1A" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6" class="draw-line" />
+                <!-- Profile badge & indicator -->
+                <circle cx="75" cy="36" r="6" fill="none" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                <circle cx="75" cy="36" r="2" fill="#C4956A" />
+                <line x1="90" y1="36" x2="160" y2="36" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <rect x="296" y="29" width="54" height="14" rx="2" fill="none" stroke="#C4956A" stroke-width="0.6" class="draw-line" />
+                <text x="323" y="38.5" font-size="5" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">LIVE CARDS</text>
+
+                <!-- Card 1: Heatmap array (bottom-left) -->
+                <g transform="translate(56, 64)">
+                  <rect x="0" y="0" width="135" height="46" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="8" y="10" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif">contribution heatmap</text>
+                  <!-- Row 1 -->
+                  <rect x="8" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.2" />
+                  <rect x="17" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.6" />
+                  <rect x="26" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.9" />
+                  <rect x="35" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.3" />
+                  <rect x="44" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.8" />
+                  <rect x="53" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.1" />
+                  <rect x="62" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.5" />
+                  <rect x="71" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.9" />
+                  <rect x="80" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.2" />
+                  <rect x="89" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.7" />
+                  <rect x="98" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.3" />
+                  <rect x="107" y="15" width="6" height="6" rx="1" fill="#C4956A" opacity="0.8" />
+                  <rect x="116" y="15" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.15" />
+                  <!-- Row 2 -->
+                  <rect x="8" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.8" />
+                  <rect x="17" y="24" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.1" />
+                  <rect x="26" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.5" />
+                  <rect x="35" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.9" />
+                  <rect x="44" y="24" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.2" />
+                  <rect x="53" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.7" />
+                  <rect x="62" y="24" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.3" />
+                  <rect x="71" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.8" />
+                  <rect x="80" y="24" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.1" />
+                  <rect x="89" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.6" />
+                  <rect x="98" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.95" />
+                  <rect x="107" y="24" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.25" />
+                  <rect x="116" y="24" width="6" height="6" rx="1" fill="#C4956A" opacity="0.7" />
+                  <!-- Row 3 -->
+                  <rect x="8" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.15" />
+                  <rect x="17" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.7" />
+                  <rect x="26" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.2" />
+                  <rect x="35" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.85" />
+                  <rect x="44" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.1" />
+                  <rect x="53" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.6" />
+                  <rect x="62" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.9" />
+                  <rect x="71" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.15" />
+                  <rect x="80" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.75" />
+                  <rect x="89" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.2" />
+                  <rect x="98" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.5" />
+                  <rect x="107" y="33" width="6" height="6" rx="1" fill="#1A1A1A" opacity="0.3" />
+                  <rect x="116" y="33" width="6" height="6" rx="1" fill="#C4956A" opacity="0.8" />
+                </g>
+
+                <!-- Card 2: Streak & Metrics (top-right) -->
+                <g transform="translate(205, 64)">
+                  <rect x="0" y="0" width="138" height="46" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="8" y="10" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif">streak & velocity</text>
+                  <!-- Streak sparkline flame curve -->
+                  <path d="M10,34 Q25,26 42,29 T74,20 T104,24 T128,15" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                  <circle cx="128" cy="15" r="2" fill="#C4956A" />
+                  <line x1="10" y1="38" x2="128" y2="38" stroke="#1A1A1A" stroke-width="0.4" stroke-opacity="0.3" />
+                </g>
+
+                <!-- Card 3: Language spectrum & Cache layer (bottom spanning) -->
+                <g transform="translate(56, 118)">
+                  <rect x="0" y="0" width="287" height="48" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                  <text x="8" y="11" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif">polyglot language spectrum & cache layer</text>
+                  <!-- Segmented progress bar -->
+                  <rect x="8" y="16" width="95" height="4" rx="1" fill="#C4956A" opacity="0.85" />
+                  <rect x="105" y="16" width="60" height="4" rx="1" fill="#1A1A1A" opacity="0.75" />
+                  <rect x="167" y="16" width="45" height="4" rx="1" fill="#C4956A" opacity="0.5" />
+                  <rect x="214" y="16" width="35" height="4" rx="1" fill="#1A1A1A" opacity="0.35" />
+                  <rect x="251" y="16" width="28" height="4" rx="1" fill="#8A8580" opacity="0.4" />
+                  <!-- 9 living cards chips -->
+                  <text x="8" y="32" font-size="4" fill="#8A8580" font-family="'Inter', sans-serif">overview · streak · languages · heatmap · skyline · activity · achievements · repo · banner</text>
+                  <circle cx="270" cy="31" r="2.5" fill="none" stroke="#C4956A" stroke-width="0.6" />
+                  <circle cx="270" cy="31" r="1" fill="#C4956A" />
+                </g>
+              </svg>
+            }
+            @case ('ltreee') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Central hub node -->
+                <circle cx="200" cy="100" r="18" fill="none" stroke="#1A1A1A" stroke-width="0.8" class="draw-line" />
+                <circle cx="200" cy="100" r="5" fill="#C4956A" />
+                <!-- Radiating link branches -->
+                <line x1="200" y1="82" x2="200" y2="38" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" stroke-opacity="0.1" />
+                <circle cx="200" cy="34" r="8" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="200" y="37" text-anchor="middle" font-size="5.5" fill="#8A8580"
+                  font-family="'Inter', sans-serif">bio</text>
+                <line x1="215" y1="90" x2="280" y2="60" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <circle cx="286" cy="56" r="8" fill="none" stroke="#C4956A" stroke-width="0.5" class="draw-line" />
+                <text x="286" y="59" text-anchor="middle" font-size="5.5" fill="#C4956A"
+                  font-family="'Inter', sans-serif">social</text>
+                <line x1="185" y1="90" x2="120" y2="60" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <circle cx="114" cy="56" r="8" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="114" y="59" text-anchor="middle" font-size="5.5" fill="#8A8580"
+                  font-family="'Inter', sans-serif">work</text>
+                <line x1="215" y1="112" x2="290" y2="148" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <circle cx="296" cy="152" r="8" fill="none" stroke="#1A1A1A" stroke-width="0.5" class="draw-line" />
+                <text x="296" y="155" text-anchor="middle" font-size="5.5" fill="#8A8580"
+                  font-family="'Inter', sans-serif">project</text>
+                <line x1="185" y1="112" x2="110" y2="148" stroke="#1A1A1A" stroke-width="0.6" class="draw-line" />
+                <circle cx="104" cy="152" r="8" fill="none" stroke="#C4956A" stroke-width="0.5" class="draw-line" />
+                <text x="104" y="155" text-anchor="middle" font-size="5.5" fill="#C4956A"
+                  font-family="'Inter', sans-serif">link</text>
+                <!-- Outer orbit ring -->
+                <circle cx="200" cy="100" r="88" fill="none" stroke="#1A1A1A" stroke-width="0.2" stroke-dasharray="5,6"
+                  class="draw-line" />
+              </svg>
+            }
+            }
+          </div>
+          <div class="project-card__content">
+            <h3 class="project-card__title reveal-item">{{ project.title }}</h3>
+            <p class="project-card__description reveal-item">{{ project.description }}@if (project.link; as link) {<a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>.}</p>
+            <p class="project-card__caption reveal-item"><em>{{ project.caption }}</em></p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>

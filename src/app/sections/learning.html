@@ -1,0 +1,168 @@
+<section id="learning" class="learning">
+    <div class="learning__header reveal-group">
+      <button type="button" class="journey-waypoint journey-waypoint--left" data-section="learning"
+        aria-label="what the line is reaching toward" aria-expanded="false" aria-controls="waypoint-message-learning">
+        <span class="journey-waypoint__dot"></span>
+        <span class="journey-waypoint__message" id="waypoint-message-learning">shipping in public: FDE curriculum,
+          practical AI &amp; modern Angular</span>
+      </button>
+      <h2 class="section-title reveal-item" id="learning-title">what the line is reaching toward</h2>
+      <p class="learning__intro reveal-item">Documenting the path to Forward Deployed Engineering: systems dispatches, practical AI engineering lessons, and modern Angular internals.</p>
+    </div>
+
+    <!-- ── Two-Column: Articles left · Videos right ── -->
+    <div class="learning__split reveal-group">
+      @for (column of columns; track column.modifierClass) {
+        <div class="learning__col {{ column.modifierClass }}">
+          <div class="learning__col-header reveal-item">
+            <span class="col-kicker">{{ column.kicker }}</span>
+            <h3 class="col-title">{{ column.title }}</h3>
+          </div>
+
+          @for (card of column.cards; track card.id) {
+            <a class="compact-card reveal-item" [href]="card.href"
+              [attr.target]="card.external ? '_blank' : null" [attr.rel]="card.external ? 'noopener' : null">
+              <div class="compact-card__icon" aria-hidden="true">
+                @switch (card.id) {
+                @case ('fde-blueprint') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="10" y="14" width="52" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6" stroke-dasharray="2,2"/>
+                    <line x1="10" y1="24" x2="62" y2="24" stroke="#1A1A1A" stroke-width="0.5"/>
+                    <circle cx="16" cy="19" r="1.5" fill="#C4956A"/>
+                    <circle cx="22" cy="19" r="1.5" fill="currentColor"/>
+                    <text x="36" y="34" font-size="5" fill="#C4956A" font-family="'Inter', sans-serif" font-weight="600" text-anchor="middle">FDE ROADMAP</text>
+                    <path d="M22 42 L36 42 L36 46 L48 39 L36 32 L36 36 L22 36 Z" fill="none" stroke="#1A1A1A" stroke-width="0.5"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">fde master plan</text>
+                  </svg>
+                }
+                @case ('fde-ep00-essay') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <circle cx="18" cy="30" r="10" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
+                    <text x="18" y="32" font-size="4" fill="#1A1A1A" font-family="'Inter', sans-serif" text-anchor="middle">model</text>
+                    <rect x="44" y="20" width="20" height="20" rx="2" fill="none" stroke="#C4956A" stroke-width="0.8"/>
+                    <text x="54" y="32" font-size="4" fill="#C4956A" font-family="'Inter', sans-serif" text-anchor="middle">client</text>
+                    <path d="M28 30 L44 30" stroke="#C4956A" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+                    <circle cx="36" cy="30" r="2.5" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 00 · FDE</text>
+                  </svg>
+                }
+                @case ('fde-ep01-python-essay') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="14" y="14" width="44" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <path d="M28 22 H24 A3 3 0 0 0 21 25 V28 A3 3 0 0 0 24 31 H25 V29 A2 2 0 0 1 27 27 H31 A2 2 0 0 0 33 25 V24 A3 3 0 0 0 30 22 Z" fill="none" stroke="#1A1A1A" stroke-width="0.8"/>
+                    <path d="M44 44 H48 A3 3 0 0 0 51 41 V38 A3 3 0 0 0 48 35 H47 V37 A2 2 0 0 1 45 39 H41 A2 2 0 0 0 39 41 V42 A3 3 0 0 0 42 44 Z" fill="none" stroke="#C4956A" stroke-width="0.8"/>
+                    <circle cx="23" cy="24" r="0.8" fill="#1A1A1A"/>
+                    <circle cx="49" cy="42" r="0.8" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 01 · python</text>
+                  </svg>
+                }
+                @case ('fde-ep02-sql-essay') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <ellipse cx="24" cy="22" rx="13" ry="4.5" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <path d="M11 22 V42 A13 4.5 0 0 0 37 42 V22" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <path d="M11 32 A13 4.5 0 0 0 37 32" fill="none" stroke="#C4956A" stroke-width="0.8"/>
+                    <path d="M42 32 H54 M50 28 L54 32 L50 36" fill="none" stroke="#C4956A" stroke-width="0.8"/>
+                    <circle cx="24" cy="22" r="0.8" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 02 · sql</text>
+                  </svg>
+                }
+                @case ('ai-lesson-41-context') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="10" y="16" width="52" height="34" rx="2" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <rect x="18" y="22" width="36" height="22" rx="1.5" fill="none" stroke="#C4956A" stroke-width="0.8" stroke-dasharray="3,2"/>
+                    <text x="36" y="35" font-size="4.5" fill="#C4956A" font-family="'Inter', sans-serif" font-weight="600" text-anchor="middle">ATTENTION</text>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">lesson 41 · context</text>
+                  </svg>
+                }
+                @case ('angular-httpresource') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="8" y="16" width="22" height="15" rx="2" fill="none" stroke="#1A1A1A" stroke-width="0.7" />
+                    <text x="19" y="26" fill="#1A1A1A" font-size="5.5" font-family="'Inter', sans-serif" text-anchor="middle">RxJS</text>
+                    <path d="M30,23.5 L40,23.5" fill="none" stroke="#8A8580" stroke-width="0.5" stroke-dasharray="2,1.5" />
+                    <polygon points="40,23.5 37,22 37,25" fill="#8A8580" />
+                    <rect x="42" y="14" width="22" height="19" rx="2" fill="none" stroke="#C4956A" stroke-width="0.9" />
+                    <text x="53" y="25.5" fill="#C4956A" font-size="5.5" font-family="'Inter', sans-serif" font-weight="600" text-anchor="middle">v22</text>
+                    <circle cx="36" cy="40" r="10" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="badge-circle" />
+                    <path d="M31,37.5 L41,37.5 M31,40.5 L41,40.5 M31,43.5 L37,43.5" stroke="#C4956A" stroke-width="0.9" stroke-linecap="round" />
+                    <text x="36" y="62" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">httpResource()</text>
+                  </svg>
+                }
+                @case ('fde-ep01-python-video') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="8" y="16" width="56" height="36" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <rect x="8" y="48" width="38" height="2" rx="1" fill="#C4956A" opacity="0.8"/>
+                    <rect x="46" y="48" width="18" height="2" rx="1" fill="#1A1A1A" opacity="0.2"/>
+                    <circle cx="36" cy="32" r="9" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="play-circle"/>
+                    <polygon points="33.5,28 41,32 33.5,36" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 01 · python video</text>
+                  </svg>
+                }
+                @case ('fde-ep00-short') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="24" y="10" width="24" height="42" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <line x1="24" y1="17" x2="48" y2="17" stroke="#1A1A1A" stroke-width="0.4" opacity="0.5"/>
+                    <line x1="24" y1="45" x2="48" y2="45" stroke="#1A1A1A" stroke-width="0.4" opacity="0.5"/>
+                    <circle cx="36" cy="31" r="8" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="play-circle"/>
+                    <polygon points="34,27.5 41,31 34,34.5" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 00 · FDE short</text>
+                  </svg>
+                }
+                @case ('fde-ep04-breakdown') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="14" y="14" width="44" height="38" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+                    <circle cx="36" cy="30" r="10" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="play-circle"/>
+                    <polygon points="33.5,26.5 41,30 33.5,33.5" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">EP 04 · breakdown</text>
+                  </svg>
+                }
+                @case ('embeddings-vector-search-short') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <circle cx="36" cy="30" r="18" fill="none" stroke="#1A1A1A" stroke-width="0.4" stroke-dasharray="2,2"/>
+                    <circle cx="26" cy="24" r="2.5" fill="#C4956A"/>
+                    <circle cx="44" cy="22" r="2.5" fill="currentColor"/>
+                    <circle cx="38" cy="38" r="2.5" fill="#C4956A"/>
+                    <line x1="26" y1="24" x2="38" y2="38" stroke="#C4956A" stroke-width="0.6"/>
+                    <circle cx="36" cy="31" r="7" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="play-circle"/>
+                    <polygon points="34,28 39,31 34,34" fill="#C4956A"/>
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">vector search</text>
+                  </svg>
+                }
+                @case ('angular-defer-short') {
+                  <svg viewBox="0 0 72 72" class="compact-svg">
+                    <rect x="14" y="16" width="44" height="34" rx="3" fill="none" stroke="#1A1A1A" stroke-width="0.5" stroke-dasharray="3,2" />
+                    <line x1="28" y1="16" x2="28" y2="50" stroke="#C4956A" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6" />
+                    <circle cx="36" cy="33" r="9" fill="#FAF8F5" stroke="#C4956A" stroke-width="0.8" class="play-circle" />
+                    <polygon points="34,29 40,33 34,37" fill="#C4956A" />
+                    <text x="36" y="64" fill="#8A8580" font-size="5" font-family="'Inter', sans-serif" text-anchor="middle">&#64;defer() runtime</text>
+                  </svg>
+                }
+                }
+              </div>
+              <div class="compact-card__content">
+                <div class="compact-card__meta">
+                  <span class="compact-card__tag">{{ card.tag }}</span>
+                  <span class="compact-card__platform">{{ card.platform }}</span>
+                </div>
+                <h4 class="compact-card__title">{{ card.title }}</h4>
+                <p class="compact-card__desc">{{ card.description }}</p>
+                <div class="compact-card__cta">
+                  <span>{{ card.cta }}</span>
+                  <span class="cta-arrow" aria-hidden="true">{{ card.arrow }}</span>
+                </div>
+              </div>
+            </a>
+          }
+
+          <div class="learning__col-footer reveal-item">
+            @for (link of column.footerLinks; track link.href) {
+              <a [href]="link.href" [attr.target]="link.external ? '_blank' : null"
+                [attr.rel]="link.external ? 'noopener' : null" class="learning__more-link">
+                <span>{{ link.label }}</span>
+                <span class="cta-arrow" aria-hidden="true">{{ link.arrow }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
