@@ -5,7 +5,7 @@
   "outputDirectory": "dist/askar-portfolio/browser",
   "headers": [
     {
-      "source": "/(.*)\\.(js|css)",
+      "source": "/(main|styles|chunk|polyfills)-[A-Za-z0-9_-]+\\.(js|css)",
       "headers": [
         {
           "key": "Cache-Control",
