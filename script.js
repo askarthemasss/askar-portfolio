@@ -1416,7 +1416,7 @@
     // Observe parent containers of draw-lines
     const containers = new Set();
     drawLines.forEach(line => {
-      const parent = line.closest('.reveal-item, .project-card__illustration, .timeline__illustration, .about__visual-card, .about__illu-item');
+      const parent = line.closest('.reveal-item, .project-card__illustration, .timeline__illustration, .about__visual-card');
       if (parent) containers.add(parent);
     });
     containers.forEach(c => observer.observe(c));

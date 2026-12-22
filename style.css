@@ -25,14 +25,11 @@
   --warm-grey: #8A8580;
   --light-grey: #C5BFB8;
   --terracotta: #B87A5A;
-  --indigo: #6B6EA0;
   --gold: #C4956A;
   /* Text-safe variants: AA contrast on every paper surface */
   --warm-grey-text: #6B6660;
   --terracotta-text: #985234;
   --gold-dim: rgba(196, 149, 106, 0.3);
-  --blush: #F0EBE5;
-  --sage-dark: #8B9E8B;
 
   /* Surface & Elevation Design Tokens */
   --card-glass: rgba(255, 255, 255, 0.65);
@@ -46,8 +43,6 @@
   --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --card-inset-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --badge-bg: rgba(247, 245, 240, 0.82);
-  --network-edge: rgba(26, 26, 26, 0.08);
-  --network-edge-active: rgba(196, 149, 106, 0.65);
   --cosmos-dot: rgba(26, 26, 26, 0.08);
   --grain-opacity: 0.035;
 
@@ -57,7 +52,6 @@
 
   /* Spacing */
   --section-pad: clamp(80px, 12vh, 160px);
-  --content-max: 800px;
   --content-wide: 1100px;
   --side-pad: clamp(24px, 5vw, 80px);
 
@@ -65,8 +59,6 @@
   --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-slow: 1.2s;
-  --duration-med: 0.8s;
-  --duration-fast: 0.4s;
 
   /* Color-scheme standards */
   color-scheme: light dark;
@@ -91,11 +83,8 @@
   --warm-grey: #9E978F;
   --light-grey: #38342E;
   --terracotta: #D98A62;
-  --indigo: #8C8FB8;
   --gold: #D4A373;
   --gold-dim: rgba(212, 163, 115, 0.3);
-  --blush: #241E1A;
-  --sage-dark: #9EAF9E;
   --warm-grey-text: #9E978F;
   --terracotta-text: #D98A62;
 
@@ -110,8 +99,6 @@
   --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --card-inset-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --badge-bg: rgba(24, 21, 19, 0.88);
-  --network-edge: rgba(237, 232, 225, 0.12);
-  --network-edge-active: rgba(212, 163, 115, 0.75);
   --cosmos-dot: rgba(237, 232, 225, 0.16);
   --grain-opacity: 0.022;
 }
@@ -130,11 +117,8 @@
     --warm-grey: #9E978F;
     --light-grey: #38342E;
     --terracotta: #D98A62;
-    --indigo: #8C8FB8;
     --gold: #D4A373;
     --gold-dim: rgba(212, 163, 115, 0.3);
-    --blush: #241E1A;
-    --sage-dark: #9EAF9E;
     --warm-grey-text: #9E978F;
     --terracotta-text: #D98A62;
 
@@ -149,8 +133,6 @@
     --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --card-inset-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     --badge-bg: rgba(24, 21, 19, 0.88);
-    --network-edge: rgba(237, 232, 225, 0.12);
-    --network-edge-active: rgba(212, 163, 115, 0.75);
     --cosmos-dot: rgba(237, 232, 225, 0.16);
     --grain-opacity: 0.022;
   }
@@ -228,8 +210,7 @@ section,
     transition: none;
   }
 
-  .hero__circle-ring,
-  .spiral-path {
+  .hero__circle-ring {
     stroke-dashoffset: 0 !important;
   }
 }
@@ -490,8 +471,8 @@ svg text[fill="#8A8580" i] {
   cursor: pointer;
   pointer-events: auto;
   user-select: none;
-  padding: 6px; /* Generous 20px hit target around the 8px dot */
-  margin-bottom: calc(0.75rem - 6px);
+  padding: 10px; /* 28px hit target around the 8px dot (WCAG 2.5.8 minimum is 24px) */
+  margin-bottom: calc(0.75rem - 10px);
   line-height: 1;
   appearance: none;
   -webkit-appearance: none;
@@ -938,17 +919,6 @@ svg text[fill="#8A8580" i] {
   opacity: 0;
   line-height: 1.1;
   animation: textFadeUp 1.2s var(--ease-out) 1s forwards;
-}
-
-.hero__fullname {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(0.82rem, 1.8vw, 1rem);
-  letter-spacing: 0.2em;
-  color: var(--warm-grey-text);
-  margin-top: 0.35rem;
-  opacity: 0;
-  animation: textFadeUp 1.2s var(--ease-out) 1.4s forwards;
 }
 
 .hero__tagline {
@@ -1465,31 +1435,6 @@ svg text[fill="#8A8580" i] {
   transform: scale(1.15);
 }
 
-.about__illu-item::after {
-  content: attr(data-label);
-  font-family: var(--font-serif);
-  font-size: 0.7rem;
-  font-style: italic;
-  letter-spacing: 0.05em;
-  color: var(--warm-grey-text);
-}
-
-.illu-label {
-  font-family: var(--font-serif);
-  font-size: 7px;
-  fill: var(--warm-grey);
-  font-style: italic;
-}
-
-/* Spiral draw */
-.spiral-path {
-  transition: stroke-dashoffset 4s var(--ease-smooth);
-}
-
-.is-visible .spiral-path {
-  stroke-dashoffset: 0;
-}
-
 /* ═══════════════════════════════════════════════════════
    EXPERIENCE SECTION
    ═══════════════════════════════════════════════════════ */
@@ -1906,7 +1851,9 @@ svg text[fill="#8A8580" i] {
   flex-direction: column;
   width: min(960px, 96vw);
   height: 96vh;
+  height: 96dvh;
   margin: 2vh auto;
+  margin: 2dvh auto;
   background: var(--warm-white);
   border-radius: 14px;
   overflow: hidden;
@@ -2229,6 +2176,7 @@ svg text[fill="#8A8580" i] {
 
 .project-card__content {
   padding: 0.5rem 0;
+  min-width: 0; /* Grid item: let long link text shrink/wrap instead of forcing overflow */
 }
 
 .project-card__title {
@@ -2248,6 +2196,7 @@ svg text[fill="#8A8580" i] {
 }
 
 .project-card__description a {
+  overflow-wrap: anywhere; /* Long unbroken URLs (e.g. github.com/...) wrap on narrow screens */
   color: var(--terracotta-text);
   text-decoration: none;
   border-bottom: 1px solid rgba(184, 122, 90, 0.3);
@@ -2815,17 +2764,6 @@ svg text[fill="#8A8580" i] {
    RESPONSIVE REFINEMENTS
    ═══════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  .about__illustrations {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  .about__illu-item svg {
-    max-width: 140px;
-  }
-
   .experience__timeline {
     padding-left: 50px;
   }
