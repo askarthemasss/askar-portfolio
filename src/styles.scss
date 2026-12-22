@@ -2884,3 +2884,14 @@ html,body{overflow-x:hidden}
 main{display:block}
 app-hero,app-about,app-experience,app-resume,app-skills,app-projects,app-learning,app-closing{display:block}
 .closing{margin-bottom:0}
+
+/* Progressive enhancement: content is visible by default.
+   Only hide reveal items once JS has armed the observer (html.reveal-ready),
+   so a JS/hydration/animation failure can never blank the page. */
+.reveal-item{opacity:1;transform:none}
+html.reveal-ready .reveal-item{opacity:0;transform:translateY(24px);transition:opacity var(--duration-slow) var(--ease-out),transform var(--duration-slow) var(--ease-out)}
+html.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){
+  .reveal-item,html.reveal-ready .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
+  .hero__circle,.hero__name,.hero__tagline,.hero__reflection,.hero__scroll-prompt,.hero__float-item,.hero__network-canvas{opacity:1!important;animation:none!important}
+}
