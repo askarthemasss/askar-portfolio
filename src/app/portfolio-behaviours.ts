@@ -1402,36 +1402,59 @@ export function initPortfolioBehaviours(): void {
   }
 
   // ── SVG Draw-line Animation Enhancement ───────────
+  // Single deterministic trigger. Previously the CSS `.is-visible .draw-line`
+  // rule and the inline `stroke-dashoffset` set here competed: the inline
+  // style overrode the stylesheet trigger, and when a card was already
+  // visible by the time this ran (hydration delay, scroll restoration,
+  // anchor jump), the offset flipped back to 0 before a frame had painted
+  // the hidden start state, so no transition ever played and the project
+  // SVGs appeared static. Now: arm the hidden state, let it paint, then
+  // clear the inline offset so the `.is-drawn` stylesheet rule transitions
+  // it to 0 with a per-line stagger.
   function initDrawLines() {
     const drawLines = document.querySelectorAll('.draw-line');
 
-    drawLines.forEach(line => {
-      const length = line.getTotalLength ? line.getTotalLength() : 500;
-      line.style.strokeDasharray = length;
-      line.style.strokeDashoffset = length;
-    });
+    const drawContainer = (container) => {
+      const lines = container.querySelectorAll('.draw-line:not(.is-drawn)');
+      lines.forEach((line, i) => {
+        line.style.transitionDelay = prefersReducedMotion ? '0s' : `${i * 0.12}s`;
+        line.classList.add('is-drawn');
+        // Clearing the inline offset lets the stylesheet rule
+        // (.draw-line.is-drawn { stroke-dashoffset: 0 }) drive the
+        // transition from the armed hidden state.
+        line.style.strokeDashoffset = '';
+      });
+    };
 
-    if (!('IntersectionObserver' in window)) {
+    const showAll = () => {
       drawLines.forEach(line => {
         line.classList.add('is-drawn');
-        line.style.strokeDashoffset = '0';
+        line.style.strokeDashoffset = '';
+        line.style.transitionDelay = '0s';
       });
+    };
+
+    // Reduced motion or no IntersectionObserver: show drawn, never hidden.
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      showAll();
       return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const lines = entry.target.querySelectorAll('.draw-line');
-          lines.forEach((line, i) => {
-            setTimeout(() => {
-              line.classList.add('is-drawn');
-              line.style.strokeDashoffset = '0';
-            }, i * 150);
-          });
+    // Arm the hidden start state with each line's real length.
+    // A geometry error on one element must not kill the rest.
+    drawLines.forEach(line => {
+      let length = 500;
+      try {
+        if (typeof line.getTotalLength === 'function') {
+          length = line.getTotalLength() || 500;
         }
-      });
-    }, { threshold: 0.2 });
+      } catch {
+        length = 500;
+      }
+      line.style.transitionDelay = '0s';
+      line.style.strokeDasharray = `${length}`;
+      line.style.strokeDashoffset = `${length}`;
+    });
 
     // Observe parent containers of draw-lines
     const containers = new Set();
@@ -1439,7 +1462,40 @@ export function initPortfolioBehaviours(): void {
       const parent = line.closest('.reveal-item, .project-card__illustration, .timeline__illustration, .about__visual-card');
       if (parent) containers.add(parent);
     });
-    containers.forEach(c => observer.observe(c));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          // Paint the hidden state first, then trigger, so the
+          // transition has a rendered start value even when the
+          // container was already on screen at init time.
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => drawContainer(entry.target));
+          });
+        }
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -40px 0px' });
+
+    // Start observing only after the armed state has painted; otherwise
+    // an already-visible container can be reported intersecting in the
+    // same frame the hidden state was set and the draw is skipped.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        containers.forEach(c => observer.observe(c));
+      });
+    });
+
+    // Safety net: nothing stays undrawn if the observer never fires.
+    window.setTimeout(() => {
+      containers.forEach(container => {
+        const rect = container.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          observer.unobserve(container);
+          drawContainer(container);
+        }
+      });
+    }, 2500);
   }
 
   // ── Smooth Scroll Hint (hero prompt) ──────────────
