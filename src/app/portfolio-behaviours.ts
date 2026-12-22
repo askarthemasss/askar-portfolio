@@ -1,6 +1,61 @@
-// @ts-nocheck
 /* Ported 1:1 from the legacy script.js for visual/behaviour parity.
    Theme toggling is handled in App (signals); everything else is unchanged. */
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface Particle extends Point {
+  r: number;
+  vx: number;
+  vy: number;
+  opacity: number;
+  life: number;
+  maxLife: number;
+}
+
+interface ConstellationDot extends Point {
+  el: HTMLDivElement;
+  vx: number;
+  vy: number;
+  bounds: number;
+}
+
+interface WaypointCoord extends Point {
+  wp: HTMLElement;
+  len: number;
+}
+
+interface YToLengthEntry {
+  len: number;
+  y: number;
+}
+
+interface SectionBound {
+  id: string;
+  top: number;
+  height: number;
+}
+
+type MotionPreferenceListener = (prefersReducedMotion: boolean) => void;
+type NetworkEdge = readonly [number, number];
+
+/** querySelector with the element type the caller expects. */
+function query<T extends Element>(selector: string, root: ParentNode = document): T | null {
+  return root.querySelector<T>(selector);
+}
+
+/** querySelectorAll as a plain array of the expected element type. */
+function queryAll<T extends Element>(selector: string, root: ParentNode = document): T[] {
+  return Array.from(root.querySelectorAll<T>(selector));
+}
+
+/** getElementById with the element type the caller expects. */
+function byId<T extends HTMLElement>(id: string): T | null {
+  return document.getElementById(id) as T | null;
+}
+
 export function initPortfolioBehaviours(): void {
 /* ═══════════════════════════════════════════════════════
    ASKAR PORTFOLIO — DRAWN FROM THE INSIDE
@@ -12,13 +67,13 @@ export function initPortfolioBehaviours(): void {
   // ── Reduced Motion (live preference) ──────────────
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReducedMotion = motionQuery.matches;
-  const motionPreferenceListeners = new Set();
+  const motionPreferenceListeners = new Set<MotionPreferenceListener>();
 
-  function onMotionPreferenceChange(callback) {
+  function onMotionPreferenceChange(callback: MotionPreferenceListener): void {
     motionPreferenceListeners.add(callback);
   }
 
-  function handleMotionPreferenceChange(event) {
+  function handleMotionPreferenceChange(event: MediaQueryListEvent): void {
     prefersReducedMotion = event.matches;
     motionPreferenceListeners.forEach(callback => callback(prefersReducedMotion));
   }
@@ -30,7 +85,7 @@ export function initPortfolioBehaviours(): void {
   }
 
   // ── Dark Mode Helper ──────────────────────────────
-  function isDarkMode() {
+  function isDarkMode(): boolean {
     return document.documentElement.getAttribute('data-theme') === 'dark';
   }
 
@@ -61,7 +116,7 @@ export function initPortfolioBehaviours(): void {
       return;
     }
 
-    const observerOptions = {
+    const observerOptions: IntersectionObserverInit = {
       root: null,
       rootMargin: '0px 0px -60px 0px',
       threshold: 0.1
@@ -91,13 +146,15 @@ export function initPortfolioBehaviours(): void {
 
   // ── Ambient Particles ─────────────────────────────
   function initParticles() {
-    const canvas = document.getElementById('particles-canvas');
-    if (!canvas) return;
+    const canvasFound = byId<HTMLCanvasElement>('particles-canvas');
+    if (!canvasFound) return;
+    const canvas: HTMLCanvasElement = canvasFound;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    let particles = [];
-    let animationId = null;
+    const ctxFound = canvas.getContext('2d');
+    if (!ctxFound) return;
+    const ctx: CanvasRenderingContext2D = ctxFound;
+    let particles: Particle[] = [];
+    let animationId: number | null = null;
     let isRunning = false;
     const isMobile = window.innerWidth < 768;
     const PARTICLE_COUNT = isMobile ? 18 : 35;
@@ -108,7 +165,7 @@ export function initPortfolioBehaviours(): void {
       canvas.height = window.innerHeight;
     }
 
-    function createParticle() {
+    function createParticle(): Particle {
       return {
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -196,7 +253,7 @@ export function initPortfolioBehaviours(): void {
     initParticlesArray();
     startLoop();
 
-    let resizeTimer;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resize, 150);
@@ -225,12 +282,12 @@ export function initPortfolioBehaviours(): void {
   // ── Hero Constellation Dots ───────────────────────
   function initHeroConstellation() {
     const hero = document.getElementById('hero');
-    const container = document.querySelector('.hero__cosmos');
+    const container = query<HTMLElement>('.hero__cosmos');
     if (!hero || !container) return;
 
     const DOTS = 20;
-    const dots = [];
-    let animationId = null;
+    const dots: ConstellationDot[] = [];
+    let animationId: number | null = null;
     let isVisible = true;
 
     for (let i = 0; i < DOTS; i++) {
@@ -319,26 +376,29 @@ export function initPortfolioBehaviours(): void {
 
   // ── Hero Dynamic Node & Edge Network ─────────────────
   function initHeroNetwork() {
-    const hero = document.getElementById('hero');
-    const canvas = document.getElementById('hero-network-canvas');
-    if (!hero || !canvas) return;
+    const heroFound = byId<HTMLElement>('hero');
+    const canvasFound = byId<HTMLCanvasElement>('hero-network-canvas');
+    if (!heroFound || !canvasFound) return;
+    const hero: HTMLElement = heroFound;
+    const canvas: HTMLCanvasElement = canvasFound;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const floatItems = Array.from(document.querySelectorAll('.hero__float-item'));
+    const ctxFound = canvas.getContext('2d');
+    if (!ctxFound) return;
+    const ctx: CanvasRenderingContext2D = ctxFound;
+    const floatItems = queryAll<HTMLElement>('.hero__float-item');
     if (!floatItems.length) return;
 
     let width = 0;
     let height = 0;
     let dpr = window.devicePixelRatio || 1;
-    let hoveredIndex = null;
-    let basePositions = [];
+    let hoveredIndex: number | null = null;
+    let basePositions: Point[] = [];
 
     let mouseX = 0;
     let mouseY = 0;
     let currentX = 0;
     let currentY = 0;
-    let animId = null;
+    let animId: number | null = null;
     let isVisible = true;
 
     function cacheBasePositions() {
@@ -370,7 +430,7 @@ export function initPortfolioBehaviours(): void {
       cacheBasePositions();
     }
 
-    let resizeTimer;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resize, 150);
@@ -409,7 +469,7 @@ export function initPortfolioBehaviours(): void {
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.hero__float-item')) {
+      if (!(e.target instanceof Element) || !e.target.closest('.hero__float-item')) {
         hoveredIndex = null;
         floatItems.forEach(el => {
           el.classList.remove('is-active');
@@ -440,7 +500,7 @@ export function initPortfolioBehaviours(): void {
     }, { passive: true });
 
     // Defined logical relationship edges between nodes (by index 0-19)
-    const definedEdges = [
+    const definedEdges: NetworkEdge[] = [
       // Frontend & Core Craft
       [0, 1], [0, 2], [1, 2], [0, 5], [1, 7], [2, 6],
       // Media & Identity (Left)
@@ -453,7 +513,7 @@ export function initPortfolioBehaviours(): void {
       [1, 10], [6, 11], [9, 14], [7, 18]
     ];
 
-    function highlightNeighbors(activeIdx) {
+    function highlightNeighbors(activeIdx: number): void {
       floatItems.forEach(el => el.classList.remove('is-connected'));
       definedEdges.forEach(([a, b]) => {
         if (a === activeIdx && floatItems[b]) floatItems[b].classList.add('is-connected');
@@ -474,7 +534,7 @@ export function initPortfolioBehaviours(): void {
       }
     }
 
-    function drawNetwork(time) {
+    function drawNetwork(time: number): void {
       if (!isVisible || document.hidden) {
         animId = null;
         return;
@@ -489,7 +549,7 @@ export function initPortfolioBehaviours(): void {
       currentX += (mouseX - currentX) * 0.05;
       currentY += (mouseY - currentY) * 0.05;
 
-      const nodePositions = new Array(floatItems.length);
+      const nodePositions = new Array<Point | undefined>(floatItems.length);
       for (let idx = 0; idx < floatItems.length; idx++) {
         const factor = (idx % 4 + 1) * 0.45;
         const sign = idx % 2 === 0 ? 1 : -1;
@@ -554,8 +614,8 @@ export function initPortfolioBehaviours(): void {
       });
 
       // Draw subtle ring halos around active node
-      if (hoveredIndex !== null && nodePositions[hoveredIndex]) {
-        const hp = nodePositions[hoveredIndex];
+      const hp = hoveredIndex !== null ? nodePositions[hoveredIndex] : undefined;
+      if (hp) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(hp.x, hp.y, 22, 0, Math.PI * 2);
@@ -600,26 +660,29 @@ export function initPortfolioBehaviours(): void {
 
   // ── Closing Section Node & Edge Network ───────────────
   function initClosingNetwork() {
-    const closing = document.getElementById('closing');
-    const canvas = document.getElementById('closing-network-canvas');
-    if (!closing || !canvas) return;
+    const closingFound = byId<HTMLElement>('closing');
+    const canvasFound = byId<HTMLCanvasElement>('closing-network-canvas');
+    if (!closingFound || !canvasFound) return;
+    const closing: HTMLElement = closingFound;
+    const canvas: HTMLCanvasElement = canvasFound;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const floatItems = Array.from(closing.querySelectorAll('.closing__float-item'));
+    const ctxFound = canvas.getContext('2d');
+    if (!ctxFound) return;
+    const ctx: CanvasRenderingContext2D = ctxFound;
+    const floatItems = queryAll<HTMLElement>('.closing__float-item', closing);
     if (!floatItems.length) return;
 
     let width = 0;
     let height = 0;
     let dpr = window.devicePixelRatio || 1;
-    let hoveredIndex = null;
-    let basePositions = [];
+    let hoveredIndex: number | null = null;
+    let basePositions: Point[] = [];
 
     let mouseX = 0;
     let mouseY = 0;
     let currentX = 0;
     let currentY = 0;
-    let animId = null;
+    let animId: number | null = null;
     let isVisible = false;
 
     function cacheBasePositions() {
@@ -651,7 +714,7 @@ export function initPortfolioBehaviours(): void {
       cacheBasePositions();
     }
 
-    let resizeTimer;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resize, 150);
@@ -690,7 +753,7 @@ export function initPortfolioBehaviours(): void {
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.closing__float-item')) {
+      if (!(e.target instanceof Element) || !e.target.closest('.closing__float-item')) {
         hoveredIndex = null;
         floatItems.forEach(el => {
           el.classList.remove('is-active');
@@ -722,7 +785,7 @@ export function initPortfolioBehaviours(): void {
     }, { passive: true });
 
     // Defined logical relationship edges between nodes (by index 0-19)
-    const definedEdges = [
+    const definedEdges: NetworkEdge[] = [
       // Left cluster: Core Frontend & Craft
       [0, 1], [0, 2], [1, 2],
       [1, 3], [2, 3], [0, 5],
@@ -747,7 +810,7 @@ export function initPortfolioBehaviours(): void {
       [8, 18]  // Grok -> Code (bottom arch)
     ];
 
-    function highlightNeighbors(activeIdx) {
+    function highlightNeighbors(activeIdx: number): void {
       floatItems.forEach(el => el.classList.remove('is-connected'));
       definedEdges.forEach(([a, b]) => {
         if (a === activeIdx && floatItems[b]) floatItems[b].classList.add('is-connected');
@@ -768,7 +831,7 @@ export function initPortfolioBehaviours(): void {
       }
     }
 
-    function drawNetwork(time) {
+    function drawNetwork(time: number): void {
       if (!isVisible || document.hidden) {
         animId = null;
         return;
@@ -783,7 +846,7 @@ export function initPortfolioBehaviours(): void {
       currentX += (mouseX - currentX) * 0.05;
       currentY += (mouseY - currentY) * 0.05;
 
-      const nodePositions = new Array(floatItems.length);
+      const nodePositions = new Array<Point | undefined>(floatItems.length);
       for (let idx = 0; idx < floatItems.length; idx++) {
         const factor = (idx % 4 + 1) * 0.4;
         const sign = idx % 2 === 0 ? 1 : -1;
@@ -814,7 +877,7 @@ export function initPortfolioBehaviours(): void {
         ctx.beginPath();
 
         const midX = (p1.x + p2.x) / 2;
-        let midY;
+        let midY: number;
         if (isBridge) {
           // Curve arches upward or downward to avoid obscuring center text
           if (a <= 1 || b <= 11) {
@@ -859,8 +922,8 @@ export function initPortfolioBehaviours(): void {
       });
 
       // Draw halo rings around active node
-      if (hoveredIndex !== null && nodePositions[hoveredIndex]) {
-        const hp = nodePositions[hoveredIndex];
+      const hp = hoveredIndex !== null ? nodePositions[hoveredIndex] : undefined;
+      if (hp) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(hp.x, hp.y, 20, 0, Math.PI * 2);
@@ -910,19 +973,21 @@ export function initPortfolioBehaviours(): void {
 
   // ── Journey Line (Continuous Thread) ──────────────
   function initJourneyLine() {
-    const svg = document.querySelector('.journey-line');
-    const path = document.querySelector('.thread-path');
-    const waypoints = Array.from(document.querySelectorAll('.journey-waypoint'));
-    if (!svg || !path) return;
+    const svgFound = query<SVGSVGElement>('.journey-line');
+    const pathFound = query<SVGPathElement>('.thread-path');
+    const waypoints = queryAll<HTMLElement>('.journey-waypoint');
+    if (!svgFound || !pathFound) return;
+    const svg: SVGSVGElement = svgFound;
+    const path: SVGPathElement = pathFound;
 
     let pathLength = 0;
-    let waypointCoords = [];
-    let yToLengthTable = [];
+    let waypointCoords: WaypointCoord[] = [];
+    let yToLengthTable: YToLengthEntry[] = [];
     let currentDrawLength = 0;
     let targetDrawLength = 0;
-    let rAFId = null;
+    let rAFId: number | null = null;
 
-    function getLengthForY(targetY) {
+    function getLengthForY(targetY: number): number {
       if (!yToLengthTable.length) return 0;
       if (targetY <= yToLengthTable[0].y) return 0;
       const last = yToLengthTable[yToLengthTable.length - 1];
@@ -940,7 +1005,7 @@ export function initPortfolioBehaviours(): void {
       return pathLength;
     }
 
-    function calculatePath() {
+    function calculatePath(): number {
       const docHeight = Math.max(
         document.body.scrollHeight, document.documentElement.scrollHeight,
         document.body.offsetHeight, document.documentElement.offsetHeight,
@@ -949,16 +1014,16 @@ export function initPortfolioBehaviours(): void {
       const docWidth = document.documentElement.clientWidth;
       const centerX = docWidth / 2;
 
-      svg.setAttribute('width', docWidth);
-      svg.setAttribute('height', docHeight);
+      svg.setAttribute('width', String(docWidth));
+      svg.setAttribute('height', String(docHeight));
       svg.style.width = docWidth + 'px';
       svg.style.height = docHeight + 'px';
 
       const svgRect = svg.getBoundingClientRect();
-      const rawPoints = [];
+      const rawPoints: Point[] = [];
 
       // Hero starting point (around cosmos center, high up)
-      const hero = document.getElementById('hero');
+      const hero = byId<HTMLElement>('hero');
       const heroHeight = hero ? hero.offsetHeight : 600;
       const heroRect = hero ? hero.getBoundingClientRect() : null;
       rawPoints.push({
@@ -980,7 +1045,7 @@ export function initPortfolioBehaviours(): void {
       });
 
       // Closing end point (bottom compass star center)
-      const closingCircle = document.querySelector('.closing__circle');
+      const closingCircle = query<HTMLElement>('.closing__circle');
       if (closingCircle) {
         const circleRect = closingCircle.getBoundingClientRect();
         rawPoints.push({
@@ -988,12 +1053,12 @@ export function initPortfolioBehaviours(): void {
           y: circleRect.top - svgRect.top + circleRect.height / 2
         });
       } else {
-        const closing = document.getElementById('closing');
+        const closing = byId<HTMLElement>('closing');
         if (closing) {
           const closingRect = closing.getBoundingClientRect();
           rawPoints.push({
             x: centerX,
-            y: closingRect.top - svgRect.top + closingRect.offsetHeight * 0.85
+            y: closingRect.top - svgRect.top + closing.offsetHeight * 0.85
           });
         }
       }
@@ -1004,7 +1069,7 @@ export function initPortfolioBehaviours(): void {
       // Build active curve points:
       // On mobile / tablet, dynamically insert organic weave points across tall section spans
       // so the line weaves across content from left to right and right to left (like laptop view)
-      const points = [];
+      const points: Point[] = [];
       const isMobileOrTablet = docWidth < 900;
 
       if (!isMobileOrTablet) {
@@ -1043,12 +1108,12 @@ export function initPortfolioBehaviours(): void {
 
             if (dy > 420) {
               const count = dy > 1100 ? 2 : 1;
-              let firstWeaveX = null;
+              let firstWeaveX: number | null = null;
 
               for (let k = 1; k <= count; k++) {
                 const frac = k / (count + 1);
                 const weaveY = curr.y + dy * frac;
-                let weaveX;
+                let weaveX: number;
 
                 const currIsLeft = curr.x < centerX - 25;
                 const currIsRight = curr.x > centerX + 25;
@@ -1074,7 +1139,7 @@ export function initPortfolioBehaviours(): void {
                     weaveX = currIsLeft ? rightX : (currIsRight ? leftX : midLeftX);
                     firstWeaveX = weaveX;
                   } else {
-                    weaveX = firstWeaveX < centerX ? (nextIsRight ? midRightX : rightX) : (nextIsLeft ? midLeftX : leftX);
+                    weaveX = (firstWeaveX ?? 0) < centerX ? (nextIsRight ? midRightX : rightX) : (nextIsLeft ? midLeftX : leftX);
                   }
                 }
 
@@ -1090,7 +1155,7 @@ export function initPortfolioBehaviours(): void {
       if (n < 2) return 0;
 
       // Calculate smooth unit tangent vectors for every point (C1 continuity, no sharp corners)
-      const tangents = [];
+      const tangents: Point[] = [];
       for (let i = 0; i < n; i++) {
         if (i === 0) {
           const dx = points[1].x - points[0].x;
@@ -1176,12 +1241,14 @@ export function initPortfolioBehaviours(): void {
     }
 
     let lastDocHeight = 0;
-    let sectionBounds = [];
+    let sectionBounds: SectionBound[] = [];
 
     // ── Floating Rail Elements & Synchronization ──
-    const railProgress = document.querySelector('.journey-rail__progress');
-    const railNodes = Array.from(document.querySelectorAll('.rail-node'));
-    const allSections = ['hero', 'about', 'experience', 'resume', 'skills', 'projects', 'learning', 'closing'].map(id => document.getElementById(id)).filter(Boolean);
+    const railProgress = query<HTMLElement>('.journey-rail__progress');
+    const railNodes = queryAll<HTMLElement>('.rail-node');
+    const allSections = ['hero', 'about', 'experience', 'resume', 'skills', 'projects', 'learning', 'closing']
+      .map(id => byId<HTMLElement>(id))
+      .filter((section): section is HTMLElement => section !== null);
 
     calculatePath();
 
@@ -1275,7 +1342,7 @@ export function initPortfolioBehaviours(): void {
     railNodes.forEach(node => {
       node.addEventListener('click', (e) => {
         const sectionId = node.getAttribute('data-section');
-        const target = document.getElementById(sectionId);
+        const target = sectionId ? document.getElementById(sectionId) : null;
         if (target) {
           e.preventDefault();
           target.scrollIntoView({
@@ -1311,7 +1378,7 @@ export function initPortfolioBehaviours(): void {
 
     // Close any active in-page waypoint message when clicking anywhere else
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.journey-waypoint')) {
+      if (!(e.target instanceof Element) || !e.target.closest('.journey-waypoint')) {
         closeWaypointMessages();
       }
     });
@@ -1330,7 +1397,7 @@ export function initPortfolioBehaviours(): void {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // Debounced check to re-sync line if a late layout shift occurred after scrolling stops
-    let scrollEndTimer = null;
+    let scrollEndTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('scroll', () => {
       clearTimeout(scrollEndTimer);
       scrollEndTimer = setTimeout(() => {
@@ -1348,7 +1415,7 @@ export function initPortfolioBehaviours(): void {
       animateLine();
     });
 
-    let resizeTimer;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
@@ -1373,7 +1440,7 @@ export function initPortfolioBehaviours(): void {
 
     // ResizeObserver: detects any layout shifts from font swaps, card expansions, etc.
     if (window.ResizeObserver) {
-      let roTimer = null;
+      let roTimer: number | null = null;
       const ro = new ResizeObserver((entries) => {
         for (const entry of entries) {
           if (entry.target === document.body) {
@@ -1412,10 +1479,10 @@ export function initPortfolioBehaviours(): void {
   // clear the inline offset so the `.is-drawn` stylesheet rule transitions
   // it to 0 with a per-line stagger.
   function initDrawLines() {
-    const drawLines = document.querySelectorAll('.draw-line');
+    const drawLines = queryAll<SVGGeometryElement>('.draw-line');
 
-    const drawContainer = (container) => {
-      const lines = container.querySelectorAll('.draw-line:not(.is-drawn)');
+    const drawContainer = (container: Element): void => {
+      const lines = queryAll<SVGGeometryElement>('.draw-line:not(.is-drawn)', container);
       lines.forEach((line, i) => {
         line.style.transitionDelay = prefersReducedMotion ? '0s' : `${i * 0.12}s`;
         line.classList.add('is-drawn');
@@ -1457,7 +1524,7 @@ export function initPortfolioBehaviours(): void {
     });
 
     // Observe parent containers of draw-lines
-    const containers = new Set();
+    const containers = new Set<Element>();
     drawLines.forEach(line => {
       const parent = line.closest('.reveal-item, .project-card__illustration, .timeline__illustration, .about__visual-card');
       if (parent) containers.add(parent);
@@ -1500,9 +1567,10 @@ export function initPortfolioBehaviours(): void {
 
   // ── Smooth Scroll Hint (hero prompt) ──────────────
   function initScrollHint() {
-    const prompt = document.querySelector('.hero__scroll-prompt');
-    const hero = document.querySelector('.hero');
-    if (!prompt || !hero) return;
+    const promptFound = query<HTMLElement>('.hero__scroll-prompt');
+    const hero = query<HTMLElement>('.hero');
+    if (!promptFound || !hero) return;
+    const prompt: HTMLElement = promptFound;
 
     if (!('IntersectionObserver' in window)) return;
 
@@ -1520,7 +1588,7 @@ export function initPortfolioBehaviours(): void {
 
   // ── Skill Cell Entrance Animation ─────────────────
   function initSkillCells() {
-    const cells = document.querySelectorAll('.skill-cell');
+    const cells = queryAll<HTMLElement>('.skill-cell');
 
     // Leave the icons drawn when IntersectionObserver is unavailable
     if (!('IntersectionObserver' in window)) return;
@@ -1529,14 +1597,14 @@ export function initPortfolioBehaviours(): void {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const cell = entry.target;
-          const icon = cell.querySelector('.skill-cell__icon svg');
+          const icon = query<SVGSVGElement>('.skill-cell__icon svg', cell);
           if (icon) {
-            const paths = icon.querySelectorAll('path, line, rect, circle, ellipse');
+            const paths = queryAll<SVGGeometryElement>('path, line, rect, circle, ellipse', icon);
             paths.forEach(p => {
               if (p.getTotalLength) {
                 const len = p.getTotalLength();
-                p.style.strokeDasharray = len;
-                p.style.strokeDashoffset = len;
+                p.style.strokeDasharray = `${len}`;
+                p.style.strokeDashoffset = `${len}`;
                 p.style.transition = `stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1) ${Math.random() * 0.3}s`;
                 requestAnimationFrame(() => {
                   p.style.strokeDashoffset = '0';
@@ -1553,10 +1621,10 @@ export function initPortfolioBehaviours(): void {
 
   // ── Project Illustration Hover Breathing ──────────
   function initProjectBreathing() {
-    const cards = document.querySelectorAll('.project-card');
+    const cards = queryAll<HTMLElement>('.project-card');
 
     cards.forEach(card => {
-      const illu = card.querySelector('.project-card__illustration svg');
+      const illu = query<SVGSVGElement>('.project-card__illustration svg', card);
       if (!illu) return;
 
       card.addEventListener('mouseenter', () => {
@@ -1574,11 +1642,11 @@ export function initPortfolioBehaviours(): void {
 
   // ── Timeline Node Expand ──────────────────────────
   function initTimelineExpand() {
-    const nodes = document.querySelectorAll('.timeline__node');
+    const nodes = queryAll<HTMLElement>('.timeline__node');
 
     nodes.forEach(node => {
-      const details = node.querySelector('.timeline__details');
-      const illustration = node.querySelector('.timeline__illustration');
+      const details = query<HTMLElement>('.timeline__details', node);
+      const illustration = query<HTMLElement>('.timeline__illustration', node);
 
       if (details) {
         // Initially partially visible, expand on hover/focus
@@ -1622,11 +1690,14 @@ export function initPortfolioBehaviours(): void {
 
   // ── Resume Modal ──────────────────────────────────────
   function initResumeModal() {
-    const openBtn = document.getElementById('resume-open-btn');
-    const modal = document.getElementById('resume-modal');
-    const closeBtn = document.getElementById('resume-modal-close');
-    const iframe = document.getElementById('resume-iframe');
-    if (!openBtn || !modal || !closeBtn) return;
+    const openBtnFound = byId<HTMLElement>('resume-open-btn');
+    const modalFound = byId<HTMLDialogElement>('resume-modal');
+    const closeBtnFound = byId<HTMLElement>('resume-modal-close');
+    const iframe = byId<HTMLIFrameElement>('resume-iframe');
+    if (!openBtnFound || !modalFound || !closeBtnFound) return;
+    const openBtn: HTMLElement = openBtnFound;
+    const modal: HTMLDialogElement = modalFound;
+    const closeBtn: HTMLElement = closeBtnFound;
 
     let previousOverflow = '';
 
