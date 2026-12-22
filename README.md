@@ -1,23 +1,271 @@
-# Mohamed Askar — Portfolio (Angular 22)
+# Mohamed Askar — Portfolio
 
-Senior Frontend Developer · AI Engineer · Forward Deployed. Live: https://askar-codes.vercel.app
+Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
+
+- **Live:** https://askar-codes.vercel.app
+- **Preview (Angular 22 migration branch):** https://askar-portfolio-jezmb66p1-askarthemasss-projects.vercel.app
+  (preview deployments are generated per commit on Vercel; the branch preview URL changes as new commits land, and production stays on the previous static site until the migration branch merges)
+
+The site presents experience, skills, projects, learning/writing and contact in a single
+scrollable page with a journey rail that tracks scroll progress, themed animated SVG
+illustrations per project, canvas particle/network backgrounds, a light/dark theme toggle,
+and a resume viewer modal. A separate static **Writing** section lives under `/writing/`.
 
 ## Stack
-Angular 22 (standalone, zoneless + OnPush by default), signals, built-in control flow
-(`@if`/`@for`/`@switch`/`@defer`), SCSS with CSS-variable tokens, static prerender with
-incremental hydration. Node 22/24, TypeScript 6.
 
-## Develop
-```bash
-npm install
-npm start
-npm run build   # prerenders to dist/askar-portfolio/browser
-npm test
+| Layer | Choice |
+| --- | --- |
+| Framework | Angular 22.3 (`@angular/core` ^22.3.0, CLI 22.3.2) |
+| Language | TypeScript ~6.0.2, strict typing (no `@ts-nocheck`) |
+| Runtime / tooling | Node 22.x or 24.x (`.nvmrc` pins 24), npm ≥ 10 |
+| Styling | SCSS with CSS-variable design tokens (`src/styles.scss`) |
+| Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
+| Tests | Vitest via `@angular/build:unit-test` |
+| Hosting | Vercel |
+
+### Why Angular 22, and how it is used
+
+This portfolio is also a working showcase of current Angular, so it deliberately uses the
+modern, stable feature set and none of the legacy patterns:
+
+- **Zoneless + OnPush by default** — Angular 21 made new apps zoneless and Angular 22 made
+  `OnPush` the default change-detection strategy, so the app ships no Zone.js and declares no
+  redundant change-detection config. State that touches the template lives in signals.
+- **Signals** — theme state is a `signal` in the root component; behaviours initialise in
+  `afterNextRender` so they only run in the browser, after hydration.
+- **Built-in control flow** — repeated content (projects, skills, social links, learning
+  cards) is data-driven and rendered with `@for` (with `track`), `@switch` and `@if`.
+  There is no `*ngIf`/`*ngFor`/`*ngSwitch`, no `CommonModule`, and no NgModules.
+- **Standalone components** — every section is a standalone component; no `@Input`/`@Output`
+  decorators, no constructor dependency injection (`inject()` instead), no
+  `ChangeDetectorRef`.
+- **SCSS** — component styles are SCSS (schematics default), and the global design system
+  (colours, spacing, typography) is expressed as CSS custom properties so the light/dark
+  themes switch by flipping `data-theme` on `<html>`.
+- Stable Angular 22 features only — no experimental APIs.
+
+## Architecture
+
+The page is composed of eight section components, rendered eagerly in order by the root
+`App` component:
+
+```
+Hero → About → Experience → Resume → Skills → Projects → Learning → Closing
 ```
 
-## Deploy (Vercel)
-`vercel.json` sets framework `angular`, build `npm run build`, output
-`dist/askar-portfolio/browser`, immutable cache headers for hashed assets.
-Production stays on the previous static site until this branch merges.
+- **`src/app/app.ts` / `app.html`** — app shell: journey rail, theme toggle (signal-based,
+  persisted to `localStorage`, follows OS preference and syncs across tabs), and composition
+  of the eight sections. `initPortfolioBehaviours()` is called from `afterNextRender`.
+- **`src/app/sections/`** — one standalone component per section (`hero`, `about`,
+  `experience`, `resume`, `skills`, `projects`, `learning`, `closing`), each with its own
+  template. Bespoke sections (hero, about, experience, resume) keep hand-written markup;
+  list-like sections (skills, projects, learning, closing/social) render from data.
+- **`src/app/portfolio-data.ts`** — typed content data: projects, skill columns/cells,
+  social links, float items and learning cards. Project/skill SVG artwork is selected with
+  `@switch` in the templates, so each project keeps its own themed illustration.
+- **`src/app/portfolio-behaviours.ts`** — strictly typed imperative behaviours ported from
+  the legacy site: canvas particles and hero/closing networks, journey line + rail scroll
+  tracking, reveal-on-scroll, project SVG draw-line animation, skill/project/timeline
+  interactions, and the resume modal. Content is visible by default and only hidden once
+  JS arms the reveal system (`html.reveal-ready`), so a JS or hydration failure can never
+  leave the page blank; `prefers-reduced-motion` is respected throughout.
+- **`src/app/app.config.ts`** — browser providers: global error listeners and client
+  hydration with incremental hydration.
+- **`src/app/app.routes.server.ts`** — every route is prerendered
+  (`RenderMode.Prerender`).
+- **`src/styles.scss`** — global design system: CSS-variable tokens, layout, spacing scale
+  and section styles shared by the components.
 
-Root `og-image.png`, `Mohamed Askar.pdf` and `writing/**` are copied into the build output via the `angular.json` assets configuration, and the favicon lives in `public/favicon.svg`; no merge-time file moves are required.
+## Local development
+
+Prerequisites: Node 22.x or 24.x (see `.nvmrc`) and npm ≥ 10.
+
+```bash
+npm install     # install dependencies
+npm start       # dev server (ng serve) at http://localhost:4200
+npm run build   # production build + prerender to dist/askar-portfolio/browser
+npm run watch   # development build in watch mode
+npm test        # unit tests (Vitest)
+```
+
+Scripts are defined in `package.json`: `start`, `build`
+(`ng build --configuration production`), `watch`, and `test`.
+
+## Prerendering and hydration
+
+The build is fully static: `angular.json` sets `outputMode: "static"` with a server entry
+(`src/main.server.ts`), so `npm run build` prerenders the page to HTML in
+`dist/askar-portfolio/browser`. The browser then hydrates that HTML with incremental
+hydration (`provideClientHydration(withIncrementalHydration())`).
+
+Two details matter here:
+
+- **No `<noscript>` inside hydrated components.** A `<noscript>` fallback inside the resume
+  component rendered as elements during prerender but as a text node in the browser, which
+  failed hydration (NG0500) and silently killed every scroll behaviour. The no-JS resume
+  fallback is now a normal link that CSS hides once behaviours arm.
+- **Critical-CSS inlining is disabled** (`optimization.styles.inlineCritical: false`).
+  Inlined critical CSS kept the hidden reveal state but dropped the visible rule, which
+  could leave prerendered content invisible. The full stylesheet loads as a normal
+  blocking link instead.
+
+## Performance and layout decisions
+
+- **Content-sized sections.** Sections no longer occupy more space than their content:
+  the hero is capped at `clamp(480px, 78dvh, 680px)`, section padding uses a tightened
+  scale (`--section-pad: clamp(44px, 6vh, 72px)`), and there is no trailing dead space or
+  scrolling past the end of the content.
+- **Prerender + incremental hydration** for fast first paint with full SEO/OG/JSON-LD in
+  the served HTML.
+- **Bundle budget** enforced in `angular.json`: initial bundle warns at 400 kB and errors
+  at 600 kB (current build is roughly 353 kB raw / ~83 kB transfer, including the parity
+  design-system CSS and behaviours); component styles warn at 6 kB / error at 12 kB.
+- Output hashing for all bundles, font preconnect with `display=swap`, lazy resume iframe,
+  and `prefers-reduced-motion` support.
+- Sections render **eagerly** rather than behind `@defer` placeholders: the behaviours
+  module queries reveal/draw elements once at init, so deferred sections would be absent
+  and their scroll animations would never arm. This is a deliberate trade-off for
+  animation parity (see Caveats).
+
+## Deployment (Vercel)
+
+`vercel.json` configures the deployment:
+
+- Framework preset: `angular`
+- Build command: `npm run build`
+- Output directory: `dist/askar-portfolio/browser`
+- Cache headers: year-long `immutable` caching **only** for content-hashed bundles
+  (`main-*.js`, `chunk-*.js`, `styles-*.css`, `polyfills-*.js`). Unhashed files such as
+  the writing section's `style.css` are intentionally excluded so they can never be
+  served stale for a year.
+- Security headers on all routes: `X-Content-Type-Options: nosniff` and
+  `Referrer-Policy: strict-origin-when-cross-origin`.
+
+Every push to a branch produces a Vercel preview deployment; merging to `main` deploys
+production at https://askar-codes.vercel.app. Until the Angular migration branch merges,
+production continues to serve the previous static site.
+
+## Writing section
+
+`/writing/` is a static section (index plus 13 posts, mostly LangChain and
+forward-deployed-engineering notes) that predates the Angular app and is kept as plain
+HTML/CSS/JS under `writing/`:
+
+- `writing/index.html` — writing home
+- `writing/<slug>/index.html` — individual posts
+- `writing/writing.css`, `writing/writing.js` — writing-specific styles/scripts; the
+  writing pages also depend on the shared design tokens in `public/style.css`, which is
+  served at `/style.css`
+
+The whole `writing/` tree is copied into the build output (see Assets), so writing URLs
+are unchanged by the migration. To add a post, create `writing/<slug>/index.html`
+following an existing post's structure and link it from `writing/index.html`; also add the
+URL to `public/sitemap.xml`.
+
+## Assets
+
+Static assets reach the build output through the `assets` configuration in `angular.json`:
+
+| Source | Served at | Notes |
+| --- | --- | --- |
+| `public/**` | `/` | `favicon.svg`, `robots.txt`, `sitemap.xml`, `style.css` |
+| `og-image.png` (repo root) | `/og-image.png` | Open Graph / social preview image |
+| `Mohamed Askar.pdf` (repo root) | `/Mohamed%20Askar.pdf` | Resume download + modal viewer |
+| `writing/**` | `/writing/**` | Writing home, posts, `writing.css`, `writing.js` |
+
+The OG image, resume PDF and writing tree intentionally remain at their original locations
+and are copied into `dist/askar-portfolio/browser` at build time, preserving the binaries
+exactly and keeping every existing URL working. No manual file moves are needed at merge
+time. If they are ever moved into `public/`, remove the corresponding root entries from
+the `assets` array in `angular.json`.
+
+## Updating content
+
+- **Projects, skills, social links, learning cards** — edit the typed arrays in
+  `src/app/portfolio-data.ts`. A new project also needs a themed SVG case in the
+  `@switch` in `src/app/sections/projects.html` (and a new skill icon case in
+  `skills.html`), matching the existing illustration style.
+- **Hero, about, experience, resume copy** — edit the templates in
+  `src/app/sections/` (`hero.html`, `about.html`, `experience.html`, `resume.html`).
+- **Headline, meta, SEO/OG/JSON-LD** — `src/index.html`.
+- **Colours, spacing, typography** — CSS-variable tokens at the top of `src/styles.scss`.
+- **Scroll/animation behaviour** — `src/app/portfolio-behaviours.ts`.
+- **Resume PDF** — replace `Mohamed Askar.pdf` at the repo root (keep the filename).
+- **Writing posts** — see the Writing section above.
+
+Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
+Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
+(ozzlo → lector → RoleMentor AI → lumina → DevToolbox → Sigil → LTReee), and the
+DevToolbox card links to GitHub only.
+
+## Project structure
+
+```
+.
+├── angular.json            # build/serve/test config, assets, budgets
+├── vercel.json             # Vercel framework, build, output, cache/security headers
+├── package.json            # scripts, Angular 22 deps, Node/npm engines
+├── .nvmrc                  # Node 24
+├── og-image.png            # social preview image (copied to output root)
+├── Mohamed Askar.pdf       # resume (copied to output root)
+├── public/
+│   ├── favicon.svg
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── style.css           # shared tokens used by the writing pages
+├── writing/                # static writing section (index + 13 posts)
+│   ├── index.html
+│   ├── writing.css
+│   ├── writing.js
+│   └── <slug>/index.html
+└── src/
+    ├── index.html          # document shell, meta/SEO/OG/JSON-LD
+    ├── main.ts             # browser bootstrap
+    ├── main.server.ts      # prerender bootstrap
+    ├── styles.scss         # global design system (CSS-variable tokens)
+    └── app/
+        ├── app.ts / app.html        # shell: rail, theme toggle, sections
+        ├── app.config.ts            # hydration providers
+        ├── app.config.server.ts     # server providers
+        ├── app.routes.server.ts     # prerender all routes
+        ├── app.spec.ts              # unit tests
+        ├── portfolio-data.ts        # typed projects/skills/social/learning data
+        ├── portfolio-behaviours.ts  # scroll/canvas/animation behaviours
+        └── sections/                # hero, about, experience, resume,
+                                     # skills, projects, learning, closing
+```
+
+## Migration history
+
+The portfolio was originally a static site — a single ~141 KB `index.html` plus
+`style.css`/`script.js` — deployed on Vercel. In December 2026 it was migrated to
+Angular 22 on the `feat/angular-22-migration` branch, as a series of logical commits
+(scaffold → data → design tokens/SCSS → section components → behaviours → SEO/prerender →
+Vercel config → legacy cleanup), with the goals of:
+
+- fixing oversized sections, unused space and scrolling past the content;
+- keeping exact content, styling, project SVG animations, social links and writing
+  formatting parity with the static site;
+- showcasing current Angular (zoneless, OnPush by default, signals, built-in control
+  flow, SCSS, prerendering) without regressing performance or SEO.
+
+Notable migration fixes along the way: restoring the writing pages' shared stylesheet,
+moving the favicon into `public/`, disabling critical-CSS inlining that hid reveal
+content, removing a `<noscript>` element that broke hydration (and with it all scroll
+behaviours), making project SVG draw-in animations trigger deterministically on scroll,
+restricting immutable cache headers to hashed bundles, and removing `@ts-nocheck` plus
+unused dependencies (`@angular/forms`, `@angular/router`, `express`).
+
+## Caveats
+
+- **`@defer` is deliberately not used** for below-fold sections, because the behaviours
+  module queries animation targets once at init; deferred content would miss its scroll
+  animations. Sections are eager, with prerendering keeping first paint fast.
+- **Binary/legacy assets live outside `public/`** (`og-image.png`, `Mohamed Askar.pdf`,
+  `writing/`) and are copied via `angular.json` assets config; keep those entries in sync
+  if files move.
+- The behaviours module is imperative DOM code ported from the static site (strictly
+  typed, but not idiomatic Angular); new interactions should prefer signals/components
+  where practical.
+- Preview deployments are deployment-protected; visual checks of animations, the journey
+  rail and the resume modal are done on the Vercel preview before merging.
