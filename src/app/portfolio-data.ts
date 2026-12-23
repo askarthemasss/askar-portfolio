@@ -134,8 +134,8 @@ export const PROJECTS: readonly Project[] = [
     id: 'devtoolbox',
     title: "DevToolbox",
     description:
-      "129 private, browser-based developer utilities — JSON, Base64, JWT, regex, CSS, cron, subnets and more. Built with React, TypeScript and Tailwind CSS; zero backend, everything runs locally in the browser. Open source at ",
-    link: { href: "https://github.com/askarthemasss/dev-essentials-hub", label: "github.com/askarthemasss/dev-essentials-hub" },
+      "129 private, browser-based developer utilities — JSON, Base64, JWT, regex, CSS, cron, subnets and more. Built with React, TypeScript and Tailwind CSS; zero backend, everything runs locally in the browser. Live at ",
+    link: { href: "https://devtoolbox-hub.pages.dev", label: "devtoolbox-hub.pages.dev" },
     caption: "129 tools, nothing leaves the browser",
   },
   {
