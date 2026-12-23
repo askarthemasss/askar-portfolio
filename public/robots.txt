@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://askar-codes.vercel.app/sitemap.xml
+Sitemap: https://askar-codes.pages.dev/sitemap.xml

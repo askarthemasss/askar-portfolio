@@ -2,9 +2,8 @@
 
 Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
 
-- **Live:** https://askar-codes.vercel.app
-- **Preview (Angular 22 migration branch):** https://askar-portfolio-jezmb66p1-askarthemasss-projects.vercel.app
-  (preview deployments are generated per commit on Vercel; the branch preview URL changes as new commits land, and production stays on the previous static site until the migration branch merges)
+- **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
+- **Mirror (Vercel):** https://askar-codes.vercel.app
 
 The site presents experience, skills, projects, learning/writing and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
@@ -127,9 +126,11 @@ Two details matter here:
   and their scroll animations would never arm. This is a deliberate trade-off for
   animation parity (see Caveats).
 
-## Deployment (Vercel)
+## Deployment
 
-`vercel.json` configures the deployment:
+Production is served primarily at https://askar-codes.pages.dev (Cloudflare Pages),
+with https://askar-codes.vercel.app kept as the Vercel mirror. `vercel.json` configures
+the Vercel mirror deployment:
 
 - Framework preset: `angular`
 - Build command: `npm run build`
@@ -142,8 +143,8 @@ Two details matter here:
   `Referrer-Policy: strict-origin-when-cross-origin`.
 
 Every push to a branch produces a Vercel preview deployment; merging to `main` deploys
-production at https://askar-codes.vercel.app. Until the Angular migration branch merges,
-production continues to serve the previous static site.
+production to the primary https://askar-codes.pages.dev, mirrored at
+https://askar-codes.vercel.app.
 
 ## Writing section
 
