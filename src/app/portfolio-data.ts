@@ -430,3 +430,29 @@ export const LEARNING_COLUMNS: readonly LearningColumn[] = [
     ],
   },
 ];
+
+export interface IconChip { readonly name: string; readonly icon?: string; readonly mark?: string; }
+export interface IconGroup { readonly label: string; readonly chips: readonly IconChip[]; }
+const si = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+export const ICON_GROUPS: readonly IconGroup[] = [
+  { label: 'Tech stack', chips: [
+    { name: 'Angular', icon: si('angular') }, { name: 'TypeScript', icon: si('typescript') },
+    { name: 'Python', icon: si('python') }, { name: 'React', icon: si('react') },
+    { name: 'RxJS', mark: 'Rx' }, { name: 'Tailwind CSS', icon: si('tailwindcss') },
+    { name: 'Swift', icon: si('swift') }, { name: 'PostgreSQL', icon: si('postgresql') },
+    { name: 'Supabase', icon: si('supabase') }, { name: 'Firebase', icon: si('firebase') },
+    { name: 'Cloudflare', icon: si('cloudflare') }, { name: 'Vercel', icon: si('vercel') },
+    { name: 'Docker', icon: si('docker') }, { name: 'GitHub', icon: si('github') },
+  ]},
+  { label: 'AI tools & models', chips: [
+    { name: 'Gemini', icon: si('googlegemini') }, { name: 'Claude', icon: si('anthropic') },
+    { name: 'Codex', mark: 'Cx' }, { name: 'Muse', mark: 'Mu' },
+    { name: 'Grok Bot', mark: 'Gr' }, { name: 'LangChain', icon: si('langchain') },
+    { name: 'MCP', icon: si('modelcontextprotocol') },
+  ]},
+  { label: 'AI agents I work with', chips: [
+    { name: 'Claude Code', icon: si('anthropic') }, { name: 'GitHub Copilot', icon: si('githubcopilot') },
+    { name: 'Cursor', icon: si('cursor') }, { name: 'Codex', mark: 'Cx' },
+    { name: 'Muse', mark: 'Mu' }, { name: 'Grok Bot', mark: 'Gr' },
+  ]},
+];

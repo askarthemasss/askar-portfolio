@@ -136,4 +136,21 @@
         </div>
       }
     </div>
+  
+    <div class="icon-stack reveal-group" aria-label="Tech stack, AI tools and AI agents">
+      @for (group of iconGroups; track group.label) {
+        <div class="icon-stack__group reveal-item">
+          <div class="icon-stack__label">{{ group.label }}</div>
+          <div class="icon-stack__row">
+            @for (chip of group.chips; track chip.name) {
+              <span class="icon-chip">
+                @if (chip.icon) { <img [src]="chip.icon" [alt]="chip.name + ' icon'" loading="lazy" width="18" height="18"> }
+                @else { <span class="icon-chip__mark" aria-hidden="true">{{ chip.mark }}</span> }
+                {{ chip.name }}
+              </span>
+            }
+          </div>
+        </div>
+      }
+    </div>
   </section>
