@@ -133,7 +133,11 @@ with https://askar-codes.vercel.app kept as the Vercel mirror. `vercel.json` con
 the Vercel mirror deployment:
 
 - Framework preset: **Other** (`framework: null`): the Angular build is prerendered,
-  with no client-side router, and the static preset avoids a catch-all SPA rewrite.
+  with no client-side router.
+- Routing: serve real files and directory index pages before applying the
+  explicit `404.html` fallback with HTTP 404. The static preset alone was
+  insufficient on the Vercel mirror. The fallback sets `Cache-Control: no-store`
+  so a temporarily missing content-hashed asset is not cached for a year.
 - Build command: `npm run build`
 - Output directory: `dist/askar-portfolio/browser`
 - Cache headers: year-long `immutable` caching **only** for content-hashed bundles

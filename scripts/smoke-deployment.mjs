@@ -20,6 +20,14 @@ async function request(origin, pathname, status, mime) {
   assert.equal(response.status, status, pathname + ': HTTP status');
   assert.equal(new URL(response.url).origin, origin, pathname + ': unexpected cross-origin redirect');
   if (mime) assert.match(response.headers.get('content-type') ?? '', mime, pathname + ': content type');
+  if (new URL(origin).hostname.endsWith('.vercel.app')) {
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff', pathname + ': security header');
+    assert.equal(response.headers.get('referrer-policy'), 'strict-origin-when-cross-origin', pathname + ': referrer policy');
+    if (status === 404) assert.match(response.headers.get('cache-control') ?? '', /no-store/i, pathname + ': 404 cache policy');
+    if (status === 200 && /^\/(?:main|chunk|polyfills|styles)-[^/]+\.(?:js|css)(?:\?|$)/.test(pathname)) {
+      assert.match(response.headers.get('cache-control') ?? '', /immutable/i, pathname + ': immutable bundle policy');
+    }
+  }
   return response;
 }
 
@@ -53,6 +61,7 @@ async function check(origin) {
     '/writing/__portfolio_smoke_missing_article__/',
     '/__portfolio_smoke_missing_asset__.js',
     '/__portfolio_smoke_missing_asset__.css',
+    '/main-PORTFOLIO_MISSING_TEST.js',
   ]) {
     const response = await request(origin, url, 404);
     const html = await response.text();
@@ -60,12 +69,26 @@ async function check(origin) {
     assert(html.includes('href="/"') && html.includes('href="/writing/"'), url + ': recovery links');
     assert(!html.includes('rel="canonical" href="' + canonicalOrigin + '/"'), url + ': returned homepage');
   }
-  console.log(origin + ': ' + expected.length + ' sitemap URLs, resume, ' + assets.length + ' bundles and 4 true 404s passed.');
+  console.log(origin + ': ' + expected.length + ' sitemap URLs, resume, ' + assets.length + ' bundles and 5 true 404s passed.');
 }
 
 // Minimal local static fixture for the build output. This exercises the HTTP
 // smoke checks and copied artifacts, not Cloudflare or Vercel's infrastructure.
 async function localCheck() {
+  // Guard the Vercel routing order and status explicitly because the local
+  // fixture cannot execute edge routing rules from vercel.json.
+  const config = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
+  assert.equal(config.framework, null);
+  const filesystem = config.routes.findIndex(route => route.handle === 'filesystem');
+  assert(filesystem >= 0, 'Vercel must check static files before fallback');
+  const fallback = config.routes.at(-1);
+  assert(config.routes.indexOf(fallback) > filesystem);
+  assert.equal(fallback.dest, '/404.html');
+  assert.equal(fallback.status, 404);
+  assert(!fallback.continue, 'Vercel fallback must terminate routing');
+  assert.equal(fallback.headers['Cache-Control'], 'no-store');
+  assert(config.routes.slice(0, filesystem).every(route => route.continue === true));
+
   const output = path.join(root, 'dist/askar-portfolio/browser');
   const types = {
     '.html': 'text/html; charset=utf-8', '.xml': 'application/xml',
