@@ -104,14 +104,14 @@ export const PROJECTS: readonly Project[] = [
     id: 'ozzlo',
     title: "ozzlo",
     description:
-      "Cinematic AI video production studio: short AI cinema clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing. Built with Angular, TypeScript, Express, Gemini and Firebase.",
-    caption: "a studio for AI cinema",
+      "Cinematic AI video production studio: short AI cinema clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing. Angular, TypeScript, Express, Gemini and Firebase. In active build — no public version yet, by design.",
+    caption: "a studio for AI cinema · in build",
   },
   {
     id: 'lector',
     title: "lector",
     description:
-      "Hands-free AI voice tutor connected to official documentation MCP servers, with interactive speech lessons and progress tracking. Built with Angular, TypeScript, Gemini, the MCP SDK, Firebase and Express.",
+      "Hands-free AI voice tutor connected to official documentation MCP servers, with interactive speech lessons and progress tracking. Angular, TypeScript, Gemini, the MCP SDK, Firebase and Express. In active build.",
     caption: "learn by listening, hands free",
   },
   {
@@ -134,7 +134,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'devtoolbox',
     title: "DevToolbox",
     description:
-      "129 private, browser-based developer utilities — JSON, Base64, JWT, regex, CSS, cron, subnets and more. Built with React, TypeScript and Tailwind CSS; zero backend, everything runs locally in the browser. Live at ",
+      "129 private, browser-based developer utilities plus 92 curated developer resources and a skills directory — JSON, Base64, JWT, regex, CSS, cron and more. React, TypeScript and Tailwind CSS; zero backend, everything runs locally. Live at ",
     link: { href: "https://devtoolbox-hub.pages.dev", label: "devtoolbox-hub.pages.dev" },
     caption: "129 tools, nothing leaves the browser",
   },
