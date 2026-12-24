@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const canonicalOrigin = 'https://askar-codes.pages.dev';
+const origins = [canonicalOrigin, 'https://askar-codes.vercel.app'];
+const locations = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const expected = locations(await readFile(path.join(root, 'public/sitemap.xml'), 'utf8'));
+assert(expected.includes(canonicalOrigin + '/'));
+assert(expected.includes(canonicalOrigin + '/writing/'));
+
+async function request(origin, pathname, status, mime) {
+  const response = await fetch(new URL(pathname, origin), {
+    signal: AbortSignal.timeout(15000),
+    redirect: 'follow',
+  });
+  assert.equal(response.status, status, pathname + ': HTTP status');
+  assert.equal(new URL(response.url).origin, origin, pathname + ': unexpected cross-origin redirect');
+  if (mime) assert.match(response.headers.get('content-type') ?? '', mime, pathname + ': content type');
+  return response;
+}
+
+async function check(origin) {
+  const sitemap = await request(origin, '/sitemap.xml', 200, /xml/i);
+  assert.deepEqual(locations(await sitemap.text()).sort(), [...expected].sort(), 'sitemap URLs changed');
+  let home = '';
+  for (const canonical of expected) {
+    const url = new URL(canonical);
+    assert.equal(url.origin, canonicalOrigin);
+    const response = await request(origin, url.pathname, 200, /text\/html/i);
+    const html = await response.text();
+    assert(html.includes('rel="canonical" href="' + canonical + '"'), url.pathname + ': canonical URL');
+    if (url.pathname === '/') home = html;
+  }
+  // Discover the content-hashed entry bundles from the actual HTML rather than
+  // requiring a hard-coded build hash. Only request same-origin assets.
+  const assets = [...new Set([...home.matchAll(/(?:href|src)="([^"]+\.(?:css|js)(?:\?[^"]*)?)"/gi)]
+    .map(match => new URL(match[1], origin))
+    .filter(url => url.origin === origin)
+    .map(url => url.pathname + url.search))];
+  assert(assets.some(url => /\.js(?:\?|$)/i.test(url)), 'home missing JS bundle');
+  assert(assets.some(url => /\.css(?:\?|$)/i.test(url)), 'home missing CSS bundle');
+  for (const url of assets) {
+    const mime = /\.css(?:\?|$)/i.test(url) ? /text\/css/i : /(?:application|text)\/(?:x-)?javascript/i;
+    await (await request(origin, url, 200, mime)).arrayBuffer();
+  }
+  await (await request(origin, '/Mohamed%20Askar.pdf', 200, /application\/pdf/i)).arrayBuffer();
+  for (const url of [
+    '/__portfolio_smoke_missing_page__',
+    '/writing/__portfolio_smoke_missing_article__/',
+    '/__portfolio_smoke_missing_asset__.js',
+    '/__portfolio_smoke_missing_asset__.css',
+  ]) {
+    const response = await request(origin, url, 404);
+    const html = await response.text();
+    assert(html.includes('<h1>Page not found</h1>'), url + ': missing custom error page');
+    assert(html.includes('href="/"') && html.includes('href="/writing/"'), url + ': recovery links');
+    assert(!html.includes('rel="canonical" href="' + canonicalOrigin + '/"'), url + ': returned homepage');
+  }
+  console.log(origin + ': ' + expected.length + ' sitemap URLs, resume, ' + assets.length + ' bundles and 4 true 404s passed.');
+}
+
+// Minimal local static fixture for the build output. This exercises the HTTP
+// smoke checks and copied artifacts, not Cloudflare or Vercel's infrastructure.
+async function localCheck() {
+  const output = path.join(root, 'dist/askar-portfolio/browser');
+  const types = {
+    '.html': 'text/html; charset=utf-8', '.xml': 'application/xml',
+    '.css': 'text/css', '.js': 'text/javascript', '.pdf': 'application/pdf',
+  };
+  const notFound = await readFile(path.join(output, '404.html'));
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      let file = path.resolve(output, '.' + pathname);
+      if (file !== output && !file.startsWith(output + path.sep)) throw new Error('outside static output');
+      if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
+      const data = await readFile(file);
+      res.writeHead(200, { 'Content-Type': types[path.extname(file)] ?? 'application/octet-stream' }).end(data);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(notFound);
+    }
+  });
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+  try {
+    await check('http://127.0.0.1:' + server.address().port);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+}
+
+const args = process.argv.slice(2);
+if (args.length === 1 && args[0] === '--local') {
+  await localCheck();
+} else {
+  for (const origin of args.length ? args : origins) {
+    const url = new URL(origin);
+    assert(['http:', 'https:'].includes(url.protocol), 'HTTP(S) origin required');
+    assert(!url.username && !url.password, 'Credentials in origin are not supported');
+    await check(url.origin);
+  }
+}

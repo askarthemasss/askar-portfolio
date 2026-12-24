@@ -35,4 +35,16 @@ describe('App', () => {
     expect(compiled.querySelector('.resume-section__fallback-link')).toBeTruthy();
     expect(compiled.querySelector('#resume-open-btn')).toBeTruthy();
   });
+  it('should keep journey targets programmatically focusable without adding tab stops', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = compiled.querySelectorAll<HTMLAnchorElement>('.journey-rail a[href^="#"]');
+    expect(links.length).toBe(8);
+    for (const link of links) {
+      const target = compiled.querySelector(link.getAttribute('href')!);
+      expect(target?.getAttribute('tabindex')).toBe('-1');
+    }
+  });
 });

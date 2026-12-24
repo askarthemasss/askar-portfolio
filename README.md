@@ -132,7 +132,8 @@ Production is served primarily at https://askar-codes.pages.dev (Cloudflare Page
 with https://askar-codes.vercel.app kept as the Vercel mirror. `vercel.json` configures
 the Vercel mirror deployment:
 
-- Framework preset: `angular`
+- Framework preset: **Other** (`framework: null`): the Angular build is prerendered,
+  with no client-side router, and the static preset avoids a catch-all SPA rewrite.
 - Build command: `npm run build`
 - Output directory: `dist/askar-portfolio/browser`
 - Cache headers: year-long `immutable` caching **only** for content-hashed bundles
@@ -145,6 +146,26 @@ the Vercel mirror deployment:
 Every push to a branch produces a Vercel preview deployment; merging to `main` deploys
 production to the primary https://askar-codes.pages.dev, mirrored at
 https://askar-codes.vercel.app.
+
+Both hosts serve the copied `public/404.html` for unknown paths with HTTP 404,
+rather than falling back to the Angular home page. See
+[Cloudflare Pages serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+and [Vercel custom 404 pages](https://vercel.com/docs/routing/custom-404-pages).
+The canonical URLs still point to Cloudflare Pages.
+
+After deployment, run the read-only HTTP smoke checks against both public hosts
+(or supply a preview origin):
+
+```bash
+npm run smoke:deployment
+npm run smoke:deployment -- https://your-preview.example.com
+```
+
+The checks verify every sitemap path, canonical URLs, resume, local JS/CSS
+bundles and missing page/article/asset responses. For a local build artifact
+check, run `npm run build && npm run smoke:deployment -- --local`. The local
+fixture serves existing files and the static 404 on loopback; it is not a
+substitute for checking actual platform behavior after deployment.
 
 ## Writing section
 
