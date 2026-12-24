@@ -1,6 +1,8 @@
 /* Ported 1:1 from the legacy script.js for visual/behaviour parity.
    Theme toggling is handled in App (signals); everything else is unchanged. */
 
+import { focusJourneyTarget } from './journey-navigation';
+
 interface Point {
   x: number;
   y: number;
@@ -1245,7 +1247,7 @@ export function initPortfolioBehaviours(): void {
 
     // ── Floating Rail Elements & Synchronization ──
     const railProgress = query<HTMLElement>('.journey-rail__progress');
-    const railNodes = queryAll<HTMLElement>('.rail-node');
+    const railNodes = queryAll<HTMLAnchorElement>('.rail-node');
     const allSections = ['hero', 'about', 'experience', 'resume', 'skills', 'projects', 'learning', 'closing']
       .map(id => byId<HTMLElement>(id))
       .filter((section): section is HTMLElement => section !== null);
@@ -1338,20 +1340,9 @@ export function initPortfolioBehaviours(): void {
       }
     }
 
-    // Floating rail navigation (side dots navigate to sections)
-    railNodes.forEach(node => {
-      node.addEventListener('click', (e) => {
-        const sectionId = node.getAttribute('data-section');
-        const target = sectionId ? document.getElementById(sectionId) : null;
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({
-            behavior: prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
+    // Keep native fragment navigation and CSS smooth/reduced-motion behavior.
+    // Explicit focus ensures the next Tab enters the destination section.
+    railNodes.forEach(node => node.addEventListener('click', focusJourneyTarget));
 
     // In-page journey waypoint dots:
     // MUST NOT scroll to start of section on click!
