@@ -2917,10 +2917,14 @@ html.reveal-ready .resume-section__fallback{display:none}
 .compact-card{padding:16px}
 .project-card{padding:clamp(18px,2.5vw,28px)}
 /* Icon stack */
-.icon-stack{margin-top:clamp(28px,4vh,40px)}
-.icon-stack__group{margin-bottom:18px}
+/* Icon showcase: official logos, simple hover, fully responsive */
+.icon-stack{margin-top:clamp(24px,3.5vh,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;max-width:100%}
+.icon-stack__group{min-width:0;margin:0}
 .icon-stack__label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
-.icon-stack__row{display:flex;flex-wrap:wrap;gap:10px}
-.icon-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:999px;font-size:.85rem}
-.icon-chip img{width:18px;height:18px}
+.icon-stack__row{display:flex;flex-wrap:wrap;gap:8px}
+.icon-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:999px;font-size:.84rem;line-height:1.2;max-width:100%;white-space:nowrap;transition:border-color .2s ease,transform .2s ease}
+.icon-chip:hover{transform:translateY(-1px)}
+.icon-chip img{width:17px;height:17px;flex:0 0 auto;object-fit:contain;border-radius:3px}
 .icon-chip__mark{font-weight:700;font-size:.8rem}
+@media (max-width:760px){.icon-stack{grid-template-columns:minmax(0,1fr);gap:16px}.icon-chip{font-size:.8rem;padding:5px 10px}.icon-chip img{width:15px;height:15px}}
+@media (prefers-reduced-motion:reduce){.icon-chip{transition:none}.icon-chip:hover{transform:none}}
