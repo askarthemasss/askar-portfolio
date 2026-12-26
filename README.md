@@ -221,8 +221,11 @@ the `assets` array in `angular.json`.
 
 Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
 Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → RoleMentor AI → lumina → DevToolbox → Sigil → LTReee), and the
-DevToolbox card links to the live site at devtoolbox-hub.pages.dev.
+(ozzlo → lector → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
+static browser utilities separately from the local MCP server. The Sigil card reflects
+its thirteen cards and distinguishes the hosted browser studio from optional rendering
+workflows. Internal illustration IDs stay unchanged.
 
 ## Project structure
 

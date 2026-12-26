@@ -48,4 +48,21 @@ describe('App', () => {
       expect(target?.getAttribute('tabindex')).toBe('-1');
     }
   });
+  it('renders the current project branding and avoids unsupported hosting claims', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(compiled.querySelectorAll('.project-card'));
+    const toolbox = cards.find(card => card.querySelector('.project-card__title')?.textContent === 'AIToolbox');
+    const sigil = cards.find(card => card.querySelector('.project-card__title')?.textContent === 'Sigil');
+    expect(toolbox?.textContent).toContain('37 callable local MCP operations');
+    expect(toolbox?.textContent).toContain('129 browser utilities');
+    expect(toolbox?.textContent).not.toContain('nothing leaves the browser');
+    expect(sigil?.textContent).toContain('Thirteen living GitHub profile cards');
+    expect(sigil?.textContent).toContain('optional render Worker');
+    expect(compiled.textContent).not.toContain('DevToolbox');
+    expect(compiled.textContent).not.toContain('never-error edge caching');
+  });
+
 });
