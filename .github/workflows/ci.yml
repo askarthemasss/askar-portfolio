@@ -24,4 +24,5 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm test -- --watch=false
+      - run: npm run test:theme
       - run: npm run smoke:deployment -- --local

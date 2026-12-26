@@ -7,6 +7,7 @@
     "build": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:theme": "node --test scripts/theme.test.mjs",
     "smoke:deployment": "node scripts/smoke-deployment.mjs"
   },
   "private": true,
