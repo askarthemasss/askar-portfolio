@@ -8,7 +8,7 @@
       <h2 class="section-title reveal-item" id="resume-title">the document behind the work</h2>
     </div>
 
-    <div class="resume-section__body reveal-item">
+    <div class="resume-section__body">
       <p class="resume-section__caption">Everything on this page, condensed into one sheet.</p>
       <button type="button" class="resume-open-btn" id="resume-open-btn" aria-haspopup="dialog"
         aria-controls="resume-modal" aria-expanded="false">
@@ -27,7 +27,7 @@
       <!-- No <noscript> here: inside a hydrated component its contents are
            elements on the server but a text node in the browser, which
            breaks hydration (NG0500) and kills every behaviour. The fallback
-           link is hidden by CSS once JS behaviours arm (html.reveal-ready). -->
+           link remains visible even if JavaScript or the native dialog fails. -->
       <p class="resume-section__fallback"><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
             the resume (PDF)</a></p>
     </div>
