@@ -105,7 +105,10 @@ Two details matter here:
 - **No `<noscript>` inside hydrated components.** A `<noscript>` fallback inside the resume
   component rendered as elements during prerender but as a text node in the browser, which
   failed hydration (NG0500) and silently killed every scroll behaviour. The no-JS resume
-  fallback is now a normal link that CSS hides once behaviours arm.
+  download remains a normal visible link, independent of JavaScript, the native
+  dialog and decorative animation. The View Resume button is enabled only after
+  its own native-dialog controls are installed; animation failures are isolated
+  from the resume and journey navigation.
 - **Critical-CSS inlining is disabled** (`optimization.styles.inlineCritical: false`).
   Inlined critical CSS kept the hidden reveal state but dropped the visible rule, which
   could leave prerendered content invisible. The full stylesheet loads as a normal
