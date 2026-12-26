@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const canonicalOrigin = 'https://askar-codes.pages.dev';
-const origins = [canonicalOrigin, 'https://askar-codes.vercel.app'];
+const vercelAlias = 'https://askar-codes.vercel.app';
 const locations = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const expected = locations(await readFile(path.join(root, 'public/sitemap.xml'), 'utf8'));
 assert(expected.includes(canonicalOrigin + '/'));
@@ -72,6 +72,33 @@ async function check(origin) {
   console.log(origin + ': ' + expected.length + ' sitemap URLs, resume, ' + assets.length + ' bundles and 5 true 404s passed.');
 }
 
+// A strict live check for the old public alias after the next free deployment.
+async function checkRedirect() {
+  const paths = [
+    ...expected.map(url => new URL(url).pathname),
+    '/Mohamed%20Askar.pdf',
+    '/__portfolio_smoke_missing_page__',
+    '/__portfolio_smoke_missing_asset__.js',
+    '/writing/?portfolio-smoke=1',
+  ];
+  for (const pathname of paths) {
+    const source = new URL(pathname, vercelAlias);
+    const response = await fetch(source, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+    assert.equal(response.status, 307, pathname + ': temporary redirect status');
+    const location = response.headers.get('location');
+    assert(location, pathname + ': missing redirect Location');
+    const target = new URL(location);
+    assert.equal(target.origin, canonicalOrigin, pathname + ': redirect destination');
+    assert.equal(target.pathname, source.pathname, pathname + ': redirect path');
+    assert.match(response.headers.get('cache-control') ?? '', /no-store/i, pathname + ': temporary redirect cache policy');
+    if (source.search) {
+      console.log('Vercel redirect query preservation: ' + (target.search === source.search ? 'verified' : 'not preserved'));
+    }
+    await response.body?.cancel();
+  }
+  console.log(vercelAlias + ': ' + paths.length + ' temporary host-only redirects passed.');
+}
+
 // Minimal local static fixture for the build output. This exercises the HTTP
 // smoke checks and copied artifacts, not Cloudflare or Vercel's infrastructure.
 async function localCheck() {
@@ -87,7 +114,26 @@ async function localCheck() {
   assert.equal(fallback.status, 404);
   assert(!fallback.continue, 'Vercel fallback must terminate routing');
   assert.equal(fallback.headers['Cache-Control'], 'no-store');
-  assert(config.routes.slice(0, filesystem).every(route => route.continue === true));
+  // Confirm that the first rule scopes the redirect to the exact retired alias.
+  // This tests the checked-in rule, not Vercel's edge routing engine.
+  const redirect = config.routes[0];
+  assert.deepEqual(redirect.has, [{ type: 'host', value: '^askar-codes\\.vercel\\.app$' }]);
+  assert.equal(redirect.status, 307);
+  assert.equal(redirect.headers.Location, canonicalOrigin + '/$1');
+  assert.equal(redirect.headers['Cache-Control'], 'no-store');
+  assert(!redirect.continue);
+  const host = new RegExp(redirect.has[0].value, 'i');
+  assert(host.test('askar-codes.vercel.app'));
+  for (const other of ['askar-codes.pages.dev', 'askar-portfolio-git-main-askarthemasss-projects.vercel.app',
+    'askar-codes.vercel.app.example.org', 'not-askar-codes.vercel.app', 'askar-codesXvercelXapp']) {
+    assert(!host.test(other), other + ': must not match the redirect');
+  }
+  for (const pathname of ['/', '/writing/', '/Mohamed%20Askar.pdf', '/missing.js', '/main-HASH.js']) {
+    const match = new RegExp(redirect.src).exec(pathname);
+    assert(match, pathname + ': redirect match');
+    assert.equal(redirect.headers.Location.replace('$1', match[1]), canonicalOrigin + pathname);
+  }
+  assert(config.routes.slice(1, filesystem).every(route => route.continue === true));
 
   const output = path.join(root, 'dist/askar-portfolio/browser');
   const types = {
@@ -118,8 +164,15 @@ async function localCheck() {
 const args = process.argv.slice(2);
 if (args.length === 1 && args[0] === '--local') {
   await localCheck();
+} else if (args.length === 1 && args[0] === '--legacy-mirror') {
+  // Transitional check only, while the previous production build is still live.
+  await check(canonicalOrigin);
+  await check(vercelAlias);
+} else if (args.length === 0) {
+  await check(canonicalOrigin);
+  await checkRedirect();
 } else {
-  for (const origin of args.length ? args : origins) {
+  for (const origin of args) {
     const url = new URL(origin);
     assert(['http:', 'https:'].includes(url.protocol), 'HTTP(S) origin required');
     assert(!url.username && !url.password, 'Credentials in origin are not supported');
