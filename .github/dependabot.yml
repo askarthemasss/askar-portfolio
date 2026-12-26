@@ -5,8 +5,29 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    # Routine upgrades only; security updates remain eligible.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+      # Angular 22.3 currently requires TypeScript >=6.0 <6.1.
+      # Revisit this constraint during a coordinated Angular upgrade.
+      - dependency-name: "typescript"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
     groups:
-      npm-minor-patch:
+      angular:
+        patterns:
+          - "@angular/common"
+          - "@angular/compiler"
+          - "@angular/core"
+          - "@angular/platform-browser"
+          - "@angular/platform-server"
+          - "@angular/ssr"
+          - "@angular/build"
+          - "@angular/cli"
+          - "@angular/compiler-cli"
         update-types:
           - minor
           - patch
@@ -15,8 +36,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 2
-    groups:
-      actions-minor-patch:
+    ignore:
+      - dependency-name: "*"
         update-types:
-          - minor
-          - patch
+          - version-update:semver-major
