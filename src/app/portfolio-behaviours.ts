@@ -66,6 +66,10 @@ export function initPortfolioBehaviours(): void {
    ═══════════════════════════════════════════════════════ */
 
 
+  // Install functional controls before optional visual enhancements.
+  initResumeModal();
+  initJourneyNavigation();
+
   // ── Reduced Motion (live preference) ──────────────
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReducedMotion = motionQuery.matches;
@@ -973,6 +977,46 @@ export function initPortfolioBehaviours(): void {
     });
   }
 
+  // Essential navigation does not depend on the decorative SVG geometry.
+  function initJourneyNavigation() {
+    const railNodes = queryAll<HTMLAnchorElement>('.rail-node');
+    const waypoints = queryAll<HTMLElement>('.journey-waypoint');
+    // Keep native fragment navigation and CSS smooth/reduced-motion behavior.
+    // Explicit focus ensures the next Tab enters the destination section.
+    railNodes.forEach(node => node.addEventListener('click', focusJourneyTarget));
+
+    // In-page journey waypoint dots:
+    // MUST NOT scroll to start of section on click!
+    // Clicking/tapping toggles the cool hover message in-place without moving the viewport.
+    function closeWaypointMessages() {
+      waypoints.forEach(wp => {
+        wp.classList.remove('is-active');
+        wp.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    waypoints.forEach(wp => {
+      wp.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const wasActive = wp.classList.contains('is-active');
+        closeWaypointMessages();
+        if (!wasActive) {
+          wp.classList.add('is-active');
+          wp.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Close any active in-page waypoint message when clicking anywhere else
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element) || !e.target.closest('.journey-waypoint')) {
+        closeWaypointMessages();
+      }
+    });
+
+  }
+
   // ── Journey Line (Continuous Thread) ──────────────
   function initJourneyLine() {
     const svgFound = query<SVGSVGElement>('.journey-line');
@@ -981,6 +1025,7 @@ export function initPortfolioBehaviours(): void {
     if (!svgFound || !pathFound) return;
     const svg: SVGSVGElement = svgFound;
     const path: SVGPathElement = pathFound;
+    if (typeof path.getTotalLength !== 'function' || typeof path.getPointAtLength !== 'function') return;
 
     let pathLength = 0;
     let waypointCoords: WaypointCoord[] = [];
@@ -1340,40 +1385,6 @@ export function initPortfolioBehaviours(): void {
       }
     }
 
-    // Keep native fragment navigation and CSS smooth/reduced-motion behavior.
-    // Explicit focus ensures the next Tab enters the destination section.
-    railNodes.forEach(node => node.addEventListener('click', focusJourneyTarget));
-
-    // In-page journey waypoint dots:
-    // MUST NOT scroll to start of section on click!
-    // Clicking/tapping toggles the cool hover message in-place without moving the viewport.
-    function closeWaypointMessages() {
-      waypoints.forEach(wp => {
-        wp.classList.remove('is-active');
-        wp.setAttribute('aria-expanded', 'false');
-      });
-    }
-
-    waypoints.forEach(wp => {
-      wp.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const wasActive = wp.classList.contains('is-active');
-        closeWaypointMessages();
-        if (!wasActive) {
-          wp.classList.add('is-active');
-          wp.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    // Close any active in-page waypoint message when clicking anywhere else
-    document.addEventListener('click', (e) => {
-      if (!(e.target instanceof Element) || !e.target.closest('.journey-waypoint')) {
-        closeWaypointMessages();
-      }
-    });
-
     // Scroll handler throttled via requestAnimationFrame to screen refresh rate (60/120Hz)
     let scrollTicking = false;
     function onScroll() {
@@ -1657,24 +1668,33 @@ export function initPortfolioBehaviours(): void {
   }
 
   // ── Initialize Everything ─────────────────────────
+  function initVisualEnhancement(name: string, initialize: () => void) {
+    try {
+      initialize();
+    } catch {
+      // A decorative failure must not disable controls or other enhancements.
+      if (name === 'reveal') document.documentElement.classList.remove('reveal-ready');
+      console.warn(`Portfolio visual enhancement unavailable: ${name}`);
+    }
+  }
+
   function init() {
     // Theme is handled by the Angular App component (signals).
-    initRevealObserver();
-    initParticles();
-    initHeroConstellation();
-    initHeroNetwork();
-    initClosingNetwork();
-    initJourneyLine();
-    initScrollHint();
-    initSkillCells();
-    initProjectBreathing();
-    initTimelineExpand();
-    initResumeModal();
+    initVisualEnhancement('reveal', initRevealObserver);
+    initVisualEnhancement('particles', initParticles);
+    initVisualEnhancement('hero constellation', initHeroConstellation);
+    initVisualEnhancement('hero network', initHeroNetwork);
+    initVisualEnhancement('closing network', initClosingNetwork);
+    initVisualEnhancement('journey line', initJourneyLine);
+    initVisualEnhancement('scroll hint', initScrollHint);
+    initVisualEnhancement('skill cells', initSkillCells);
+    initVisualEnhancement('project breathing', initProjectBreathing);
+    initVisualEnhancement('timeline expansion', initTimelineExpand);
 
     // Delayed init for draw lines (need layout to stabilize)
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        initDrawLines();
+        initVisualEnhancement('draw lines', initDrawLines);
       });
     });
   }
@@ -1686,6 +1706,7 @@ export function initPortfolioBehaviours(): void {
     const closeBtnFound = byId<HTMLElement>('resume-modal-close');
     const iframe = byId<HTMLIFrameElement>('resume-iframe');
     if (!openBtnFound || !modalFound || !closeBtnFound) return;
+    if (typeof modalFound.showModal !== 'function' || typeof modalFound.close !== 'function') return;
     const openBtn: HTMLElement = openBtnFound;
     const modal: HTMLDialogElement = modalFound;
     const closeBtn: HTMLElement = closeBtnFound;
@@ -1695,10 +1716,13 @@ export function initPortfolioBehaviours(): void {
     function openModal() {
       if (modal.open) return;
 
-      if (typeof modal.showModal === 'function') {
+      try {
         modal.showModal();
-      } else {
-        modal.setAttribute('open', '');
+      } catch {
+        // A direct PDF download is always available if the native dialog fails.
+        document.documentElement.classList.remove('resume-ready');
+        query<HTMLAnchorElement>('.resume-section__fallback-link')?.focus();
+        return;
       }
 
       // Lazy-load the PDF only on first open
@@ -1719,12 +1743,7 @@ export function initPortfolioBehaviours(): void {
     }
 
     function closeModal() {
-      if (typeof modal.close === 'function' && modal.open) {
-        modal.close();
-      } else {
-        modal.removeAttribute('open');
-        restorePage();
-      }
+      if (modal.open) modal.close();
     }
 
     // Native dialog handles focus trapping, inert background, and Escape.
@@ -1735,6 +1754,7 @@ export function initPortfolioBehaviours(): void {
     modal.addEventListener('click', (event) => {
       if (event.target === modal) closeModal();
     });
+    document.documentElement.classList.add('resume-ready');
   }
 
 
