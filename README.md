@@ -16,7 +16,7 @@ and a resume viewer modal. A separate static **Writing** section lives under `/w
 | --- | --- |
 | Framework | Angular 22.3 (`@angular/core` ^22.3.0, CLI 22.3.2) |
 | Language | TypeScript ~6.0.2, strict typing (no `@ts-nocheck`) |
-| Runtime / tooling | Node 22.x or 24.x (`.nvmrc` pins 24), npm ≥ 10 |
+| Runtime / tooling | Node 22.22.3+ or 24.15.0+ within those majors (`.nvmrc` pins 24.24.0), npm ≥ 10 |
 | Styling | SCSS with CSS-variable design tokens (`src/styles.scss`) |
 | Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
 | Tests | Vitest via `@angular/build:unit-test` |
@@ -77,10 +77,10 @@ Hero → About → Experience → Resume → Skills → Projects → Learning �
 
 ## Local development
 
-Prerequisites: Node 22.x or 24.x (see `.nvmrc`) and npm ≥ 10.
+Prerequisites: Node 22.22.3+ (22.x) or Node 24.15.0+ (24.x), and npm ≥ 10. Use `nvm install && nvm use` with `.nvmrc` for the pinned Node 24.24.0 development version. CI checks both minimum supported releases.
 
 ```bash
-npm install     # install dependencies
+npm ci          # install exactly the locked dependencies
 npm start       # dev server (ng serve) at http://localhost:4200
 npm run build   # production build + prerender to dist/askar-portfolio/browser
 npm run watch   # development build in watch mode
@@ -231,7 +231,7 @@ DevToolbox card links to the live site at devtoolbox-hub.pages.dev.
 ├── angular.json            # build/serve/test config, assets, budgets
 ├── vercel.json             # Vercel framework, build, output, cache/security headers
 ├── package.json            # scripts, Angular 22 deps, Node/npm engines
-├── .nvmrc                  # Node 24
+├── .nvmrc                  # Node 24.24.0
 ├── og-image.png            # social preview image (copied to output root)
 ├── Mohamed Askar.pdf       # resume (copied to output root)
 ├── public/
