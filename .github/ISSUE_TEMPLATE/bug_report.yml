@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible portfolio issue
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the affected URL, browser or runtime, and non-sensitive evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context or source links
+      description: Never include secrets, credentials, personal data or confidential security details.
