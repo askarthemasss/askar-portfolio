@@ -57,16 +57,15 @@
 
   <script>
     (function () {
-      try {
-        var stored = localStorage.getItem('color-scheme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = (stored === 'dark' || (!stored && prefersDark)) ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
-        var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
-      } catch (e) {}
+      var stored = null;
+      try { stored = localStorage.getItem('color-scheme'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (stored === 'dark' || (stored !== 'light' && prefersDark)) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta && (stored === 'dark' || stored === 'light')) meta.content = stored;
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.content = theme === 'dark' ? '#141210' : '#F7F5F0';
     })();
   </script>
 

@@ -18,7 +18,8 @@
 
     function getSavedTheme() {
       try {
-        return localStorage.getItem('color-scheme');
+        var saved = localStorage.getItem('color-scheme');
+        return saved === 'dark' || saved === 'light' ? saved : null;
       } catch (e) {
         return null;
       }
@@ -48,7 +49,7 @@
       }
     }
 
-    applyTheme(document.documentElement.getAttribute('data-theme') || getSavedTheme() || getSystemTheme());
+    applyTheme(getSavedTheme() || getSystemTheme());
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
@@ -75,8 +76,8 @@
     });
 
     window.addEventListener('storage', function (event) {
-      if (event.key === 'color-scheme') {
-        applyTheme(event.newValue || getSystemTheme());
+      if (event.key === 'color-scheme' || event.key === null) {
+        applyTheme(getSavedTheme() || getSystemTheme());
       }
     });
   }

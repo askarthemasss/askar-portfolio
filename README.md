@@ -16,11 +16,11 @@ and a resume viewer modal. A separate static **Writing** section lives under `/w
 | --- | --- |
 | Framework | Angular 22.3 (`@angular/core` ^22.3.0, CLI 22.3.2) |
 | Language | TypeScript ~6.0.2, strict typing (no `@ts-nocheck`) |
-| Runtime / tooling | Node 22.x or 24.x (`.nvmrc` pins 24), npm ≥ 10 |
+| Runtime / tooling | Node 22.22.3+ or 24.15.0+ within those majors (`.nvmrc` pins 24.24.0), npm ≥ 10 |
 | Styling | SCSS with CSS-variable design tokens (`src/styles.scss`) |
 | Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
 | Tests | Vitest via `@angular/build:unit-test` |
-| Hosting | Vercel |
+| Hosting | Cloudflare Pages (primary) and Vercel (mirror) |
 
 ### Why Angular 22, and how it is used
 
@@ -53,7 +53,8 @@ Hero → About → Experience → Resume → Skills → Projects → Learning �
 ```
 
 - **`src/app/app.ts` / `app.html`** — app shell: journey rail, theme toggle (signal-based,
-  persisted to `localStorage`, follows OS preference and syncs across tabs), and composition
+  persisted to `localStorage`, follows OS preference, aligns the browser theme-color
+  and syncs across tabs, including clearing the saved preference), and composition
   of the eight sections. `initPortfolioBehaviours()` is called from `afterNextRender`.
 - **`src/app/sections/`** — one standalone component per section (`hero`, `about`,
   `experience`, `resume`, `skills`, `projects`, `learning`, `closing`), each with its own
@@ -77,18 +78,20 @@ Hero → About → Experience → Resume → Skills → Projects → Learning �
 
 ## Local development
 
-Prerequisites: Node 22.x or 24.x (see `.nvmrc`) and npm ≥ 10.
+Prerequisites: Node 22.22.3+ (22.x) or Node 24.15.0+ (24.x), and npm ≥ 10. Use `nvm install && nvm use` with `.nvmrc` for the pinned Node 24.24.0 development version. CI checks both minimum supported releases.
 
 ```bash
-npm install     # install dependencies
+npm ci          # install exactly the locked dependencies
 npm start       # dev server (ng serve) at http://localhost:4200
 npm run build   # production build + prerender to dist/askar-portfolio/browser
 npm run watch   # development build in watch mode
-npm test        # unit tests (Vitest)
+npm test -- --watch=false  # unit tests (Vitest)
+npm run test:theme          # static theme bootstrap and writing regressions
 ```
 
-Scripts are defined in `package.json`: `start`, `build`
-(`ng build --configuration production`), `watch`, and `test`.
+Scripts are defined in `package.json`: `ng` (Angular CLI), `start`, `build`
+(`ng build --configuration production`), `watch`, `test`, `test:theme` and
+`smoke:deployment` (see Deployment).
 
 ## Prerendering and hydration
 
@@ -194,7 +197,7 @@ Static assets reach the build output through the `assets` configuration in `angu
 
 | Source | Served at | Notes |
 | --- | --- | --- |
-| `public/**` | `/` | `favicon.svg`, `robots.txt`, `sitemap.xml`, `style.css` |
+| `public/**` | `/` | `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `style.css` |
 | `og-image.png` (repo root) | `/og-image.png` | Open Graph / social preview image |
 | `Mohamed Askar.pdf` (repo root) | `/Mohamed%20Askar.pdf` | Resume download + modal viewer |
 | `writing/**` | `/writing/**` | Writing home, posts, `writing.css`, `writing.js` |
@@ -221,8 +224,11 @@ the `assets` array in `angular.json`.
 
 Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
 Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → RoleMentor AI → lumina → DevToolbox → Sigil → LTReee), and the
-DevToolbox card links to the live site at devtoolbox-hub.pages.dev.
+(ozzlo → lector → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
+static browser utilities separately from the local MCP server. The Sigil card reflects
+its thirteen cards and distinguishes the hosted browser studio from optional rendering
+workflows. Internal illustration IDs stay unchanged.
 
 ## Project structure
 
@@ -231,14 +237,18 @@ DevToolbox card links to the live site at devtoolbox-hub.pages.dev.
 ├── angular.json            # build/serve/test config, assets, budgets
 ├── vercel.json             # Vercel framework, build, output, cache/security headers
 ├── package.json            # scripts, Angular 22 deps, Node/npm engines
-├── .nvmrc                  # Node 24
+├── .nvmrc                  # Node 24.24.0
 ├── og-image.png            # social preview image (copied to output root)
 ├── Mohamed Askar.pdf       # resume (copied to output root)
 ├── public/
+│   ├── 404.html             # static not-found page for both hosts
 │   ├── favicon.svg
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   └── style.css           # shared tokens used by the writing pages
+├── scripts/
+│   ├── smoke-deployment.mjs # local fixture or live HTTP verification
+│   └── theme.test.mjs       # prepaint and writing theme regression tests
 ├── writing/                # static writing section (index + 13 posts)
 │   ├── index.html
 │   ├── writing.css
@@ -254,7 +264,8 @@ DevToolbox card links to the live site at devtoolbox-hub.pages.dev.
         ├── app.config.ts            # hydration providers
         ├── app.config.server.ts     # server providers
         ├── app.routes.server.ts     # prerender all routes
-        ├── app.spec.ts              # unit tests
+        ├── app.spec.ts              # app shell and project-content tests
+        ├── theme.spec.ts            # runtime theme synchronization tests
         ├── portfolio-data.ts        # typed projects/skills/social/learning data
         ├── portfolio-behaviours.ts  # scroll/canvas/animation behaviours
         └── sections/                # hero, about, experience, resume,

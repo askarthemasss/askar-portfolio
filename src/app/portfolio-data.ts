@@ -132,17 +132,17 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'devtoolbox',
-    title: "DevToolbox",
+    title: "AIToolbox",
     description:
-      "129 private, browser-based developer utilities — JSON, Base64, JWT, regex, CSS, cron, subnets and more. Built with React, TypeScript and Tailwind CSS; zero backend, everything runs locally in the browser. Live at ",
+      "An agent-first toolbox with 129 browser utilities, 37 callable local MCP operations, a discoverable resource catalog and reusable prompts. Built with React and TypeScript. The static website and local MCP server run separately; the connected AI host may process tool inputs and results under its own policies. Live at ",
     link: { href: "https://devtoolbox-hub.pages.dev", label: "devtoolbox-hub.pages.dev" },
-    caption: "129 tools, nothing leaves the browser",
+    caption: "one toolbox for humans and agents",
   },
   {
     id: 'sigil',
     title: "Sigil",
     description:
-      "Thirteen living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner, constellation, almanac, pinned ledger, rhythm dial) sharing one obsidian design system. Zero-config URL generation, resilient never-error edge caching, and MIT open-source. Live at ",
+      "Thirteen living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner, constellation, almanac, pinned ledger, rhythm dial) sharing one obsidian design system. The hosted studio loads public GitHub data in the browser, while the optional render Worker and GitHub Action support other rendering workflows. MIT open-source. Live at ",
     link: { href: "https://sigil-profile.vercel.app", label: "sigil-profile.vercel.app" },
     caption: "a sigil struck in obsidian",
   },
