@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a portfolio improvement
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and user benefit
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and acceptance criteria
+    validations:
+      required: true
