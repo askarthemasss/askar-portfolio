@@ -129,6 +129,20 @@ Two details matter here:
   and their scroll animations would never arm. This is a deliberate trade-off for
   animation parity (see Caveats).
 
+## Engineering workflow
+
+See [AGENTS.md](AGENTS.md) for contribution and verification guidance and
+[SECURITY.md](SECURITY.md) for private vulnerability reporting. Use incremental
+commits and normal merges after exact-head CI and review. The `Portfolio CI`
+workflow preserves its Node 22.22.3 and 24.15.0 build-and-test jobs, pins actions,
+does not persist checkout credentials, and cancels superseded PR runs only.
+A non-blocking dependency advisory audit runs once per workflow; inspect and
+triage its result rather than assuming that a successful build means no
+advisories. Weekly Dependabot version updates are grouped where practical and
+limited in number; review and test each proposed update before a normal merge.
+These repository files do not enable paid features or guarantee that remote
+branch protection, private reporting or advisory alerts are configured.
+
 ## Deployment
 
 Production is served primarily at https://askar-codes.pages.dev (Cloudflare Pages),
