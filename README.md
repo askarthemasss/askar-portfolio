@@ -7,8 +7,10 @@ Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI En
 
 The site presents experience, skills, projects, learning/writing and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
-illustrations per project, canvas particle/network backgrounds, a light/dark theme toggle,
+illustrations per project in a responsive card gallery, canvas particle/network backgrounds, a light/dark theme toggle,
 and a resume viewer modal. A separate static **Writing** section lives under `/writing/`.
+
+The project gallery keeps every project deep link (`#project-…`) and its original illustration. Cards display honest availability (private preview, local open source, or live website), focused descriptions, known stack tags, and clearly labelled site/source actions. The static markup remains navigable without JavaScript; one, two or three columns adapt to the available viewport.
 
 ## Stack
 
