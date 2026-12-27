@@ -2122,6 +2122,39 @@ svg text[fill="#8A8580" i] {
   margin: 0 auto;
 }
 
+.projects__index {
+  max-width: var(--content-wide);
+  margin: 0 auto 2rem;
+}
+
+.projects__index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  list-style: none;
+  padding: 0;
+}
+
+.projects__index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  color: var(--terracotta-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.projects__index a:focus-visible,
+.project-card:focus-visible {
+  outline: 2px solid var(--terracotta-text);
+  outline-offset: 4px;
+}
+
+.project-card {
+  scroll-margin-top: 2rem;
+}
+
 .projects__list {
   max-width: var(--content-wide);
   margin: 0 auto;

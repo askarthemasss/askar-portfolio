@@ -50,6 +50,8 @@ The page is composed of eight section components, rendered eagerly in order by t
 
 ```
 Hero → About → Experience → Resume → Skills → Projects → Learning → Closing
+
+The Projects section includes a keyboard-accessible jump index generated from the same project data as its cards. It links directly to the existing project anchors without hiding other projects or requiring JavaScript to navigate.
 ```
 
 - **`src/app/app.ts` / `app.html`** — app shell: journey rail, theme toggle (signal-based,

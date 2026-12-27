@@ -48,6 +48,23 @@ describe('App', () => {
       expect(target?.getAttribute('tabindex')).toBe('-1');
     }
   });
+  it('renders one focusable project jump target for every project card', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const links = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Jump to project"] a'));
+    const cards = Array.from(compiled.querySelectorAll('.project-card'));
+    expect(links.length).toBe(cards.length);
+    expect(new Set(links.map(link => link.getAttribute('href'))).size).toBe(cards.length);
+    for (const link of links) {
+      const target = compiled.querySelector(link.getAttribute('href')!);
+      expect(target?.getAttribute('tabindex')).toBe('-1');
+      expect(target?.querySelector('h3')?.textContent).toBe(link.textContent);
+      expect(target?.querySelector('h3')?.id).toBe(target?.getAttribute('aria-labelledby'));
+    }
+  });
+
   it('renders the current project branding and avoids unsupported hosting claims', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
