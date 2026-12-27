@@ -108,7 +108,8 @@ Two details matter here:
   download remains a normal visible link, independent of JavaScript, the native
   dialog and decorative animation. The View Resume button is enabled only after
   its own native-dialog controls are installed; animation failures are isolated
-  from the resume and journey navigation.
+  from the resume and journey navigation, including the rail’s active section,
+  accessible current-location marker and scroll progress.
 - **Critical-CSS inlining is disabled** (`optimization.styles.inlineCritical: false`).
   Inlined critical CSS kept the hidden reveal state but dropped the visible rule, which
   could leave prerendered content invisible. The full stylesheet loads as a normal

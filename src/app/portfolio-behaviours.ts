@@ -34,12 +34,6 @@ interface YToLengthEntry {
   y: number;
 }
 
-interface SectionBound {
-  id: string;
-  top: number;
-  height: number;
-}
-
 type MotionPreferenceListener = (prefersReducedMotion: boolean) => void;
 type NetworkEdge = readonly [number, number];
 
@@ -985,6 +979,61 @@ export function initPortfolioBehaviours(): void {
     // Explicit focus ensures the next Tab enters the destination section.
     railNodes.forEach(node => node.addEventListener('click', focusJourneyTarget));
 
+    // Current location is functional navigation, not part of the decorative SVG.
+    const railProgress = query<HTMLElement>('.journey-rail__progress');
+    const sectionLinks = railNodes.flatMap(node => {
+      const id = node.getAttribute('data-section');
+      const section = id ? byId<HTMLElement>(id) : null;
+      return section ? [{ node, section }] : [];
+    });
+    function syncRail() {
+      const viewportHeight = window.innerHeight;
+      const scrollTop = window.scrollY;
+      const scrollRange = document.documentElement.scrollHeight - viewportHeight;
+      const fraction = scrollRange > 0 ? Math.min(Math.max(scrollTop / scrollRange, 0), 1) : 0;
+      const viewportMid = viewportHeight * 0.45;
+
+      // Read geometry before writing styles. In inter-section gaps, retain
+      // the most recent preceding section rather than incorrectly reporting Hero.
+      let activeNode = sectionLinks[0]?.node;
+      for (const { node, section } of sectionLinks) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= viewportMid) activeNode = node;
+        if (rect.top <= viewportMid && viewportMid < rect.bottom) break;
+      }
+
+      if (railProgress) railProgress.style.height = (fraction * 100).toFixed(1) + '%';
+      for (const node of railNodes) {
+        const active = node === activeNode;
+        node.classList.toggle('is-active', active);
+        if (active) node.setAttribute('aria-current', 'location');
+        else node.removeAttribute('aria-current');
+      }
+    }
+
+    if (sectionLinks.length || railProgress) {
+      let pending = false;
+      const scheduleRail = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          syncRail();
+        });
+      };
+      window.addEventListener('scroll', scheduleRail, { passive: true });
+      window.addEventListener('resize', scheduleRail, { passive: true });
+      window.addEventListener('load', scheduleRail);
+      window.addEventListener('pageshow', scheduleRail);
+      document.fonts?.addEventListener('loadingdone', scheduleRail);
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(scheduleRail);
+        sectionLinks.forEach(({ section }) => observer.observe(section));
+      }
+      syncRail();
+    }
+
+
     // In-page journey waypoint dots:
     // MUST NOT scroll to start of section on click!
     // Clicking/tapping toggles the cool hover message in-place without moving the viewport.
@@ -1277,26 +1326,10 @@ export function initPortfolioBehaviours(): void {
 
       lastDocHeight = docHeight;
 
-      // Cache section geometry for fast lookup in animateLine without reading DOM
-      sectionBounds = allSections.map(s => ({
-        id: s.id,
-        top: s.offsetTop,
-        height: s.offsetHeight
-      }));
-
       return pathLength;
     }
 
     let lastDocHeight = 0;
-    let sectionBounds: SectionBound[] = [];
-
-    // ── Floating Rail Elements & Synchronization ──
-    const railProgress = query<HTMLElement>('.journey-rail__progress');
-    const railNodes = queryAll<HTMLAnchorElement>('.rail-node');
-    const allSections = ['hero', 'about', 'experience', 'resume', 'skills', 'projects', 'learning', 'closing']
-      .map(id => byId<HTMLElement>(id))
-      .filter((section): section is HTMLElement => section !== null);
-
     calculatePath();
 
     // Frame renderer for buttery-smooth fluid interpolation during scroll up and down
@@ -1351,34 +1384,6 @@ export function initPortfolioBehaviours(): void {
       // Ensure the line always touches and connects firmly into the first node (Node 0: Hero) from initial page load
       const heroLen = waypointCoords[0] ? waypointCoords[0].len : 0;
       targetDrawLength = Math.max(heroLen, getLengthForY(targetY));
-
-      // Update floating rail progress bar
-      if (railProgress) {
-        railProgress.style.height = (scrollFraction * 100).toFixed(1) + '%';
-      }
-
-      // Update active section on floating rail using pre-cached geometry (zero layout reflow!)
-      let activeSectionId = 'hero';
-      const viewportMid = scrollTop + window.innerHeight * 0.45;
-
-      for (let i = 0; i < sectionBounds.length; i++) {
-        const b = sectionBounds[i];
-        if (viewportMid >= b.top && viewportMid < b.top + b.height) {
-          activeSectionId = b.id;
-          break;
-        }
-      }
-
-      for (let i = 0; i < railNodes.length; i++) {
-        const node = railNodes[i];
-        if (node.getAttribute('data-section') === activeSectionId) {
-          node.classList.add('is-active');
-          node.setAttribute('aria-current', 'location');
-        } else {
-          node.classList.remove('is-active');
-          node.removeAttribute('aria-current');
-        }
-      }
 
       if (!rAFId) {
         rAFId = requestAnimationFrame(renderSmoothLine);
