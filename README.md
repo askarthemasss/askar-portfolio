@@ -292,7 +292,7 @@ Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-f
 (ozzlo → lector → Auvrez → Proof-of-Fit → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
 static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
-its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Proof-of-Fit is a public local integration evidence workbench with archived Gitea receipts, drift replay and tenant-scoped assessments; it is not a hosted service, a live AI evaluator, or a production RAG application. Internal illustration IDs stay unchanged.
+its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Proof-of-Fit is a public local AI integration evidence workbench with archived Gitea receipts, drift replay, actual local hybrid retrieval/reranking, cited evidence, approval-bound scripted MCP tools, tenant-scoped vector memory, metrics and durable jobs. The source and local CI are verified; it is not a hosted service or a live LLM evaluator. The opt-in local LLM judge failed its accuracy gate and is not enabled for authoritative judgments. Internal illustration IDs stay unchanged.
 
 ## Project structure
 
