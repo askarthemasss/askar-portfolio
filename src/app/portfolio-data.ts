@@ -78,6 +78,7 @@ export const SKILL_COLUMNS: readonly SkillColumn[] = [
 export type ProjectIllustrationId =
   | 'ozzlo'
   | 'lector'
+  | 'auvrez'
   | 'rolementor'
   | 'lumina'
   | 'devtoolbox'
@@ -113,6 +114,14 @@ export const PROJECTS: readonly Project[] = [
     description:
       "Hands-free AI voice tutor connected to official documentation MCP servers, with interactive speech lessons and progress tracking. Built with Angular, TypeScript, Gemini, the MCP SDK, Firebase and Express.",
     caption: "learn by listening, hands free",
+  },
+  {
+    id: 'auvrez',
+    title: "Auvrez",
+    description:
+      "Open-source local agent integration harness and persistent-agent pilot. Uses typed MCP capabilities, owner approvals, SQLite persistence and independent readback to distinguish verified and uncertain effects. Built with TypeScript, Node.js and Mastra; local pilot, not a hosted service. Source at ",
+    link: { href: "https://github.com/askarthemasss/auvrez", label: "github.com/askarthemasss/auvrez" },
+    caption: "intent, approval, and evidence",
   },
   {
     id: 'rolementor',
