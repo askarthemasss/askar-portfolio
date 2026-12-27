@@ -1,10 +1,9 @@
 /**
  * Typed content for the data-driven sections.
  *
- * Templates render this data with @for/@switch/@if, but the prerendered DOM
- * must stay identical to the original static parity markup: same elements,
- * classes, attributes, text and order. Icon/illustration SVGs stay in the
- * templates as @switch cases keyed by `id`, so their markup is untouched.
+ * Templates render this data with @for/@switch/@if. Keep stable IDs and
+ * working links when presentation changes. Icon/illustration SVGs stay in
+ * the templates as @switch cases keyed by `id`.
  */
 
 export type SkillIconId =
@@ -94,9 +93,10 @@ export interface ProjectLink {
 export interface Project {
   readonly id: ProjectIllustrationId;
   readonly title: string;
-  /** Description text; when `link` is present it ends with the lead-in
-   *  (e.g. "Live at ") and the template appends the link plus a full stop. */
+  /** Availability describes what a visitor can actually access. */
+  readonly availability: 'Private preview' | 'Local · open source' | 'Live website';
   readonly description: string;
+  readonly stack?: readonly string[];
   readonly link?: ProjectLink;
   readonly caption: string;
 }
@@ -105,71 +105,87 @@ export const PROJECTS: readonly Project[] = [
   {
     id: 'ozzlo',
     title: "ozzlo",
+    availability: "Private preview",
     description:
-      "Cinematic AI video production studio: short AI cinema clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing. Built with Angular, TypeScript, Express, Gemini and Firebase.",
+      "Cinematic AI video studio for short clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing.",
+    stack: ["Angular","TypeScript","Express","Gemini","Firebase"],
     caption: "a studio for AI cinema",
   },
   {
     id: 'lector',
     title: "lector",
+    availability: "Private preview",
     description:
-      "Hands-free AI voice tutor connected to official documentation MCP servers, with interactive speech lessons and progress tracking. Built with Angular, TypeScript, Gemini, the MCP SDK, Firebase and Express.",
+      "Hands-free AI voice tutor grounded in official documentation MCP servers, with interactive speech lessons and progress tracking.",
+    stack: ["Angular","TypeScript","Gemini","MCP SDK","Firebase","Express"],
     caption: "learn by listening, hands free",
   },
   {
     id: 'auvrez',
     title: "Auvrez",
+    availability: "Local · open source",
     description:
-      "Open-source local agent integration harness and persistent-agent pilot. Uses typed MCP capabilities, owner approvals, SQLite persistence and independent readback to distinguish verified and uncertain effects. Built with TypeScript, Node.js and Mastra; local pilot, not a hosted service. Source at ",
-    link: { href: "https://github.com/askarthemasss/auvrez", label: "github.com/askarthemasss/auvrez" },
+      "Agent integration harness and persistent-agent pilot: typed capabilities, owner approvals and independent readback distinguish verified and uncertain effects. A local pilot, not a hosted service.",
+    stack: ["TypeScript","Node.js","Mastra","SQLite","MCP"],
+    link: { href: "https://github.com/askarthemasss/auvrez", label: "View source" },
     caption: "intent, approval, and evidence",
   },
   {
     id: 'proof-of-fit',
     title: "Proof-of-Fit",
+    availability: "Local · open source",
     description:
-      "Open-source local AI evidence workbench for integration engineers: verify archived Gitea receipts, replay version-aware drift, retrieve cited evidence with local hybrid search and reranking, and run approval-bound scripted MCP tools. Angular, FastAPI and PostgreSQL power tenant-scoped vector memory, metrics and durable jobs. Local and tested; not a hosted service or a live LLM evaluator. Source at ",
-    link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "github.com/askarthemasss/proof-of-fit" },
+      "AI evidence workbench: replay archived Gitea receipt drift, cite evidence with local hybrid search and reranking, run approval-bound scripted MCP tools, and track tenant-scoped vector memory, metrics and durable jobs; not a hosted service or a live LLM evaluator.",
+    stack: ["Angular","FastAPI","PostgreSQL","MCP"],
+    link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "View source" },
     caption: "prove the integration, not the claim",
   },
   {
     id: 'rolementor',
     title: "RoleMentor AI",
+    availability: "Live website",
     description:
-      "AI interview platform exploring prompt-constrained conversation architecture, role requirement decoding, and structured agent evaluation. Live product at ",
-    link: { href: "https://rolementor.lovable.app", label: "rolementor.lovable.app" },
+      "AI interview platform exploring prompt-constrained conversations, role requirement decoding and structured agent evaluation.",
+    link: { href: "https://rolementor.lovable.app", label: "Visit site" },
     caption: "a mirror made of questions",
   },
   {
     id: 'lumina',
     title: "lumina",
+    availability: "Local · open source",
     description:
-      "Native macOS search and RAG over your own local files — illuminate your local knowledge, privately on your machine. Built with Swift. Open source at ",
-    link: { href: "https://github.com/askarthemasss/lumina", label: "github.com/askarthemasss/lumina" },
+      "Native macOS search and RAG over your own local files, privately on your machine.",
+    stack: ["Swift","macOS","RAG"],
+    link: { href: "https://github.com/askarthemasss/lumina", label: "View source" },
     caption: "your files, answering back",
   },
   {
     id: 'devtoolbox',
     title: "AIToolbox",
+    availability: "Live website",
     description:
-      "An agent-first toolbox with 129 browser utilities, 37 callable local deterministic MCP operations, four opt-in Social MCP operations, a discoverable resource catalog and reusable prompts. Built with React and TypeScript. The static website and local MCP server run separately; the connected AI host may process tool inputs and results under its own policies. Live at ",
-    link: { href: "https://devtoolbox-hub.pages.dev", label: "devtoolbox-hub.pages.dev" },
+      "Agent-first toolbox: 129 browser utilities, 37 callable local deterministic MCP operations, four opt-in Social MCP operations, a resource catalog and reusable prompts. The static website and local MCP server run separately; connected AI hosts may process inputs and results under their own policies.",
+    stack: ["React","TypeScript","MCP"],
+    link: { href: "https://devtoolbox-hub.pages.dev", label: "Visit site" },
     caption: "one toolbox for humans and agents",
   },
   {
     id: 'sigil',
     title: "Sigil",
+    availability: "Live website",
     description:
-      "Thirteen living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner, constellation, almanac, pinned ledger, rhythm dial) sharing one obsidian design system. The hosted studio loads public GitHub data in the browser, while the optional render Worker and GitHub Action support other rendering workflows. MIT open-source. Live at ",
-    link: { href: "https://sigil-cvt.pages.dev", label: "sigil-cvt.pages.dev" },
+      "Thirteen living GitHub profile cards in an obsidian design system. The hosted studio loads public GitHub data in the browser; the optional render Worker and GitHub Action support other rendering workflows. MIT open-source.",
+    stack: ["GitHub","SVG","Cloudflare"],
+    link: { href: "https://sigil-cvt.pages.dev", label: "Visit site" },
     caption: "a sigil struck in obsidian",
   },
   {
     id: 'ltreee',
     title: "LTReee",
+    availability: "Live website",
     description:
-      "Ultra-lightweight link-in-bio page builder engineered for speed and minimal bandwidth. Zero bloat, instant rendering on slow connections. Live product at ",
-    link: { href: "https://ltreee.app", label: "ltreee.app" },
+      "A lightweight link-in-bio page builder designed for speed and minimal bandwidth.",
+    link: { href: "https://ltreee.app", label: "Visit site" },
     caption: "one link, your whole universe",
   },
 ];

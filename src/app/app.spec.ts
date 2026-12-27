@@ -112,4 +112,36 @@ describe('App', () => {
     expect(card?.querySelector('svg.project-illu')).toBeTruthy();
     expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-proof-of-fit"]')?.textContent).toBe('Proof-of-Fit');
   });
+  it('keeps all nine projects in a consistent, truthful and keyboard-accessible gallery', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
+    expect(cards.map(card => card.id)).toEqual([
+      'project-ozzlo', 'project-lector', 'project-auvrez', 'project-proof-of-fit',
+      'project-rolementor', 'project-lumina', 'project-devtoolbox', 'project-sigil', 'project-ltreee',
+    ]);
+    const scope = (id: string) => compiled.querySelector('#project-' + id + ' .project-card__status')?.textContent?.trim();
+    for (const id of ['ozzlo', 'lector']) {
+      expect(scope(id)).toBe('Private preview');
+      expect(compiled.querySelector('#project-' + id + ' .project-card__action')).toBeNull();
+    }
+    for (const id of ['auvrez', 'proof-of-fit', 'lumina']) {
+      expect(scope(id)).toBe('Local · open source');
+    }
+    for (const id of ['rolementor', 'devtoolbox', 'sigil', 'ltreee']) {
+      expect(scope(id)).toBe('Live website');
+    }
+    for (const card of cards) {
+      expect(card.querySelector('svg.project-illu')).toBeTruthy();
+      expect(card.querySelector('.project-card__description')?.textContent).not.toMatch(/(?:Source at|Live at|Live product at)\s*$/);
+      const action = card.querySelector<HTMLAnchorElement>('.project-card__action');
+      if (action) {
+        expect(action.href).toMatch(/^https:\/\//);
+        expect(action.getAttribute('aria-label')).toContain(card.querySelector('h3')?.textContent);
+        expect(action.getAttribute('rel')).toContain('noopener');
+      }
+    }
+  });
 });
