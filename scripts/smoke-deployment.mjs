@@ -41,7 +41,10 @@ async function check(origin) {
     const response = await request(origin, url.pathname, 200, /text\/html/i);
     const html = await response.text();
     assert(html.includes('rel="canonical" href="' + canonical + '"'), url.pathname + ': canonical URL');
-    if (url.pathname === '/') home = html;
+    if (url.pathname === '/') {
+      home = html;
+      assert.match(home, /<meta name="google-site-verification" content="30SPYX33KBFz1CXcRVEOkPZF4xBklB8NU90uIYIrVEM"\s*\/?>/, 'home missing Search Console verification');
+    }
   }
   // Discover the content-hashed entry bundles from the actual HTML rather than
   // requiring a hard-coded build hash. Only request same-origin assets.
