@@ -9,9 +9,17 @@
       <h2 class="section-title reveal-item" id="projects-title">things I have made or am making</h2>
     </div>
 
+    <nav class="projects__index" aria-label="Jump to project">
+      <ul>
+        @for (project of projects; track project.id) {
+          <li><a [attr.href]="'#project-' + project.id">{{ project.title }}</a></li>
+        }
+      </ul>
+    </nav>
+
     <div class="projects__list">
       @for (project of projects; track project.id) {
-        <article class="project-card reveal-group" id="project-{{ project.id }}">
+        <article class="project-card reveal-group" id="project-{{ project.id }}" tabindex="-1" [attr.aria-labelledby]="'project-title-' + project.id">
           <div class="project-card__illustration reveal-item" aria-hidden="true">
             @switch (project.id) {
             @case ('ozzlo') {
@@ -292,7 +300,7 @@
             }
           </div>
           <div class="project-card__content">
-            <h3 class="project-card__title reveal-item">{{ project.title }}</h3>
+            <h3 class="project-card__title reveal-item" [id]="'project-title-' + project.id">{{ project.title }}</h3>
             <p class="project-card__description reveal-item">{{ project.description }}@if (project.link; as link) {<a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>.}</p>
             <p class="project-card__caption reveal-item"><em>{{ project.caption }}</em></p>
           </div>
