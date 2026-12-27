@@ -76,6 +76,27 @@
                 <text x="200" y="186" font-size="4.5" fill="#8A8580" font-family="'Inter', sans-serif" text-anchor="middle">speak · listen · progress</text>
               </svg>
             }
+            @case ('auvrez') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- One action moves through reviewed capability, dispatch and receipt. -->
+                <rect x="20" y="32" width="360" height="136" rx="6" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <path d="M80 100 H114 M171 100 H205 M263 100 H297" fill="none" stroke="#C4956A" stroke-width="1" class="draw-line" />
+                <path d="M108 96 L114 100 L108 104 M199 96 L205 100 L199 104 M291 96 L297 100 L291 104" fill="none" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                <g font-family="'Inter', sans-serif" text-anchor="middle">
+                  <rect x="33" y="80" width="47" height="40" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                  <text x="56.5" y="103" font-size="7" fill="#8A8580">intent</text>
+                  <rect x="114" y="80" width="57" height="40" rx="4" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                  <text x="142.5" y="103" font-size="7" fill="#8A8580">approval</text>
+                  <rect x="205" y="80" width="58" height="40" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                  <text x="234" y="103" font-size="7" fill="#8A8580">dispatch</text>
+                  <rect x="297" y="80" width="70" height="40" rx="4" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                  <text x="332" y="103" font-size="7" fill="#8A8580">readback</text>
+                  <text x="200" y="55" font-size="8" fill="#C4956A" letter-spacing="1">REVIEWED CAPABILITY</text>
+                  <text x="200" y="151" font-size="7" fill="#8A8580">verified · uncertain · blocked</text>
+                </g>
+                <path d="M332 120 V134 H142 V120" fill="none" stroke="#C4956A" stroke-width="0.6" stroke-dasharray="2,3" class="draw-line" />
+              </svg>
+            }
             @case ('rolementor') {
               <svg viewBox="0 0 400 200" class="project-illu">
                 <!-- Conversation nodes -->
