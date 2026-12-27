@@ -19,7 +19,8 @@ and a resume viewer modal. A separate static **Writing** section lives under `/w
 | Runtime / tooling | Node 22.22.3+ or 24.15.0+ within those majors (`.nvmrc` pins 24.24.0), npm ≥ 10 |
 | Styling | SCSS with CSS-variable design tokens (`src/styles.scss`) |
 | Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
-| Tests | Vitest via `@angular/build:unit-test` |
+| Tests | Vitest via `@angular/build:unit-test`, Node theme tests and HTTP smoke |
+| CI/CD | GitHub Actions · dual Node matrix, static build and verification | 
 | Hosting | Cloudflare Pages (primary); legacy Vercel URL retained with verified temporary redirect |
 
 ### Why Angular 22, and how it is used
@@ -44,6 +45,24 @@ modern, stable feature set and none of the legacy patterns:
 - Stable Angular 22 features only — no experimental APIs.
 
 ## Architecture
+
+```mermaid
+flowchart TB
+  Content["Typed portfolio data + section templates"] --> Angular["Angular 22 · static prerender"]
+  Theme["SCSS design tokens · SVG artwork"] --> Angular
+  Assets["Resume PDF · writing HTML · public assets"] --> Build["Static browser build"]
+  Angular --> Build
+  CI["GitHub Actions · Node 22 + 24 · tests + smoke"] --> Build
+  Build --> Pages["Cloudflare Pages · canonical"]
+  Build --> Preview["Vercel · static previews"]
+  Legacy["Legacy Vercel host"] -->|"307 redirect"| Pages
+  Pages --> HTML["Prerendered HTML · available without JS"]
+  HTML --> Hydrate["Client hydration · signals + browser behaviours"]
+  Hydrate --> Local["Local theme preference"]
+```
+
+The build has no runtime API, external database or auth dependency. Writing and resume assets remain available without JavaScript; hydration adds theme, animation, and journey navigation.
+
 
 The page is composed of eight section components, rendered eagerly in order by the root
 `App` component:
@@ -270,11 +289,10 @@ the `assets` array in `angular.json`.
 
 Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
 Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+(ozzlo → lector → Auvrez → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
-static browser utilities separately from the local MCP server. The Sigil card reflects
-its thirteen cards and distinguishes the hosted browser studio from optional rendering
-workflows. Internal illustration IDs stay unchanged.
+static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
+its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Internal illustration IDs stay unchanged.
 
 ## Project structure
 

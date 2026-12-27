@@ -78,6 +78,7 @@ export const SKILL_COLUMNS: readonly SkillColumn[] = [
 export type ProjectIllustrationId =
   | 'ozzlo'
   | 'lector'
+  | 'auvrez'
   | 'rolementor'
   | 'lumina'
   | 'devtoolbox'
@@ -115,6 +116,14 @@ export const PROJECTS: readonly Project[] = [
     caption: "learn by listening, hands free",
   },
   {
+    id: 'auvrez',
+    title: "Auvrez",
+    description:
+      "Open-source local agent integration harness and persistent-agent pilot. Uses typed MCP capabilities, owner approvals, SQLite persistence and independent readback to distinguish verified and uncertain effects. Built with TypeScript, Node.js and Mastra; local pilot, not a hosted service. Source at ",
+    link: { href: "https://github.com/askarthemasss/auvrez", label: "github.com/askarthemasss/auvrez" },
+    caption: "intent, approval, and evidence",
+  },
+  {
     id: 'rolementor',
     title: "RoleMentor AI",
     description:
@@ -134,7 +143,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'devtoolbox',
     title: "AIToolbox",
     description:
-      "An agent-first toolbox with 129 browser utilities, 37 callable local MCP operations, a discoverable resource catalog and reusable prompts. Built with React and TypeScript. The static website and local MCP server run separately; the connected AI host may process tool inputs and results under its own policies. Live at ",
+      "An agent-first toolbox with 129 browser utilities, 37 callable local deterministic MCP operations, four opt-in Social MCP operations, a discoverable resource catalog and reusable prompts. Built with React and TypeScript. The static website and local MCP server run separately; the connected AI host may process tool inputs and results under its own policies. Live at ",
     link: { href: "https://devtoolbox-hub.pages.dev", label: "devtoolbox-hub.pages.dev" },
     caption: "one toolbox for humans and agents",
   },
@@ -143,7 +152,7 @@ export const PROJECTS: readonly Project[] = [
     title: "Sigil",
     description:
       "Thirteen living GitHub profile cards (overview, streak, languages, heatmap, skyline, activity, achievements, repo, banner, constellation, almanac, pinned ledger, rhythm dial) sharing one obsidian design system. The hosted studio loads public GitHub data in the browser, while the optional render Worker and GitHub Action support other rendering workflows. MIT open-source. Live at ",
-    link: { href: "https://sigil-profile.vercel.app", label: "sigil-profile.vercel.app" },
+    link: { href: "https://sigil-cvt.pages.dev", label: "sigil-cvt.pages.dev" },
     caption: "a sigil struck in obsidian",
   },
   {

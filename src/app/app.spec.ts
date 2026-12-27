@@ -73,13 +73,28 @@ describe('App', () => {
     const cards = Array.from(compiled.querySelectorAll('.project-card'));
     const toolbox = cards.find(card => card.querySelector('.project-card__title')?.textContent === 'AIToolbox');
     const sigil = cards.find(card => card.querySelector('.project-card__title')?.textContent === 'Sigil');
-    expect(toolbox?.textContent).toContain('37 callable local MCP operations');
+    expect(toolbox?.textContent).toContain('37 callable local deterministic MCP operations');
+    expect(toolbox?.textContent).toContain('four opt-in Social MCP operations');
     expect(toolbox?.textContent).toContain('129 browser utilities');
     expect(toolbox?.textContent).not.toContain('nothing leaves the browser');
     expect(sigil?.textContent).toContain('Thirteen living GitHub profile cards');
     expect(sigil?.textContent).toContain('optional render Worker');
+    expect(sigil?.querySelector('a')?.getAttribute('href')).toBe('https://sigil-cvt.pages.dev');
     expect(compiled.textContent).not.toContain('DevToolbox');
     expect(compiled.textContent).not.toContain('never-error edge caching');
   });
 
+  it('showcases Auvrez with a local-only scope, source link, and dedicated illustration', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const card = compiled.querySelector('#project-auvrez');
+    expect(card?.querySelector('h3')?.textContent).toBe('Auvrez');
+    expect(card?.textContent).toContain('independent readback');
+    expect(card?.textContent).toContain('local pilot, not a hosted service');
+    expect(card?.querySelector('a')?.getAttribute('href')).toBe('https://github.com/askarthemasss/auvrez');
+    expect(card?.querySelector('svg.project-illu')).toBeTruthy();
+    expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-auvrez"]')?.textContent).toBe('Auvrez');
+  });
 });
