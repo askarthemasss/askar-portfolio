@@ -97,6 +97,36 @@
                 <path d="M332 120 V134 H142 V120" fill="none" stroke="#C4956A" stroke-width="0.6" stroke-dasharray="2,3" class="draw-line" />
               </svg>
             }
+            @case ('proof-of-fit') {
+              <svg viewBox="0 0 400 200" class="project-illu">
+                <!-- Historical receipts are compared against version-specific evidence. -->
+                <rect x="32" y="28" width="336" height="144" rx="6" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                <g font-family="'Inter', sans-serif" text-anchor="middle">
+                  <text x="200" y="49" font-size="8" fill="#C4956A" letter-spacing="1">VERSIONED EVIDENCE</text>
+                  <rect x="48" y="66" width="76" height="72" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                  <text x="86" y="82" font-size="7" fill="#8A8580">archive A</text>
+                  <line x1="59" y1="92" x2="112" y2="92" stroke="#1A1A1A" stroke-width="0.55" class="draw-line" />
+                  <line x1="59" y1="103" x2="104" y2="103" stroke="#1A1A1A" stroke-width="0.55" class="draw-line" />
+                  <line x1="59" y1="114" x2="111" y2="114" stroke="#C4956A" stroke-width="0.7" class="draw-line" />
+                  <rect x="150" y="66" width="76" height="72" rx="4" fill="none" stroke="#1A1A1A" stroke-width="0.7" class="draw-line" />
+                  <text x="188" y="82" font-size="7" fill="#8A8580">archive B</text>
+                  <line x1="161" y1="92" x2="214" y2="92" stroke="#1A1A1A" stroke-width="0.55" class="draw-line" />
+                  <line x1="161" y1="103" x2="206" y2="103" stroke="#C4956A" stroke-width="0.7" class="draw-line" />
+                  <line x1="161" y1="114" x2="213" y2="114" stroke="#1A1A1A" stroke-width="0.55" class="draw-line" />
+                  <path d="M124 102 H150 M226 102 H254" fill="none" stroke="#C4956A" stroke-width="0.9" stroke-dasharray="2,2" class="draw-line" />
+                  <path d="M248 98 L254 102 L248 106" fill="none" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                  <rect x="254" y="66" width="98" height="72" rx="4" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                  <text x="303" y="82" font-size="7" fill="#8A8580">review</text>
+                  <path d="M265 92 L269 96 L275 89" fill="none" stroke="#C4956A" stroke-width="0.9" class="draw-line" />
+                  <text x="309" y="95" font-size="7" fill="#8A8580">verified</text>
+                  <circle cx="270" cy="107" r="3" fill="none" stroke="#C4956A" stroke-width="0.8" class="draw-line" />
+                  <text x="309" y="110" font-size="7" fill="#8A8580">unknown</text>
+                  <path d="M267 119 L273 125 M273 119 L267 125" fill="none" stroke="#1A1A1A" stroke-width="0.8" class="draw-line" />
+                  <text x="309" y="125" font-size="7" fill="#8A8580">failed</text>
+                  <text x="200" y="155" font-size="7" fill="#8A8580">historical receipts · drift · evidence</text>
+                </g>
+              </svg>
+            }
             @case ('rolementor') {
               <svg viewBox="0 0 400 200" class="project-illu">
                 <!-- Conversation nodes -->
