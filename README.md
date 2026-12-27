@@ -289,10 +289,10 @@ the `assets` array in `angular.json`.
 
 Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
 Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → Auvrez → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+(ozzlo → lector → Auvrez → Proof-of-Fit → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
 static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
-its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Internal illustration IDs stay unchanged.
+its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Proof-of-Fit is a public local integration evidence workbench with archived Gitea receipts, drift replay and tenant-scoped assessments; it is not a hosted service, a live AI evaluator, or a production RAG application. Internal illustration IDs stay unchanged.
 
 ## Project structure
 

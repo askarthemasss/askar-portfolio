@@ -97,4 +97,17 @@ describe('App', () => {
     expect(card?.querySelector('svg.project-illu')).toBeTruthy();
     expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-auvrez"]')?.textContent).toBe('Auvrez');
   });
+  it('showcases Proof-of-Fit as local historical evidence with its public source and illustration', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const card = compiled.querySelector('#project-proof-of-fit');
+    expect(card?.querySelector('h3')?.textContent).toBe('Proof-of-Fit');
+    expect(card?.textContent).toContain('tenant-scoped assessments');
+    expect(card?.textContent).toContain('Historical evidence only; not a hosted service or a live AI evaluator');
+    expect(card?.querySelector('a')?.getAttribute('href')).toBe('https://github.com/askarthemasss/proof-of-fit');
+    expect(card?.querySelector('svg.project-illu')).toBeTruthy();
+    expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-proof-of-fit"]')?.textContent).toBe('Proof-of-Fit');
+  });
 });
