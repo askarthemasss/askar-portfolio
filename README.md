@@ -212,6 +212,9 @@ npm run smoke:deployment -- --legacy-mirror
 npm run smoke:deployment -- https://askar-codes.pages.dev
 ```
 
+The public canonical host has a Google Search Console ownership meta tag in the initial HTML.
+Submit [the production sitemap](https://askar-codes.pages.dev/sitemap.xml) after ownership verification; indexing is determined by search engines.
+
 The checks verify every sitemap path, canonical URLs, resume, local JS/CSS
 bundles and missing page/article/asset responses. For a local build artifact
 check, run `npm run build && npm run smoke:deployment -- --local`. The local
