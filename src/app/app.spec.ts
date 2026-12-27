@@ -135,10 +135,10 @@ describe('App', () => {
     }
     for (const card of cards) {
       expect(card.querySelector('svg.project-illu')).toBeTruthy();
-      expect(card.querySelector('.project-card__description')?.textContent).not.toMatch(/(?:Source at|Live at|Live product at)\\s*$/);
+      expect(card.querySelector('.project-card__description')?.textContent).not.toMatch(/(?:Source at|Live at|Live product at)\s*$/);
       const action = card.querySelector<HTMLAnchorElement>('.project-card__action');
       if (action) {
-        expect(action.href).toMatch(/^https:\\/\\//);
+        expect(action.href).toMatch(/^https:\/\//);
         expect(action.getAttribute('aria-label')).toContain(card.querySelector('h3')?.textContent);
         expect(action.getAttribute('rel')).toContain('noopener');
       }
