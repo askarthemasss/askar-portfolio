@@ -165,7 +165,11 @@ HTTP 307 redirect only for that exact host, with the original path captured
 into the fixed Cloudflare destination. Other Vercel preview/deployment hosts
 retain the existing static-file, header and true-404 behavior.
 
-**Rollout status (2026-12-27):** The legacy Vercel URL now returns HTTP 307\n to the Cloudflare canonical host. Live checks confirmed `/` and\n `/writing/?ref=legacy-verify`, preserving both the nested path and query;\n these representative checks do not claim every route was exercised. No paid\n upgrade, project deletion, manual deployment, or domain change was performed.
+**Rollout status (2026-12-27):** The legacy Vercel URL now returns HTTP 307
+to the Cloudflare canonical host. Live checks confirmed `/` and
+`/writing/?ref=legacy-verify`, preserving both the nested path and query;
+these representative checks do not claim every route was exercised. No paid
+upgrade, project deletion, manual deployment, or domain change was performed.
 
 Vercel configuration for the remaining preview/deployment hosts:
 
