@@ -128,7 +128,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'proof-of-fit',
     title: "Proof-of-Fit",
     description:
-      "Open-source local evidence workbench for integration engineers: validate actual archived Gitea receipts, replay version-aware drift and save tenant-scoped assessments. Built with Angular, FastAPI and PostgreSQL with independent acceptance checks. Historical evidence only; not a hosted service or a live AI evaluator. Source at ",
+      "Open-source local AI evidence workbench for integration engineers: verify archived Gitea receipts, replay version-aware drift, retrieve cited evidence with local hybrid search and reranking, and run approval-bound scripted MCP tools. Angular, FastAPI and PostgreSQL power tenant-scoped vector memory, metrics and durable jobs. Local and tested; not a hosted service or a live LLM evaluator. Source at ",
     link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "github.com/askarthemasss/proof-of-fit" },
     caption: "prove the integration, not the claim",
   },
