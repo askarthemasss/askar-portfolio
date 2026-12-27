@@ -3,7 +3,7 @@
 Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
 
 - **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
-- **Legacy Vercel URL (temporary redirect pending):** https://askar-codes.vercel.app
+- **Legacy Vercel URL (temporary redirect active):** https://askar-codes.vercel.app
 
 The site presents experience, skills, projects, learning/writing and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
@@ -20,7 +20,7 @@ and a resume viewer modal. A separate static **Writing** section lives under `/w
 | Styling | SCSS with CSS-variable design tokens (`src/styles.scss`) |
 | Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
 | Tests | Vitest via `@angular/build:unit-test` |
-| Hosting | Cloudflare Pages (primary); legacy Vercel URL retained, temporary redirect pending deployment |
+| Hosting | Cloudflare Pages (primary); legacy Vercel URL retained with verified temporary redirect |
 
 ### Why Angular 22, and how it is used
 
@@ -165,14 +165,7 @@ HTTP 307 redirect only for that exact host, with the original path captured
 into the fixed Cloudflare destination. Other Vercel preview/deployment hosts
 retain the existing static-file, header and true-404 behavior.
 
-**Rollout status (2026-12-26):** Cloudflare has the verified Portfolio issue-fix
-commit `336e564758935b182ee6631d0d299331d6d1c3de`; its public smoke checks passed.
-Vercel's existing public deployment remains on the preceding commit
-`1d798a74eb5e1e228cd9191fafb2f78178a4b815` after a free build rate limit.
-The redirect is source-controlled, not yet verified live: it requires the
-next successful free Vercel deployment. No paid upgrade, project deletion,
-manual deployment, or domain change is required for this source change.
-Query-string preservation is not yet verified on Vercel.
+**Rollout status (2026-12-27):** The legacy Vercel URL now returns HTTP 307\n to the Cloudflare canonical host. Live checks confirmed `/` and\n `/writing/?ref=legacy-verify`, preserving both the nested path and query;\n these representative checks do not claim every route was exercised. No paid\n upgrade, project deletion, manual deployment, or domain change was performed.
 
 Vercel configuration for the remaining preview/deployment hosts:
 
