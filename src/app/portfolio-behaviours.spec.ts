@@ -12,7 +12,8 @@ describe('portfolio enhancement failure isolation', () => {
     fixture = document.createElement('div');
     fixture.innerHTML = `
       <svg class="journey-line"><path class="thread-path"/></svg>
-      <nav><a class="rail-node" href="#resume">Resume</a></nav>
+      <nav><a class="rail-node is-active" href="#hero" data-section="hero" aria-current="location">Hero</a><a class="rail-node" href="#resume" data-section="resume">Resume</a><span class="journey-rail__progress"></span></nav>
+      <section id="hero"></section>
       <section id="resume" tabindex="-1">
         <button class="journey-waypoint" aria-expanded="false">Waypoint</button>
         <button id="resume-open-btn" aria-expanded="false">View resume</button>
@@ -57,7 +58,7 @@ describe('portfolio enhancement failure isolation', () => {
     });
     expect(() => initPortfolioBehaviours()).not.toThrow();
     expect(document.documentElement.classList.contains('resume-ready')).toBe(true);
-    const link = fixture.querySelector<HTMLAnchorElement>('.rail-node')!;
+    const link = fixture.querySelector<HTMLAnchorElement>('[data-section=resume]')!;
     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     expect(document.activeElement).toBe(fixture.querySelector('#resume'));
     const waypoint = fixture.querySelector<HTMLButtonElement>('.journey-waypoint')!;
@@ -74,6 +75,24 @@ describe('portfolio enhancement failure isolation', () => {
     expect(openButton.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(openButton);
     expect(download.getAttribute('href')).toBe('Mohamed%20Askar.pdf');
+  });
+
+  it.each(['missing', 'throwing'])('tracks the current section with %s SVG geometry', mode => {
+    Object.defineProperties(path, {
+      getTotalLength: { value: () => 100 },
+      getPointAtLength: { value: mode === 'throwing' ? () => { throw new Error('geometry unavailable'); } : undefined },
+    });
+    const hero = fixture.querySelector<HTMLElement>('#hero')!;
+    const resume = fixture.querySelector<HTMLElement>('#resume')!;
+    vi.spyOn(hero, 'getBoundingClientRect').mockReturnValue({ top: -1000, bottom: -200, height: 800 } as DOMRect);
+    vi.spyOn(resume, 'getBoundingClientRect').mockReturnValue({ top: -200, bottom: 900, height: 1100 } as DOMRect);
+    vi.stubGlobal('scrollY', 1000);
+    vi.stubGlobal('innerHeight', 800);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(1800);
+    initPortfolioBehaviours();
+    expect(fixture.querySelector('[data-section=resume]')?.getAttribute('aria-current')).toBe('location');
+    expect(fixture.querySelector('[data-section=hero]')?.hasAttribute('aria-current')).toBe(false);
+    expect(fixture.querySelector<HTMLElement>('.journey-rail__progress')?.style.height).toBe('100%');
   });
 
   it('does not enable the modal button when native dialog support is missing', () => {
