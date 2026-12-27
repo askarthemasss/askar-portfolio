@@ -79,6 +79,7 @@ export type ProjectIllustrationId =
   | 'ozzlo'
   | 'lector'
   | 'auvrez'
+  | 'proof-of-fit'
   | 'rolementor'
   | 'lumina'
   | 'devtoolbox'
@@ -122,6 +123,14 @@ export const PROJECTS: readonly Project[] = [
       "Open-source local agent integration harness and persistent-agent pilot. Uses typed MCP capabilities, owner approvals, SQLite persistence and independent readback to distinguish verified and uncertain effects. Built with TypeScript, Node.js and Mastra; local pilot, not a hosted service. Source at ",
     link: { href: "https://github.com/askarthemasss/auvrez", label: "github.com/askarthemasss/auvrez" },
     caption: "intent, approval, and evidence",
+  },
+  {
+    id: 'proof-of-fit',
+    title: "Proof-of-Fit",
+    description:
+      "Open-source local evidence workbench for integration engineers: validate actual archived Gitea receipts, replay version-aware drift and save tenant-scoped assessments. Built with Angular, FastAPI and PostgreSQL with independent acceptance checks. Historical evidence only; not a hosted service or a live AI evaluator. Source at ",
+    link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "github.com/askarthemasss/proof-of-fit" },
+    caption: "prove the integration, not the claim",
   },
   {
     id: 'rolementor',
