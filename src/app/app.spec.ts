@@ -202,13 +202,15 @@ describe('App', () => {
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
     const openSourceCards = Array.from(compiled.querySelectorAll('.open-source__item'));
-    expect(openSourceCards.length).toBe(12);
+    expect(openSourceCards.length).toBe(14);
     const byProject = (project: string) => openSourceCards.find(card => card.querySelector('.open-source__project')?.textContent === project);
     expect(byProject('Stoobly Agent')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
     expect(byProject('Angular')?.querySelector('.open-source__status')?.textContent).toBe('Submitted PR');
     expect(byProject('Marked')?.querySelector('.open-source__status')?.textContent).toBe('Report resolved');
     expect(byProject('Marked')?.querySelector('.open-source__resolution')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/pull/4580');
-    expect(byProject('Aiogoogle')?.querySelector('.open-source__status')?.textContent).toBe('Bug report');
+    expect(byProject('Distill')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
+    expect(byProject('Neo')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
+    expect(byProject('Apache Magpie')?.querySelector('.open-source__resolution')?.getAttribute('href')).toBe('https://github.com/apache/magpie/pull/3510');
     const primaryLinks = openSourceCards.map(card => card.querySelector<HTMLAnchorElement>('.open-source__link'));
     expect(new Set(primaryLinks.map(link => link?.href)).size).toBe(openSourceCards.length);
     for (const link of primaryLinks) {

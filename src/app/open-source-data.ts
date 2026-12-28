@@ -27,9 +27,21 @@ export const OPEN_SOURCE_CONTRIBUTIONS: readonly OpenSourceContribution[] = [
     status: 'Merged PR',
   },
   {
-    project: 'chunk-reload',
-    title: 'Add an Angular integration guide',
-    href: 'https://github.com/jeeem/chunk-reload/pull/246',
+    project: 'Distill',
+    title: 'Validate blank model input before downloads or config writes',
+    href: 'https://github.com/modelpath-dev/Distill/pull/141',
+    status: 'Merged PR',
+  },
+  {
+    project: 'Neo',
+    title: 'Preserve custom postal code and IBAN field validation rules',
+    href: 'https://github.com/neomjs/neo/pull/25424',
+    status: 'Merged PR',
+  },
+  {
+    project: 'Tailwind RTL Lint',
+    title: 'Support detection and autofix of Angular class bindings',
+    href: 'https://github.com/danielmadii/tailwind-rtl-lint/pull/22',
     status: 'Merged PR',
   },
   {
@@ -45,6 +57,20 @@ export const OPEN_SOURCE_CONTRIBUTIONS: readonly OpenSourceContribution[] = [
     href: 'https://github.com/ng-select/ng-select/issues/2943',
     status: 'Report resolved',
     resolution: { href: 'https://github.com/ng-select/ng-select/pull/2944', label: 'Upstream fix' },
+  },
+  {
+    project: 'Apache Magpie',
+    title: 'Report skipped CI jobs skewing workflow optimization metrics',
+    href: 'https://github.com/apache/magpie/issues/3479',
+    status: 'Report resolved',
+    resolution: { href: 'https://github.com/apache/magpie/pull/3510', label: 'Upstream fix' },
+  },
+  {
+    project: 'Octane',
+    title: 'Report navigation index drift after a rejected browser history write',
+    href: 'https://github.com/octanejs/octane/issues/3953',
+    status: 'Report resolved',
+    resolution: { href: 'https://github.com/octanejs/octane/pull/3959', label: 'Upstream fix' },
   },
   {
     project: 'Angular',
@@ -70,16 +96,5 @@ export const OPEN_SOURCE_CONTRIBUTIONS: readonly OpenSourceContribution[] = [
     href: 'https://github.com/rclement/datasette-dashboards/pull/464',
     status: 'Submitted PR',
   },
-  {
-    project: 'Aiogoogle',
-    title: 'Reproduce incorrect signed and unsigned integer boundaries',
-    href: 'https://github.com/omarryhan/aiogoogle/issues/179',
-    status: 'Bug report',
-  },
-  {
-    project: 'dotenv-diff',
-    title: 'Clarify default exclusion keys in the public API docs',
-    href: 'https://github.com/Chrilleweb/dotenv-diff/pull/699',
-    status: 'Submitted PR',
-  },
+
 ];
