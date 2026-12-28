@@ -1586,6 +1586,20 @@ svg text[fill="#8A8580" i] {
   }
 }
 
+.experience__note {
+  max-width: var(--content-wide);
+  margin: 1.75rem auto 0;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--soft-black);
+  background: var(--card-glass);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
 .timeline__thread {
   position: absolute;
   left: 17.5px;
