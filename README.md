@@ -1,16 +1,16 @@
 # Mohamed Askar — Portfolio
 
-Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
+Personal portfolio of **Mohamed Askar A** — AI Engineer · Forward Deployed Engineering.
 
 - **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
 - **Live (Vercel mirror):** https://askar-codes.vercel.app
 
-The site presents experience, skills, projects, learning/writing and contact in a single
+The site presents focus areas, selected work, writing and open source, skills, resume, experience, and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
 illustrations per project in a responsive card gallery, canvas particle/network backgrounds, a light/dark theme toggle,
 and a resume viewer modal. A separate static **Writing** section lives under `/writing/`.
 
-The project gallery keeps every project deep link (`#project-…`) and its original illustration. Cards display honest availability (private preview, local open source, or live website), focused descriptions, known stack tags, and clearly labelled site/source actions. The static markup remains navigable without JavaScript; one, two or three columns adapt to the available viewport.
+The project gallery keeps every project deep link (`#project-…`) and its original illustration. Cards display honest availability (private preview, local open source, or live website), focused descriptions, known stack tags, clearly labelled site/source actions, and muted pilot footer notes on Auvrez and Proof-of-Fit. The static markup remains navigable without JavaScript; one, two or three columns adapt to the available viewport.
 
 ## Stack
 
@@ -35,8 +35,8 @@ modern, stable feature set and none of the legacy patterns:
   redundant change-detection config. State that touches the template lives in signals.
 - **Signals** — theme state is a `signal` in the root component; behaviours initialise in
   `afterNextRender` so they only run in the browser, after hydration.
-- **Built-in control flow** — repeated content (projects, skills, social links, learning
-  cards) is data-driven and rendered with `@for` (with `track`), `@switch` and `@if`.
+- **Built-in control flow** — repeated content (projects, skills, social links) is
+  data-driven and rendered with `@for` (with `track`), `@switch` and `@if`.
   There is no `*ngIf`/`*ngFor`/`*ngSwitch`, no `CommonModule`, and no NgModules.
 - **Standalone components** — every section is a standalone component; no `@Input`/`@Output`
   decorators, no constructor dependency injection (`inject()` instead), no
@@ -69,7 +69,7 @@ The page is composed of eight section components, rendered eagerly in order by t
 `App` component:
 
 ```
-Hero → About → Experience → Resume → Skills → Projects → Learning → Closing
+Hero → What I work on → Selected work → Writing and open source → Skills → Resume → Experience → Contact
 
 The Projects section includes a keyboard-accessible jump index generated from the same project data as its cards. It links directly to the existing project anchors without hiding other projects or requiring JavaScript to navigate.
 ```
@@ -282,12 +282,11 @@ the `assets` array in `angular.json`.
 - **Resume PDF** — replace `Mohamed Askar.pdf` at the repo root (keep the filename).
 - **Writing posts** — see the Writing section above.
 
-Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
-Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → Auvrez → Proof-of-Fit → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+Current content conventions: headline is “AI Engineer · Forward Deployed Engineering”, projects are ordered
+(Auvrez → Proof-of-Fit → lector → ozzlo → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee), skills lead with Agents and evals, and experience places Agilysys above Zappyworks. The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
 static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
-its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Proof-of-Fit is a public local AI integration evidence workbench with archived Gitea receipts, drift replay, actual local hybrid retrieval/reranking, cited evidence, approval-bound scripted MCP tools, tenant-scoped vector memory, metrics and durable jobs. The source and local CI are verified; it is not a hosted service or a live LLM evaluator. The opt-in local LLM judge failed its accuracy gate and is not enabled for authoritative judgments. Internal illustration IDs stay unchanged.
+its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez and Proof-of-Fit keep their local pilot scope in a muted footer note line on each card, after what the project does. Internal illustration IDs stay unchanged.
 
 ## Project structure
 
