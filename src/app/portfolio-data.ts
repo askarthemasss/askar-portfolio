@@ -6,70 +6,66 @@
  * the templates as @switch cases keyed by `id`.
  */
 
-export type SkillIconId =
-  | 'angular'
-  | 'typescript'
-  | 'rxjs-state'
-  | 'testing-quality'
-  | 'rag-vector-search'
-  | 'model-context-protocol'
-  | 'agent-workflows-evals'
-  | 'prompt-context-design'
-  | 'client-embedding'
-  | 'python-glue-data-pipelines'
-  | 'fastapi-service-layer'
-  | 'production-reliability';
+export type SkillGroupId =
+  | 'agents-evals'
+  | 'languages'
+  | 'backend'
+  | 'frontend'
+  | 'infra-delivery';
 
-export interface Skill {
-  readonly id: SkillIconId;
-  readonly name: string;
-  readonly tag: string;
-  readonly status: 'strong';
-}
-
-export interface SkillColumn {
+export interface SkillGroup {
+  readonly id: SkillGroupId;
   readonly num: string;
   readonly title: string;
-  readonly subtitle: string;
-  readonly modifierClass: string;
-  readonly skills: readonly Skill[];
+  readonly items: readonly string[];
+  readonly featured?: boolean;
 }
 
-export const SKILL_COLUMNS: readonly SkillColumn[] = [
+export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
+    id: 'agents-evals',
     num: "01",
-    title: "frontend craft",
-    subtitle: "interfaces & state",
-    modifierClass: "skills__column--1",
-    skills: [
-      { id: 'angular', name: "Angular", tag: "Angular 20+ · signals, @defer & lifecycles", status: 'strong' },
-      { id: 'typescript', name: "TypeScript", tag: "Strict type soundness & contracts", status: 'strong' },
-      { id: 'rxjs-state', name: "RxJS & State", tag: "Reactive streams & store patterns", status: 'strong' },
-      { id: 'testing-quality', name: "Testing & Quality", tag: "Jest test suites & Core Web Vitals", status: 'strong' },
+    title: "Agents and evals",
+    featured: true,
+    items: [
+      "RAG and vector search",
+      "embeddings and retrieval",
+      "MCP servers and tool calling",
+      "agent loops and orchestration",
+      "eval harnesses",
+      "LLM-as-judge",
     ],
   },
   {
+    id: 'languages',
     num: "02",
-    title: "practical ai",
-    subtitle: "models & workflows",
-    modifierClass: "skills__column--2",
-    skills: [
-      { id: 'rag-vector-search', name: "RAG & Vector Search", tag: "Embeddings, retrieval & indexing", status: 'strong' },
-      { id: 'model-context-protocol', name: "Model Context Protocol", tag: "Custom MCP servers, Figma MCP & tool calling", status: 'strong' },
-      { id: 'agent-workflows-evals', name: "Agent Workflows & Evals", tag: "Multi-step loops & eval frameworks", status: 'strong' },
-      { id: 'prompt-context-design', name: "Prompt & Context Design", tag: "GitHub Copilot, Claude Code & Cursor workflows", status: 'strong' },
-    ],
+    title: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL"],
   },
   {
+    id: 'backend',
     num: "03",
-    title: "forward deployed",
-    subtitle: "systems & last-mile delivery",
-    modifierClass: "skills__column--3",
-    skills: [
-      { id: 'client-embedding', name: "Client Embedding", tag: "Operational reality to software", status: 'strong' },
-      { id: 'python-glue-data-pipelines', name: "Python Glue & Data Pipelines", tag: "SQL ETL, schema mapping & messy data", status: 'strong' },
-      { id: 'fastapi-service-layer', name: "FastAPI Service Layer", tag: "Typed async endpoints · learning .NET Core / C#", status: 'strong' },
-      { id: 'production-reliability', name: "Production Reliability", tag: "Docker, Vercel, Azure DevOps & Jenkins delivery", status: 'strong' },
+    title: "Backend",
+    items: ["FastAPI", "Node.js", "Express"],
+  },
+  {
+    id: 'frontend',
+    num: "04",
+    title: "Frontend",
+    items: ["Angular 1.x to 20", "Signals", "RxJS", "NgRx", "React", "Tailwind", "Jest", "TDD"],
+  },
+  {
+    id: 'infra-delivery',
+    num: "05",
+    title: "Infra and delivery",
+    items: [
+      "Docker",
+      "Terraform on AWS ECS Fargate",
+      "Vercel",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Jenkins",
+      "OpenTelemetry tracing",
     ],
   },
 ];
