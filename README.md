@@ -262,7 +262,7 @@ Static assets reach the build output through the `assets` configuration in `angu
 | `Mohamed Askar.pdf` (repo root) | `/Mohamed%20Askar.pdf` | Resume download + modal viewer |
 | `writing/**` | `/writing/**` | Writing home, posts, `writing.css`, `writing.js` |
 
-The OG image, resume PDF and writing tree intentionally remain at their original locations
+The OG image is generated from `scripts/og-image.svg` (1200×630; use Inkscape with Cormorant Garamond and Inter installed), and the image, resume PDF and writing tree intentionally remain at their original locations
 and are copied into `dist/askar-portfolio/browser` at build time, preserving the binaries
 exactly and keeping every existing URL working. No manual file moves are needed at merge
 time. If they are ever moved into `public/`, remove the corresponding root entries from
