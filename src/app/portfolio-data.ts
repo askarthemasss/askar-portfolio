@@ -202,7 +202,7 @@ export type ClosingFloatIconId =
   | 'chennai'
   | 'mcp'
   | 'claude'
-  | 'dotnet'
+  | 'python'
   | 'x'
   | 'ride'
   | 'saas'
@@ -231,7 +231,7 @@ export const CLOSING_FLOAT_ITEMS: readonly ClosingFloatItem[] = [
   { id: 'chennai', modifierClass: 'closing__float-10', title: "Chennai, India", label: "13°N Chennai" },
   { id: 'mcp', modifierClass: 'closing__float-11', title: "Model Context Protocol", label: "MCP" },
   { id: 'claude', modifierClass: 'closing__float-12', title: "Claude Pro Power User", label: "Claude" },
-  { id: 'dotnet', modifierClass: 'closing__float-13', title: ".NET Core / C#", label: ".NET Core" },
+  { id: 'python', modifierClass: 'closing__float-13', title: "Python", label: "Python" },
   { id: 'x', modifierClass: 'closing__float-14', title: "X / Twitter", label: "X" },
   { id: 'ride', modifierClass: 'closing__float-15', title: "Ride & Open Road", label: "Ride" },
   { id: 'saas', modifierClass: 'closing__float-16', title: "B2B SaaS Builder", label: "B2B SaaS" },
@@ -259,10 +259,10 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { icon: 'email', id: 'contact-email', href: "mailto:mohamedaskar476@gmail.com", label: "email", external: false },
+  { icon: 'x', id: 'contact-x', href: "https://x.com/askarthemass", label: "x / twitter", external: true },
+  { icon: 'youtube', id: 'contact-youtube', href: "https://www.youtube.com/@askarcodes", label: "youtube", external: true },
   { icon: 'github', id: 'contact-github', href: "https://github.com/askarthemasss/", label: "github", external: true },
+  { icon: 'email', id: 'contact-email', href: "mailto:mohamedaskar476@gmail.com", label: "email", external: false },
   { icon: 'linkedin', id: 'contact-linkedin', href: "https://www.linkedin.com/in/mohamed-askar-a-9370a1b2/", label: "linkedin", external: true },
   { icon: 'leetcode', id: 'contact-leetcode', href: "https://leetcode.com/u/askarthemasss/", label: "leetcode", external: true },
-  { icon: 'youtube', id: 'contact-youtube', href: "https://www.youtube.com/@askarcodes", label: "youtube", external: true },
-  { icon: 'x', id: 'contact-x', href: "https://x.com/askarthemass", label: "x / twitter", external: true },
 ];
