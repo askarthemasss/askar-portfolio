@@ -273,8 +273,8 @@ the `assets` array in `angular.json`.
 
 - **Projects, skills, social links, learning cards** — edit the typed arrays in
   `src/app/portfolio-data.ts`. The compact list of selected upstream contributions links to the verified PR or issue and lives in `src/app/open-source-data.ts`. A new project also needs a themed SVG case in the
-  `@switch` in `src/app/sections/projects.html` (and a new skill icon case in
-  `skills.html`), matching the existing illustration style.
+  `@switch` in `src/app/sections/projects.html` (and a corresponding local glyph in
+  `SKILL_ICONS`), matching the existing illustration style.
 - **Hero, about, experience, resume copy** — edit the templates in
   `src/app/sections/` (`hero.html`, `about.html`, `experience.html`, `resume.html`).
 - **Headline, meta, SEO/OG/JSON-LD** — `src/index.html`.

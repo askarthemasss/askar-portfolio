@@ -227,6 +227,10 @@ describe('App', () => {
       expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
       expect(link.textContent?.trim()).not.toBe('');
     }
+    const skillChips = Array.from(compiled.querySelectorAll('.skill-group__item'));
+    expect(skillChips.length).toBe(42);
+    expect(skillChips.every(chip => chip.querySelector('.skill-group__icon[aria-hidden="true"] path')?.getAttribute('d'))).toBe(true);
+    expect(new Set(skillChips.map(chip => chip.querySelector('span')?.textContent)).size).toBe(42);
     const skillsText = compiled.querySelector('#skills')?.textContent ?? '';
     for (const capability of ['LLM APIs', 'Multimodal AI', 'RAG', 'PostgreSQL', 'Angular', 'GitHub Actions', 'Guardrails']) {
       expect(skillsText).toContain(capability);

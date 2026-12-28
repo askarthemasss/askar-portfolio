@@ -16,8 +16,11 @@
             <h3 class="skills__column-title">{{ group.title }}</h3>
           </div>
           <ul class="skill-group__list">
-            @for (item of group.items; track item) {
-              <li class="skill-group__item">{{ item }}</li>
+            @for (item of group.items; track item.label) {
+              <li class="skill-group__item">
+                <svg class="skill-group__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path [attr.d]="icons[item.icon]" /></svg>
+                <span>{{ item.label }}</span>
+              </li>
             }
           </ul>
         </div>
