@@ -195,12 +195,16 @@ describe('App', () => {
     ]);
     expect(compiled.querySelector('.about__intro')?.textContent).toContain('4.5+ years of professional software engineering experience');
     expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing & open source');
-    const writingItems = Array.from(compiled.querySelectorAll('.writing-summary__item'));
-    expect(writingItems.length).toBe(3);
-    expect(writingItems[0].querySelector('a')?.getAttribute('href')).toBe('writing/');
-    expect(writingItems[1].textContent).toContain('X @askarthemass');
-    expect(writingItems[1].textContent).toContain('YouTube @askarcodes');
-    expect(writingItems[2].textContent).toContain('AIToolbox');
+    const writingLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.writing-link'));
+    expect(writingLinks.map(link => link.getAttribute('href'))).toEqual([
+      'writing/',
+      'https://x.com/askarthemass/status/2114937635479142589',
+      'https://x.com/askarthemass/status/2112794019365261591',
+      'https://www.youtube.com/@askarcodes/playlists',
+    ]);
+    expect(writingLinks.every(link => link.querySelector('svg[aria-hidden="true"]'))).toBe(true);
+    expect(compiled.querySelectorAll('main a[href="https://devtoolbox-hub.pages.dev"]').length).toBe(1);
+    for (const link of writingLinks.slice(1)) expect(link.rel).toContain('noopener');
     const writingText = compiled.querySelector('#learning')?.textContent?.toLowerCase() ?? '';
     expect(writingText).not.toContain('in public');
     expect(writingText).not.toContain('free');
