@@ -162,8 +162,21 @@ describe('App', () => {
       .map(link => link.getAttribute('data-section'));
     expect(railSections).toEqual(sections.map(section => section.id));
 
-    expect(compiled.querySelector('.hero__eyebrow')?.textContent).toBe('ai engineer · forward deployed engineering');
-    expect(compiled.querySelector('.hero__tagline')?.textContent).toBe('agent systems, evals, and the last mile');
+    expect(compiled.querySelector('.hero__eyebrow')?.textContent).toBe('AI engineer · agents, evals, deployment');
+    expect(compiled.querySelector('.hero__tagline')?.textContent).toBe('agent harnesses, eval systems, and the last mile');
+    expect(compiled.querySelector('.hero__reflection')?.textContent).toBe(
+      'I build agents that have to prove what they did: typed capabilities, approval gates, independent readback, and evidence a reviewer can check. My work sits in agent harnesses, eval design and retrieval, and I learn the deployment side by shipping it.',
+    );
+    const heroEl = compiled.querySelector('#hero');
+    const heroContent = (
+      (heroEl?.textContent ?? '') + ' ' +
+      Array.from(heroEl?.querySelectorAll('[title],[data-id]') ?? [])
+        .map(el => `${el.getAttribute('title') ?? ''} ${el.getAttribute('data-id') ?? ''}`)
+        .join(' ')
+    ).toLowerCase();
+    for (const excluded of ['agilysys', 'hospitality', 'angular', 'frontend', 'five years', '5+ years', 'years of experience']) {
+      expect(heroContent).not.toContain(excluded);
+    }
     const heroLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.hero__actions a'));
     expect(heroLinks.map(link => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
       ['See the agent work', '#project-auvrez'],
@@ -171,9 +184,19 @@ describe('App', () => {
     ]);
 
     expect(Array.from(compiled.querySelectorAll('.focus-card__title')).map(el => el.textContent?.trim())).toEqual([
-      'Agent systems', 'Eval and evidence', 'Deployment',
+      'Agent systems', 'Eval and evidence', 'Retrieval',
     ]);
-    expect(compiled.querySelectorAll('.writing-summary__item').length).toBe(3);
+    expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing');
+    const writingItems = Array.from(compiled.querySelectorAll('.writing-summary__item'));
+    expect(writingItems.length).toBe(3);
+    expect(writingItems[0].textContent).toContain('X @askarthemass');
+    expect(writingItems[0].textContent).toContain('YouTube @askarcodes');
+    expect(writingItems[1].textContent).toContain('github.com/askarthemasss');
+    expect(writingItems[2].textContent).toContain('Developer tools directory');
+    const writingText = compiled.querySelector('#learning')?.textContent?.toLowerCase() ?? '';
+    expect(writingText).not.toContain('in public');
+    expect(writingText).not.toContain('free');
+    expect(writingText).not.toMatch(/\d/);
     expect(Array.from(compiled.querySelectorAll('.skill-group h3')).map(el => el.textContent?.trim())).toEqual([
       'Agents and evals', 'Languages', 'Backend', 'Frontend', 'Infra and delivery',
     ]);
