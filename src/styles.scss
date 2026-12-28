@@ -2438,6 +2438,16 @@ svg text[fill="#8A8580" i] {
   text-underline-offset: .2em;
 }
 
+.project-card__note {
+  margin-top: .45rem;
+  padding-top: .5rem;
+  border-top: 1px solid rgba(196, 149, 106, 0.14);
+  font-size: .74rem;
+  line-height: 1.45;
+  color: var(--warm-grey-text);
+  font-style: italic;
+}
+
 /* ═══════════════════════════════════════════════════════
    LEARNING SECTION — COMPACT SPLIT (ARTICLES LEFT, VIDEOS RIGHT)
    ═══════════════════════════════════════════════════════ */

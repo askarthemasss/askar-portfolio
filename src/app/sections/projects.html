@@ -1,12 +1,11 @@
 <section id="projects" tabindex="-1" class="projects">
     <div class="projects__header reveal-group">
       <button type="button" class="journey-waypoint journey-waypoint--right" data-section="projects"
-        aria-label="things I have made or am making" aria-expanded="false" aria-controls="waypoint-message-projects">
+        aria-label="selected work" aria-expanded="false" aria-controls="waypoint-message-projects">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message" id="waypoint-message-projects">AIToolbox, ozzlo, lector, lumina &amp; more: tools
-          built with deliberate momentum</span>
+        <span class="journey-waypoint__message" id="waypoint-message-projects">Auvrez, Proof-of-Fit, lector, ozzlo &amp; more</span>
       </button>
-      <h2 class="section-title reveal-item" id="projects-title">things I have made or am making</h2>
+      <h2 class="section-title reveal-item" id="projects-title">selected work</h2>
       <p class="projects__intro reveal-item">AI systems, developer tools and small products. Explore the work and see what is available today.</p>
     </div>
 
@@ -373,6 +372,9 @@
                   <path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
+            }
+            @if (project.note; as note) {
+              <p class="project-card__note reveal-item">{{ note }}</p>
             }
           </div>
         </article>

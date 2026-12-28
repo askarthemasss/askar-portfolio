@@ -96,6 +96,7 @@ export interface Project {
   /** Availability describes what a visitor can actually access. */
   readonly availability: 'Private preview' | 'Local · open source' | 'Live website';
   readonly description: string;
+  readonly note?: string;
   readonly stack?: readonly string[];
   readonly link?: ProjectLink;
   readonly caption: string;
@@ -103,13 +104,26 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    id: 'ozzlo',
-    title: "ozzlo",
-    availability: "Private preview",
+    id: 'auvrez',
+    title: "Auvrez",
+    availability: "Local · open source",
     description:
-      "Cinematic AI video studio for short clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing.",
-    stack: ["Angular","TypeScript","Express","Gemini","Firebase"],
-    caption: "a studio for AI cinema",
+      "Agent integration harness and persistent-agent pilot: typed capabilities, owner approvals, independent readback.",
+    note: "Local pilot, not a hosted service.",
+    stack: ["TypeScript","Node.js","Mastra","SQLite","MCP"],
+    link: { href: "https://github.com/askarthemasss/auvrez", label: "View source" },
+    caption: "intent, approval, and evidence",
+  },
+  {
+    id: 'proof-of-fit',
+    title: "Proof-of-Fit",
+    availability: "Local · open source",
+    description:
+      "AI evidence workbench: replays archived Gitea receipt drift, cites evidence with local hybrid search and reranking, runs approval-bound scripted MCP tools, tracks tenant-scoped vector memory, metrics and durable jobs.",
+    note: "Local pilot, not a hosted service or a live LLM evaluator.",
+    stack: ["Angular","FastAPI","PostgreSQL","MCP"],
+    link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "View source" },
+    caption: "prove the integration, not the claim",
   },
   {
     id: 'lector',
@@ -121,24 +135,13 @@ export const PROJECTS: readonly Project[] = [
     caption: "learn by listening, hands free",
   },
   {
-    id: 'auvrez',
-    title: "Auvrez",
-    availability: "Local · open source",
+    id: 'ozzlo',
+    title: "ozzlo",
+    availability: "Private preview",
     description:
-      "Agent integration harness and persistent-agent pilot: typed capabilities, owner approvals and independent readback distinguish verified and uncertain effects. A local pilot, not a hosted service.",
-    stack: ["TypeScript","Node.js","Mastra","SQLite","MCP"],
-    link: { href: "https://github.com/askarthemasss/auvrez", label: "View source" },
-    caption: "intent, approval, and evidence",
-  },
-  {
-    id: 'proof-of-fit',
-    title: "Proof-of-Fit",
-    availability: "Local · open source",
-    description:
-      "AI evidence workbench: replay archived Gitea receipt drift, cite evidence with local hybrid search and reranking, run approval-bound scripted MCP tools, and track tenant-scoped vector memory, metrics and durable jobs; not a hosted service or a live LLM evaluator.",
-    stack: ["Angular","FastAPI","PostgreSQL","MCP"],
-    link: { href: "https://github.com/askarthemasss/proof-of-fit", label: "View source" },
-    caption: "prove the integration, not the claim",
+      "Cinematic AI video studio for short clips with synchronised audio, start-frame conditioning, video extension and multi-turn editing.",
+    stack: ["Angular","TypeScript","Express","Gemini","Firebase"],
+    caption: "a studio for AI cinema",
   },
   {
     id: 'rolementor',
