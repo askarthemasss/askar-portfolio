@@ -118,3 +118,15 @@ test('resume controls show exactly one section action, preserving the direct PDF
   assert.match(stylesheet, /html:not\(\.resume-ready\)\s+\.resume-open-btn\s*\{\s*display:\s*none\s*;?\s*\}/);
   assert.match(stylesheet, /html\.resume-ready\s+\.resume-section__fallback\s*\{\s*display:\s*none\s*;?\s*\}/);
 });
+
+
+test('homepage search, social and structured data agree on professional experience', async () => {
+  const { JSDOM } = await import('jsdom');
+  const page = new JSDOM(html).window.document;
+  const description = page.querySelector('meta[name="description"]').getAttribute('content');
+  assert.match(description, /5\+ years of software engineering experience/);
+  for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    assert.equal(page.querySelector(selector).getAttribute('content'), description);
+  }
+  assert.equal(JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent).description, description);
+});

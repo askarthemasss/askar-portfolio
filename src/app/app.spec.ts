@@ -193,7 +193,8 @@ describe('App', () => {
     expect(Array.from(compiled.querySelectorAll('.focus-card__title')).map(el => el.textContent?.trim())).toEqual([
       'Applied AI & model integration', 'Data, search & retrieval', 'Full-stack product engineering', 'Reliable AI systems & delivery',
     ]);
-    expect(compiled.querySelector('.about__intro')?.textContent).toContain('4.5+ years of professional software engineering experience');
+    expect(compiled.querySelector('.about__intro')?.textContent).toContain('5+ years of software engineering experience, beginning in 2021');
+    expect(compiled.textContent).not.toMatch(/4\.5\+?\s+years/);
     expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing & open source');
     const writingLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.writing-link'));
     expect(writingLinks.map(link => link.getAttribute('href'))).toEqual([
