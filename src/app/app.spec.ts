@@ -212,13 +212,13 @@ describe('App', () => {
     expect(repositoryLinks.length).toBe(16);
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
     const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
-    expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular');
-    expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd');
-    expect(byProject('Marked')?.getAttribute('href')).toBe('https://github.com/markedjs/marked');
-    expect(byProject('Apache Magpie')?.getAttribute('href')).toBe('https://github.com/apache/magpie');
+    expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular/pull/72729');
+    expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd/pull/10122');
+    expect(byProject('Marked')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/issues/4579');
+    expect(byProject('Apache Magpie')?.getAttribute('href')).toBe('https://github.com/apache/magpie/issues/3479');
     expect(compiled.querySelector('.open-source__status, .open-source__resolution')).toBeNull();
     for (const link of repositoryLinks) {
-      expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/);
+      expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(pull|issues)\/\d+$/);
       expect(link.rel).toContain('noopener');
       expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
       expect(link.textContent?.trim()).not.toBe('');

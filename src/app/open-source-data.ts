@@ -1,24 +1,24 @@
-/** Selected upstream repositories with verified contributions. */
+/** Selected upstream contributions, linked to their authored PR or issue. */
 export interface OpenSourceRepository {
   readonly project: string;
   readonly href: string;
 }
 
 export const OPEN_SOURCE_REPOSITORIES: readonly OpenSourceRepository[] = [
-  { project: 'Angular', href: 'https://github.com/angular/angular' },
-  { project: 'NG-ZORRO', href: 'https://github.com/NG-ZORRO/ng-zorro-antd' },
-  { project: 'Spartan', href: 'https://github.com/spartan-ng/spartan' },
-  { project: 'Taiga UI', href: 'https://github.com/taiga-family/taiga-ui' },
-  { project: 'ng-select', href: 'https://github.com/ng-select/ng-select' },
-  { project: 'Marked', href: 'https://github.com/markedjs/marked' },
-  { project: 'Apache Magpie', href: 'https://github.com/apache/magpie' },
-  { project: 'Neo', href: 'https://github.com/neomjs/neo' },
-  { project: 'Stoobly Agent', href: 'https://github.com/Stoobly/stoobly-agent' },
-  { project: 'typescript-bridge', href: 'https://github.com/betterlib/typescript-bridge' },
-  { project: 'StockLlama', href: 'https://github.com/fukubie/StockLlama' },
-  { project: 'Distill', href: 'https://github.com/modelpath-dev/Distill' },
-  { project: 'Tailwind RTL Lint', href: 'https://github.com/danielmadii/tailwind-rtl-lint' },
-  { project: 'Octane', href: 'https://github.com/octanejs/octane' },
-  { project: 'ErrLens', href: 'https://github.com/BeyteFlow/errlens' },
-  { project: 'Datasette Dashboards', href: 'https://github.com/rclement/datasette-dashboards' },
+  { project: 'Angular', href: 'https://github.com/angular/angular/pull/72729' },
+  { project: 'NG-ZORRO', href: 'https://github.com/NG-ZORRO/ng-zorro-antd/pull/10122' },
+  { project: 'Spartan', href: 'https://github.com/spartan-ng/spartan/pull/1997' },
+  { project: 'Taiga UI', href: 'https://github.com/taiga-family/taiga-ui/pull/15701' },
+  { project: 'ng-select', href: 'https://github.com/ng-select/ng-select/issues/2943' },
+  { project: 'Marked', href: 'https://github.com/markedjs/marked/issues/4579' },
+  { project: 'Apache Magpie', href: 'https://github.com/apache/magpie/issues/3479' },
+  { project: 'Neo', href: 'https://github.com/neomjs/neo/pull/25424' },
+  { project: 'Stoobly Agent', href: 'https://github.com/Stoobly/stoobly-agent/pull/1079' },
+  { project: 'typescript-bridge', href: 'https://github.com/betterlib/typescript-bridge/pull/163' },
+  { project: 'StockLlama', href: 'https://github.com/fukubie/StockLlama/pull/411' },
+  { project: 'Distill', href: 'https://github.com/modelpath-dev/Distill/pull/141' },
+  { project: 'Tailwind RTL Lint', href: 'https://github.com/danielmadii/tailwind-rtl-lint/pull/22' },
+  { project: 'Octane', href: 'https://github.com/octanejs/octane/issues/3953' },
+  { project: 'ErrLens', href: 'https://github.com/BeyteFlow/errlens/pull/105' },
+  { project: 'Datasette Dashboards', href: 'https://github.com/rclement/datasette-dashboards/pull/464' },
 ];
