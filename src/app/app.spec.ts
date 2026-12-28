@@ -116,15 +116,15 @@ describe('App', () => {
     expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-proof-of-fit"]')?.textContent).toBe('Proof-of-Fit');
   });
 
-  it('keeps all nine projects in AI/FDE order with truthful scope labels', async () => {
+  it('prioritizes AI products while keeping all nine truthful project scope labels', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
     expect(cards.map(card => card.id)).toEqual([
-      'project-auvrez', 'project-proof-of-fit', 'project-lector', 'project-ozzlo',
-      'project-rolementor', 'project-lumina', 'project-devtoolbox', 'project-sigil', 'project-ltreee',
+      'project-lector', 'project-ozzlo', 'project-proof-of-fit', 'project-lumina',
+      'project-auvrez', 'project-rolementor', 'project-devtoolbox', 'project-sigil', 'project-ltreee',
     ]);
     const scope = (id: string) => compiled.querySelector('#project-' + id + ' .project-card__status')?.textContent?.trim();
     for (const id of ['ozzlo', 'lector']) {
@@ -149,7 +149,7 @@ describe('App', () => {
     }
   });
 
-  it('orders sections and rail links for AI/FDE positioning and removes forbidden copy', async () => {
+  it('orders sections and rail links for broad AI engineering positioning and removes misleading copy', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -162,10 +162,10 @@ describe('App', () => {
       .map(link => link.getAttribute('data-section'));
     expect(railSections).toEqual(sections.map(section => section.id));
 
-    expect(compiled.querySelector('.hero__eyebrow')?.textContent).toBe('AI engineer · agents, evals, deployment');
-    expect(compiled.querySelector('.hero__tagline')?.textContent).toBe('agent harnesses, eval systems, and the last mile');
+    expect(compiled.querySelector('.hero__eyebrow')?.textContent).toBe('AI Engineer · Applied AI & Product Engineering');
+    expect(compiled.querySelector('.hero__tagline')?.textContent).toBe('Building useful AI systems, end to end');
     expect(compiled.querySelector('.hero__reflection')?.textContent).toBe(
-      'I build agents that have to prove what they did: typed capabilities, approval gates, independent readback, and evidence a reviewer can check. My work sits in agent harnesses, eval design and retrieval, and I learn the deployment side by shipping it.',
+      'I build AI-powered software that turns models and data into practical products. My work spans language and multimodal models, retrieval, application development, and dependable deployment, with a focus on solving real problems.',
     );
     const heroEl = compiled.querySelector('#hero');
     const heroContent = (
@@ -179,13 +179,14 @@ describe('App', () => {
     }
     const heroLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.hero__actions a'));
     expect(heroLinks.map(link => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['See the agent work', '#project-auvrez'],
+      ['Explore selected work', '#projects'],
       ['Download the resume (PDF)', 'Mohamed%20Askar.pdf'],
     ]);
 
     expect(Array.from(compiled.querySelectorAll('.focus-card__title')).map(el => el.textContent?.trim())).toEqual([
-      'Agent systems', 'Eval and evidence', 'Retrieval',
+      'Applied AI & model integration', 'Data, search & retrieval', 'Full-stack product engineering', 'Reliable AI systems & delivery',
     ]);
+    expect(compiled.querySelector('.about__intro')?.textContent).toContain('4.5+ years of professional software engineering experience');
     expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing');
     const writingItems = Array.from(compiled.querySelectorAll('.writing-summary__item'));
     expect(writingItems.length).toBe(3);
@@ -198,8 +199,12 @@ describe('App', () => {
     expect(writingText).not.toContain('free');
     expect(writingText).not.toMatch(/\d/);
     expect(Array.from(compiled.querySelectorAll('.skill-group h3')).map(el => el.textContent?.trim())).toEqual([
-      'Agents and evals', 'Languages', 'Backend', 'Frontend', 'Infra and delivery',
+      'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
+    const skillsText = compiled.querySelector('#skills')?.textContent ?? '';
+    for (const capability of ['LLM APIs', 'Multimodal AI', 'RAG', 'PostgreSQL', 'Angular', 'GitHub Actions', 'Guardrails']) {
+      expect(skillsText).toContain(capability);
+    }
     expect(Array.from(compiled.querySelectorAll('.timeline__node')).map(node => node.id)).toEqual([
       'exp-agilysys', 'exp-zappyworks',
     ]);

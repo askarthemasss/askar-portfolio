@@ -1253,6 +1253,14 @@ svg text[fill="#8A8580" i] {
   margin: 0 auto 2rem;
 }
 
+.about__intro {
+  margin: 0 auto 1.5rem;
+  max-width: var(--content-wide);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--soft-black);
+}
+
 .focus__grid {
   max-width: var(--content-wide);
   margin: 0 auto;
@@ -1263,7 +1271,7 @@ svg text[fill="#8A8580" i] {
 
 @media (min-width: 820px) {
   .focus__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
 }

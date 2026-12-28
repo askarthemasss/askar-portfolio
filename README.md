@@ -1,6 +1,6 @@
 # Mohamed Askar — Portfolio
 
-Personal portfolio of **Mohamed Askar A** — AI Engineer · Forward Deployed Engineering.
+Personal portfolio of **Mohamed Askar A** — AI Engineer · Applied AI &amp; Product Engineering.
 
 - **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
 - **Live (Vercel mirror):** https://askar-codes.vercel.app
@@ -282,8 +282,7 @@ the `assets` array in `angular.json`.
 - **Resume PDF** — replace `Mohamed Askar.pdf` at the repo root (keep the filename).
 - **Writing posts** — see the Writing section above.
 
-Current content conventions: headline is “AI Engineer · Forward Deployed Engineering”, projects are ordered
-(Auvrez → Proof-of-Fit → lector → ozzlo → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee), skills lead with Agents and evals, and experience places Agilysys above Zappyworks. The
+Current content conventions: the headline is “AI Engineer · Applied AI & Product Engineering”. The focus areas cover applied AI, data and retrieval, full-stack products, and reliability. Projects prioritize AI products and knowledge systems (Lector → Ozzlo → Proof-of-Fit → Lumina → Auvrez → RoleMentor AI → AIToolbox → Sigil → LTReee), while keeping every existing anchor. Skills cover model integration, data, languages, product engineering and delivery; experience retains the actual roles at Agilysys and Zappyworks. The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
 static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
 its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez and Proof-of-Fit keep their local pilot scope in a muted footer note line on each card, after what the project does. Internal illustration IDs stay unchanged.
