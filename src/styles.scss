@@ -956,57 +956,6 @@ svg text[fill="#8A8580" i] {
   animation: textFadeUp 1.2s var(--ease-out) 1.9s forwards;
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 1.5rem auto 0;
-  opacity: 0;
-  animation: textFadeUp 1.2s var(--ease-out) 2.2s forwards;
-}
-
-.hero__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.65rem 1.35rem;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition: transform 0.22s var(--ease-out), background 0.22s var(--ease-out), border-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
-}
-
-.hero__cta:hover {
-  transform: translateY(-1px);
-}
-
-.hero__cta--primary {
-  background: var(--charcoal);
-  color: var(--warm-white);
-  border: 1px solid var(--charcoal);
-}
-
-.hero__cta--primary:hover {
-  background: var(--soft-black);
-  border-color: var(--soft-black);
-}
-
-.hero__cta--secondary {
-  background: var(--badge-bg);
-  color: var(--charcoal);
-  border: 1px solid var(--card-border-hover);
-}
-
-.hero__cta--secondary:hover {
-  border-color: var(--terracotta);
-  color: var(--terracotta-text);
-}
-
 .hero__scroll-prompt {
   position: absolute;
   bottom: clamp(14px, 2.5vh, 24px);
@@ -3338,7 +3287,7 @@ html.reveal-ready .reveal-item{opacity:0;transform:translateY(24px);transition:o
 html.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion: reduce){
   .reveal-item,html.reveal-ready .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
-  .hero__circle,.hero__eyebrow,.hero__name,.hero__tagline,.hero__reflection,.hero__actions,.hero__scroll-prompt,.hero__float-item,.hero__network-canvas{opacity:1!important;animation:none!important}
+  .hero__circle,.hero__eyebrow,.hero__name,.hero__tagline,.hero__reflection,.hero__scroll-prompt,.hero__float-item,.hero__network-canvas{opacity:1!important;animation:none!important}
   .draw-line{stroke-dashoffset:0!important;transition:none!important}
 }
 

@@ -177,11 +177,12 @@ describe('App', () => {
     for (const excluded of ['agilysys', 'hospitality', 'angular', 'frontend', 'five years', '5+ years', 'years of experience']) {
       expect(heroContent).not.toContain(excluded);
     }
-    const heroLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.hero__actions a'));
-    expect(heroLinks.map(link => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['Explore selected work', '#projects'],
-      ['Download the resume (PDF)', 'Mohamed%20Askar.pdf'],
-    ]);
+    // The hero should not repeat actions already offered by the journey
+    // navigation and dedicated resume section.
+    expect(heroEl?.querySelector('.hero__actions')).toBeNull();
+    expect(heroEl?.querySelector('a[href="#projects"], a[download]')).toBeNull();
+    expect(compiled.querySelector('.journey-rail a[href="#projects"]')).toBeTruthy();
+    expect(compiled.querySelector('.resume-section__fallback-link')?.getAttribute('href')).toBe('Mohamed%20Askar.pdf');
 
     expect(Array.from(compiled.querySelectorAll('.focus-card__title')).map(el => el.textContent?.trim())).toEqual([
       'Applied AI & model integration', 'Data, search & retrieval', 'Full-stack product engineering', 'Reliable AI systems & delivery',
