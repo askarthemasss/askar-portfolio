@@ -1735,6 +1735,16 @@ svg text[fill="#8A8580" i] {
   font-weight: 600;
 }
 
+.exp-award-pill a {
+  color: var(--terracotta-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.exp-award-pill a:hover {
+  color: var(--charcoal);
+}
+
 .exp-award-star {
   color: var(--terracotta-text);
   font-size: 0.72rem;
@@ -1757,7 +1767,7 @@ svg text[fill="#8A8580" i] {
 }
 
 .exp-card {
-  height: 100%;
+  height: auto;
   width: 100%;
   box-sizing: border-box;
   display: flex;
