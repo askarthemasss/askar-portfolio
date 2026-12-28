@@ -128,9 +128,10 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
     expect(cards.map(card => card.id)).toEqual([
-      'project-lector', 'project-ozzlo', 'project-proof-of-fit', 'project-lumina',
-      'project-auvrez', 'project-rolementor', 'project-devtoolbox', 'project-sigil', 'project-ltreee',
+      'project-devtoolbox', 'project-lector', 'project-ozzlo', 'project-proof-of-fit', 'project-lumina',
+      'project-auvrez', 'project-rolementor', 'project-sigil', 'project-ltreee',
     ]);
+    expect(compiled.querySelector('nav[aria-label="Jump to project"] a')?.getAttribute('href')).toBe('#project-devtoolbox');
     const scope = (id: string) => compiled.querySelector('#project-' + id + ' .project-card__status')?.textContent?.trim();
     for (const id of ['ozzlo', 'lector']) {
       expect(scope(id)).toBe('Private preview');

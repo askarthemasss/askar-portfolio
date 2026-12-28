@@ -85,6 +85,16 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
+    id: 'devtoolbox',
+    title: "AIToolbox",
+    availability: "Live website",
+    description:
+      "A developer and AI-tooling workspace with 129 browser utilities, 37 callable local deterministic MCP operations, four opt-in Social MCP operations, a resource catalog and reusable prompts. The static website and local MCP server run separately; connected AI hosts may process inputs and results under their own policies.",
+    stack: ["React","TypeScript","MCP"],
+    link: { href: "https://devtoolbox-hub.pages.dev", label: "Visit site" },
+    caption: "one toolbox for humans and agents",
+  },
+  {
     id: 'lector',
     title: "Lector",
     availability: "Private preview",
@@ -142,16 +152,6 @@ export const PROJECTS: readonly Project[] = [
       "An AI-assisted interview preparation platform that tailors practice conversations to role requirements and provides structured feedback.",
     link: { href: "https://rolementor.lovable.app", label: "Visit site" },
     caption: "a mirror made of questions",
-  },
-  {
-    id: 'devtoolbox',
-    title: "AIToolbox",
-    availability: "Live website",
-    description:
-      "A developer and AI-tooling workspace with 129 browser utilities, 37 callable local deterministic MCP operations, four opt-in Social MCP operations, a resource catalog and reusable prompts. The static website and local MCP server run separately; connected AI hosts may process inputs and results under their own policies.",
-    stack: ["React","TypeScript","MCP"],
-    link: { href: "https://devtoolbox-hub.pages.dev", label: "Visit site" },
-    caption: "one toolbox for humans and agents",
   },
   {
     id: 'sigil',
