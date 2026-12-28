@@ -236,8 +236,9 @@ describe('App', () => {
       expect(skillsText).toContain(capability);
     }
     expect(Array.from(compiled.querySelectorAll('.timeline__node')).map(node => node.id)).toEqual([
-      'exp-agilysys', 'exp-zappyworks',
+      'exp-zappyworks', 'exp-agilysys',
     ]);
+    expect(compiled.querySelector('#exp-agilysys .exp-award-pill a')?.getAttribute('href')).toContain('credly.com/badges/');
     expect(compiled.querySelector('.experience__note')?.textContent).toContain('1.3 years');
     expect(compiled.querySelector('#closing')?.textContent).toContain('askar · chennai');
     for (const id of ['contact-x', 'contact-youtube', 'contact-github', 'contact-email']) {

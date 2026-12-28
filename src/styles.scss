@@ -1526,20 +1526,18 @@ svg text[fill="#8A8580" i] {
 
 .experience__header {
   max-width: var(--content-wide);
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 0.65rem;
+}
+
+.experience__header .section-title {
+  margin-bottom: 0.8rem;
 }
 
 .experience__timeline {
   max-width: var(--content-wide);
   margin: 0 auto;
   position: relative;
-  padding-left: 54px;
-}
-
-@media (min-width: 768px) {
-  .experience__timeline {
-    padding-left: 64px;
-  }
+  padding-left: 40px;
 }
 
 .experience__note {
@@ -1558,28 +1556,19 @@ svg text[fill="#8A8580" i] {
 
 .timeline__thread {
   position: absolute;
-  left: 17.5px;
+  left: 13.5px;
   top: 0;
   bottom: 0;
   width: 1px;
   background: linear-gradient(to bottom,
-    var(--gold-dim),
-    var(--gold) 20%,
-    var(--gold) 80%,
-    var(--gold-dim)
-  );
+    var(--gold-dim), var(--gold) 20%, var(--gold) 80%, var(--gold-dim));
   opacity: 0.4;
-}
-
-@media (min-width: 768px) {
-  .timeline__thread {
-    left: 21.5px;
-  }
 }
 
 .timeline__node {
   position: relative;
-  margin-bottom: clamp(1.25rem, 2.5vh, 1.75rem);
+  min-width: 0;
+  margin-bottom: clamp(1rem, 2vh, 1.5rem);
 }
 
 .timeline__node:last-child {
@@ -1588,14 +1577,13 @@ svg text[fill="#8A8580" i] {
 
 .timeline__marker {
   position: absolute;
-  left: -54px;
+  left: -40px;
   top: 2px;
 }
 
-@media (min-width: 768px) {
-  .timeline__marker {
-    left: -64px;
-  }
+.timeline__marker svg {
+  width: 28px;
+  height: 28px;
 }
 
 .timeline__marker .node-circle {
@@ -1609,18 +1597,52 @@ svg text[fill="#8A8580" i] {
 }
 
 .timeline__content {
-  padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  align-content: start;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 900px) {
+  .experience__timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-left: 0;
+  }
+
+  .timeline__thread {
+    left: 17px;
+    right: 0;
+    top: 17.5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(to right,
+      var(--gold-dim), var(--gold) 20%, var(--gold) 80%, var(--gold-dim));
+  }
+
+  .timeline__node {
+    margin-bottom: 0;
+    padding-top: 2.55rem;
+  }
+
+  .timeline__marker {
+    top: 0;
+    left: 0;
+  }
+
+  .timeline__marker svg {
+    width: 36px;
+    height: 36px;
+  }
+
   .timeline__content {
-    grid-template-columns: 1.15fr 0.95fr;
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-    align-items: stretch;
+    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-glass);
   }
 }
 
@@ -1628,7 +1650,7 @@ svg text[fill="#8A8580" i] {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .timeline__period {
@@ -1684,6 +1706,8 @@ svg text[fill="#8A8580" i] {
   color: var(--charcoal);
   margin-top: 0.35rem;
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .exp-award-pill strong {
@@ -1709,12 +1733,13 @@ svg text[fill="#8A8580" i] {
 /* Right Illustration Module — Dimensional Architectural Card */
 .timeline__illustration {
   margin-top: 0;
-  height: 100%;
-  min-height: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   box-sizing: border-box;
   padding: 0;
   background: transparent;
@@ -3194,23 +3219,6 @@ svg text[fill="#8A8580" i] {
    RESPONSIVE REFINEMENTS
    ═══════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  .experience__timeline {
-    padding-left: 50px;
-  }
-
-  .timeline__marker {
-    left: -50px;
-  }
-
-  .timeline__thread {
-    left: 14px;
-  }
-
-  .timeline__marker svg {
-    width: 30px;
-    height: 30px;
-  }
-
   .skills__columns {
     gap: 2rem;
   }
