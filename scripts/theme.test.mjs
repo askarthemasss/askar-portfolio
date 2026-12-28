@@ -85,3 +85,29 @@ test('every writing page resolves OS dark before paint if storage is unavailable
     fake.assertTheme('dark');
   }
 });
+
+test('writing index, article summaries and share metadata stay consistent', async () => {
+  const { JSDOM } = await import('jsdom');
+  const root = new URL('../writing/', import.meta.url);
+  const archive = new JSDOM(readFileSync(new URL('index.html', root), 'utf8')).window.document;
+  const cards = Array.from(archive.querySelectorAll('.w-card[href]'));
+  assert.equal(cards.length, 13);
+  assert.equal(new Set(cards.map(card => card.getAttribute('href'))).size, cards.length);
+  for (const card of cards) {
+    const href = card.getAttribute('href');
+    assert.match(href, /^\.\/[a-z0-9-]+\/$/);
+    const page = new JSDOM(readFileSync(new URL(href + 'index.html', root), 'utf8')).window.document;
+    const summary = card.querySelector('.w-card__desc').textContent.trim();
+    assert.equal(page.querySelector('.post__summary').textContent.trim(), summary, href);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      assert.equal(page.querySelector(selector).getAttribute('content'), summary, `${href}: ${selector}`);
+    }
+    const jsonLd = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent);
+    assert.equal(jsonLd.description, summary, `${href}: structured description`);
+    assert.equal(page.querySelector('link[rel="canonical"]').href, 'https://askar-codes.pages.dev/writing/' + href.slice(2));
+    assert.match(page.querySelector('meta[property="og:image:alt"]').getAttribute('content'), /applied AI/i);
+  }
+  const shareImage = readFileSync(new URL('../og-image.png', import.meta.url));
+  assert.equal(shareImage.readUInt32BE(16), 1200);
+  assert.equal(shareImage.readUInt32BE(20), 630);
+});
