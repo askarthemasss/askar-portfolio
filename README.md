@@ -235,6 +235,26 @@ It cannot prove the platform routing engine's behavior. The live smoke rejects
 any cross-origin redirect, verifies real HTTP 200 responses and 404s, and
 confirms Cloudflare canonical metadata on each host.
 
+### Optional responsive browser regression
+
+After the production build, run the local-only browser check with Python Playwright
+and Chromium installed:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/check-responsive.py
+```
+
+Use `--browser /path/to/chromium` to supply an existing executable. It checks all
+15 sitemap routes and a real local 404 at eight representative viewports from
+320 to 1920 pixels, including short landscape, alternate light/dark themes and
+reduced motion. It asserts the visible content boundaries (rather than relying
+on clipped body overflow), chronological experience positioning, icon-chip
+counts, modal open/download/close/focus and the direct PDF fallback without
+JavaScript. Only the loopback build is requested; third-party resources are
+blocked. This is an optional development check, not a production dependency.
+
 ## Writing section
 
 `/writing/` is a static section (index plus 13 posts, mostly LangChain and
