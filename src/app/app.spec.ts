@@ -202,21 +202,20 @@ describe('App', () => {
     expect(Array.from(compiled.querySelectorAll('.skill-group h3')).map(el => el.textContent?.trim())).toEqual([
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
-    const openSourceCards = Array.from(compiled.querySelectorAll('.open-source__item'));
-    expect(openSourceCards.length).toBe(14);
-    const byProject = (project: string) => openSourceCards.find(card => card.querySelector('.open-source__project')?.textContent === project);
-    expect(byProject('Stoobly Agent')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
-    expect(byProject('Angular')?.querySelector('.open-source__status')?.textContent).toBe('Submitted PR');
-    expect(byProject('Marked')?.querySelector('.open-source__status')?.textContent).toBe('Report resolved');
-    expect(byProject('Marked')?.querySelector('.open-source__resolution')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/pull/4580');
-    expect(byProject('Distill')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
-    expect(byProject('Neo')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
-    expect(byProject('Apache Magpie')?.querySelector('.open-source__resolution')?.getAttribute('href')).toBe('https://github.com/apache/magpie/pull/3510');
-    const primaryLinks = openSourceCards.map(card => card.querySelector<HTMLAnchorElement>('.open-source__link'));
-    expect(new Set(primaryLinks.map(link => link?.href)).size).toBe(openSourceCards.length);
-    for (const link of primaryLinks) {
-      expect(link?.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(pull|issues)\/\d+$/);
-      expect(link?.rel).toContain('noopener');
+    const repositoryLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.open-source__link'));
+    expect(repositoryLinks.length).toBe(16);
+    expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
+    const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
+    expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular');
+    expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd');
+    expect(byProject('Marked')?.getAttribute('href')).toBe('https://github.com/markedjs/marked');
+    expect(byProject('Apache Magpie')?.getAttribute('href')).toBe('https://github.com/apache/magpie');
+    expect(compiled.querySelector('.open-source__status, .open-source__resolution')).toBeNull();
+    for (const link of repositoryLinks) {
+      expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/);
+      expect(link.rel).toContain('noopener');
+      expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+      expect(link.textContent?.trim()).not.toBe('');
     }
     const skillsText = compiled.querySelector('#skills')?.textContent ?? '';
     for (const capability of ['LLM APIs', 'Multimodal AI', 'RAG', 'PostgreSQL', 'Angular', 'GitHub Actions', 'Guardrails']) {

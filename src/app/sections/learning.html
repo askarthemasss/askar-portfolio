@@ -17,22 +17,22 @@
     <div class="open-source" id="open-source" aria-labelledby="open-source-title">
       <header class="open-source__header reveal-group">
         <h3 id="open-source-title" class="open-source__title reveal-item">Selected open-source contributions</h3>
-        <p class="open-source__intro reveal-item">I contribute reproducible bug reports, focused fixes, regression tests and documentation. These links go directly to the upstream work; proposed changes are distinguished from merged work.</p>
+        <p class="open-source__intro reveal-item">Selected projects I have contributed to through bug reports, fixes, tests and documentation.</p>
       </header>
       <ul class="open-source__list reveal-group">
-        @for (item of contributions; track item.href) {
+        @for (item of repositories; track item.href) {
           <li class="open-source__item reveal-item">
-            <div class="open-source__meta">
+            <a class="open-source__link" [href]="item.href" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12,2 C6.5,2 2,6.5 2,12 C2,16.4 4.9,20.1 8.8,21.4 C9.3,21.5 9.5,21.2 9.5,20.9 L9.5,19.1 C6.7,19.7 6.1,17.8 6.1,17.8 C5.7,16.8 5,16.5 5,16.5 C4.1,15.9 5.1,15.9 5.1,15.9 C6.1,16 6.6,16.9 6.6,16.9 C7.5,18.4 9,17.9 9.5,17.6 C9.6,17 9.9,16.5 10.1,16.3 C7.8,16 5.4,15.1 5.4,11.3 C5.4,10.3 5.8,9.5 6.4,8.8 C6.3,8.6 5.9,7.6 6.5,6.3 C6.5,6.3 7.3,6 9.5,7.3 C10.3,7.1 11.2,7 12,7 C12.8,7 13.7,7.1 14.5,7.3 C16.7,6 17.5,6.3 17.5,6.3 C18.1,7.6 17.7,8.6 17.6,8.8 C18.2,9.5 18.6,10.3 18.6,11.3 C18.6,15.1 16.2,16 13.9,16.2 C14.2,16.5 14.5,17.1 14.5,18 L14.5,20.9 C14.5,21.2 14.7,21.5 15.2,21.4 C19.1,20.1 22,16.4 22,12 C22,6.5 17.5,2 12,2Z"
+                    fill="none" stroke="currentColor" stroke-width="0.9" />
+                </svg>
               <span class="open-source__project">{{ item.project }}</span>
-              <span class="open-source__status">{{ item.status }}</span>
-            </div>
-            <a class="open-source__link" [href]="item.href" target="_blank" rel="noopener">{{ item.title }} <span aria-hidden="true">↗</span></a>
-            @if (item.resolution; as resolution) {
-              <a class="open-source__resolution" [href]="resolution.href" target="_blank" rel="noopener">{{ resolution.label }} <span aria-hidden="true">↗</span></a>
-            }
+              <span class="open-source__arrow" aria-hidden="true">↗</span>
+            </a>
           </li>
         }
       </ul>
-      <p class="open-source__footer">Status verified on <time datetime="2026-12-29">29 Dec 2026</time>. <a href="https://github.com/askarthemasss" target="_blank" rel="noopener">More activity on GitHub ↗</a></p>
     </div>
   </section>

@@ -2555,8 +2555,7 @@ svg text[fill="#8A8580" i] {
   font-weight: 400;
 }
 
-.open-source__intro,
-.open-source__footer {
+.open-source__intro {
   margin-top: 0.45rem;
   color: var(--soft-black);
   font-size: 0.85rem;
@@ -2564,69 +2563,53 @@ svg text[fill="#8A8580" i] {
 }
 
 .open-source__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   list-style: none;
   padding: 0;
-  gap: 0.65rem;
-}
-
-@media (min-width: 680px) {
-  .open-source__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  gap: 0.55rem;
 }
 
 .open-source__item {
   min-width: 0;
-  padding: 0.8rem 1rem;
-  background: var(--card-glass);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  max-width: 100%;
 }
 
-.open-source__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem;
+.open-source__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--card-glass);
+  color: var(--soft-black);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.open-source__link:hover,
+.open-source__link:focus-visible {
+  border-color: var(--terracotta-text);
+  color: var(--charcoal);
+}
+
+.open-source__link svg {
+  flex: none;
 }
 
 .open-source__project {
-  font-weight: 500;
-  font-size: 0.9rem;
-  color: var(--soft-black);
-}
-
-.open-source__status {
-  font-size: 0.72rem;
-  color: var(--terracotta-text);
-  border: 1px solid var(--card-border);
-  border-radius: 5px;
-  padding: 0.18rem 0.42rem;
-}
-
-.open-source__link,
-.open-source__resolution,
-.open-source__footer a {
-  color: var(--terracotta-text);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 
-.open-source__resolution {
-  font-size: 0.75rem;
-}
-
-.open-source__footer {
-  margin-top: 0.85rem;
+.open-source__arrow {
+  color: var(--terracotta-text);
+  flex: none;
+  font-size: 0.8rem;
 }
 
 .learning__intro {
