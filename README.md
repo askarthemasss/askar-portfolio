@@ -3,7 +3,7 @@
 Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
 
 - **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
-- **Legacy Vercel URL (temporary redirect active):** https://askar-codes.vercel.app
+- **Live (Vercel mirror):** https://askar-codes.vercel.app
 
 The site presents experience, skills, projects, learning/writing and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
@@ -23,7 +23,7 @@ The project gallery keeps every project deep link (`#project-…`) and its origi
 | Rendering | Static prerender (`outputMode: "static"`) + incremental hydration |
 | Tests | Vitest via `@angular/build:unit-test`, Node theme tests and HTTP smoke |
 | CI/CD | GitHub Actions · dual Node matrix, static build and verification | 
-| Hosting | Cloudflare Pages (primary); legacy Vercel URL retained with verified temporary redirect |
+| Hosting | Cloudflare Pages (canonical) and Vercel (independent static mirror) |
 
 ### Why Angular 22, and how it is used
 
@@ -56,8 +56,7 @@ flowchart TB
   Angular --> Build
   CI["GitHub Actions · Node 22 + 24 · tests + smoke"] --> Build
   Build --> Pages["Cloudflare Pages · canonical"]
-  Build --> Preview["Vercel · static previews"]
-  Legacy["Legacy Vercel host"] -->|"307 redirect"| Pages
+  Build --> Mirror["Vercel · mirror and previews"]
   Pages --> HTML["Prerendered HTML · available without JS"]
   HTML --> Hydrate["Client hydration · signals + browser behaviours"]
   Hydrate --> Local["Local theme preference"]
@@ -180,19 +179,17 @@ branch protection, private reporting or advisory alerts are configured.
 ## Deployment
 
 Production's primary and canonical URL is https://askar-codes.pages.dev
-(Cloudflare Pages). The existing https://askar-codes.vercel.app URL is retained
-for old links. The checked-in `vercel.json` now configures a reversible, temporary
-HTTP 307 redirect only for that exact host, with the original path captured
-into the fixed Cloudflare destination. Other Vercel preview/deployment hosts
-retain the existing static-file, header and true-404 behavior.
+(Cloudflare Pages). The Vercel URL https://askar-codes.vercel.app also serves the
+same static portfolio independently; it is not configured to redirect visitors
+to Cloudflare. Canonical URLs and the sitemap continue pointing to Cloudflare
+to avoid competing SEO identities.
 
-**Rollout status (2026-12-27):** The legacy Vercel URL now returns HTTP 307
-to the Cloudflare canonical host. Live checks confirmed `/` and
-`/writing/?ref=legacy-verify`, preserving both the nested path and query;
-these representative checks do not claim every route was exercised. No paid
-upgrade, project deletion, manual deployment, or domain change was performed.
+The previously configured exact-host HTTP 307 redirect has been removed from
+`vercel.json`. Both hosts require a successful Git deployment for the latest
+configuration to take effect; check the live endpoints using the smoke commands
+below. No paid upgrade, domain change, or manual deployment is required.
 
-Vercel configuration for the remaining preview/deployment hosts:
+Vercel configuration for the mirror and preview/deployment hosts:
 
 - Framework preset: **Other** (`framework: null`): the Angular build is prerendered,
   with no client-side router.
@@ -211,21 +208,16 @@ Vercel configuration for the remaining preview/deployment hosts:
 
 Existing automatic Cloudflare and Vercel Git integrations normally build from
 `main` (Vercel also builds previews), subject to provider limits.
-When the redirect is active, legacy-host requests for unknown paths will
-redirect to the corresponding Cloudflare path, which returns a genuine HTTP 404.
-Cloudflare and the Vercel static preview/deployment routes serve the copied
+Cloudflare and the Vercel mirror/preview/deployment routes serve the copied
 `public/404.html` for unknown paths rather than falling back to Angular home. See
 [Cloudflare Pages serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
 and [Vercel custom 404 pages](https://vercel.com/docs/routing/custom-404-pages).
 The canonical URLs still point to Cloudflare Pages.
 
-After the redirect deploys, run the strict read-only HTTP smoke checks (canonical
-Cloudflare contents plus the exact legacy-host 307 redirect and path destination).
+After deployment, run the strict read-only HTTP smoke checks against both independent hosts.
 
 ```bash
 npm run smoke:deployment
-# While the old Vercel mirror remains live (before the redirect activates):
-npm run smoke:deployment -- --legacy-mirror
 # Check an accessible static preview or the canonical host independently:
 npm run smoke:deployment -- https://askar-codes.pages.dev
 ```
@@ -237,9 +229,10 @@ The checks verify every sitemap path, canonical URLs, resume, local JS/CSS
 bundles and missing page/article/asset responses. For a local build artifact
 check, run `npm run build && npm run smoke:deployment -- --local`. The local
 fixture serves existing files and the static 404 on loopback and asserts the
-redirect rule's host/pattern/path/status. It cannot prove the platform routing
-engine's behavior or query preservation. The strict live smoke reports whether
-a sample query survives and does not claim preservation before verification.
+absence of redirect rules while preserving static-file routing, headers and 404s.
+It cannot prove the platform routing engine's behavior. The live smoke rejects
+any cross-origin redirect, verifies real HTTP 200 responses and 404s, and
+confirms Cloudflare canonical metadata on each host.
 
 ## Writing section
 
