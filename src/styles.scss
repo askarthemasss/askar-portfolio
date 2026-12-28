@@ -3280,6 +3280,7 @@ html.reveal-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
    The transition itself is driven by .is-drawn (see initDrawLines). */
 html:not(.reveal-ready) .draw-line{stroke-dashoffset:0}
 
-/* Keep the direct PDF link available; only offer the enhanced modal button
-   after its own usable native-dialog controls have been installed. */
+/* Show one action at a time. The direct PDF fallback only disappears
+   after native-dialog controls are installed, and reappears if opening fails. */
 html:not(.resume-ready) .resume-open-btn{display:none}
+html.resume-ready .resume-section__fallback{display:none}

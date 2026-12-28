@@ -111,3 +111,10 @@ test('writing index, article summaries and share metadata stay consistent', asyn
   assert.equal(shareImage.readUInt32BE(16), 1200);
   assert.equal(shareImage.readUInt32BE(20), 630);
 });
+
+
+test('resume controls show exactly one section action, preserving the direct PDF fallback', () => {
+  const stylesheet = readFileSync(new URL('../src/styles.scss', import.meta.url), 'utf8');
+  assert.match(stylesheet, /html:not\(\.resume-ready\)\s+\.resume-open-btn\s*\{\s*display:\s*none\s*;?\s*\}/);
+  assert.match(stylesheet, /html\.resume-ready\s+\.resume-section__fallback\s*\{\s*display:\s*none\s*;?\s*\}/);
+});

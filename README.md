@@ -127,9 +127,10 @@ Two details matter here:
 - **No `<noscript>` inside hydrated components.** A `<noscript>` fallback inside the resume
   component rendered as elements during prerender but as a text node in the browser, which
   failed hydration (NG0500) and silently killed every scroll behaviour. The no-JS resume
-  download remains a normal visible link, independent of JavaScript, the native
-  dialog and decorative animation. The View Resume button is enabled only after
-  its own native-dialog controls are installed; animation failures are isolated
+  download remains a normal link when JavaScript or native dialog support is unavailable.
+  Once the native-dialog controls are installed, View Resume is the sole visible
+  section action and Download remains inside the dialog. If opening fails, the direct
+  link reappears and receives focus; animation failures are isolated
   from the resume and journey navigation, including the rail’s active section,
   accessible current-location marker and scroll progress.
 - **Critical-CSS inlining is disabled** (`optimization.styles.inlineCritical: false`).
