@@ -271,7 +271,7 @@ the `assets` array in `angular.json`.
 ## Updating content
 
 - **Projects, skills, social links, learning cards** — edit the typed arrays in
-  `src/app/portfolio-data.ts`. A new project also needs a themed SVG case in the
+  `src/app/portfolio-data.ts`. Curated upstream contribution links and verified status labels live in `src/app/open-source-data.ts`. A new project also needs a themed SVG case in the
   `@switch` in `src/app/sections/projects.html` (and a new skill icon case in
   `skills.html`), matching the existing illustration style.
 - **Hero, about, experience, resume copy** — edit the templates in

@@ -1,16 +1,38 @@
 <section id="learning" tabindex="-1" class="learning">
     <div class="learning__header reveal-group">
       <button type="button" class="journey-waypoint journey-waypoint--left" data-section="learning"
-        aria-label="Writing" aria-expanded="false" aria-controls="waypoint-message-learning">
+        aria-label="Writing and open source" aria-expanded="false" aria-controls="waypoint-message-learning">
         <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message" id="waypoint-message-learning">technical writing, open source &amp; developer tools</span>
+        <span class="journey-waypoint__message" id="waypoint-message-learning">technical writing and open-source contributions</span>
       </button>
-      <h2 class="section-title reveal-item" id="learning-title">Writing</h2>
+      <h2 class="section-title reveal-item" id="learning-title">Writing &amp; open source</h2>
     </div>
 
     <ul class="writing-summary reveal-group">
-      <li class="writing-summary__item reveal-item">Technical writing on agent harnesses, eval design, retrieval quality and the deployment side of AI systems — <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X @askarthemass</a> and <a href="https://www.youtube.com/@askarcodes" target="_blank" rel="noopener">YouTube @askarcodes</a>.</li>
-      <li class="writing-summary__item reveal-item">Open source on <a href="https://github.com/askarthemasss" target="_blank" rel="noopener">github.com/askarthemasss</a>, with recent PRs to anthropics/skills and spartan-ng.</li>
-      <li class="writing-summary__item reveal-item">Developer tools directory at <a href="https://devtoolbox-hub.pages.dev" target="_blank" rel="noopener">devtoolbox-hub.pages.dev</a>.</li>
+      <li class="writing-summary__item reveal-item"><strong>Technical writing.</strong> Practical explanations of AI application architecture, model integration, structured outputs, RAG, Python and SQL, and forward-deployed engineering. <a href="writing/">Browse the article archive</a>.</li>
+      <li class="writing-summary__item reveal-item"><strong>Engineering notes.</strong> I share concepts, implementation notes and lessons from building software on <a href="https://x.com/askarthemass" target="_blank" rel="noopener">X @askarthemass</a> and <a href="https://www.youtube.com/@askarcodes" target="_blank" rel="noopener">YouTube @askarcodes</a>.</li>
+      <li class="writing-summary__item reveal-item"><strong>Developer resources.</strong> <a href="https://devtoolbox-hub.pages.dev" target="_blank" rel="noopener">AIToolbox</a> brings everyday utilities, AI resources, and local MCP tools into one workspace.</li>
     </ul>
+
+    <div class="open-source" id="open-source" aria-labelledby="open-source-title">
+      <header class="open-source__header reveal-group">
+        <h3 id="open-source-title" class="open-source__title reveal-item">Selected open-source contributions</h3>
+        <p class="open-source__intro reveal-item">I contribute reproducible bug reports, focused fixes, regression tests and documentation. These links go directly to the upstream work; proposed changes are distinguished from merged work.</p>
+      </header>
+      <ul class="open-source__list reveal-group">
+        @for (item of contributions; track item.href) {
+          <li class="open-source__item reveal-item">
+            <div class="open-source__meta">
+              <span class="open-source__project">{{ item.project }}</span>
+              <span class="open-source__status">{{ item.status }}</span>
+            </div>
+            <a class="open-source__link" [href]="item.href" target="_blank" rel="noopener">{{ item.title }} <span aria-hidden="true">↗</span></a>
+            @if (item.resolution; as resolution) {
+              <a class="open-source__resolution" [href]="resolution.href" target="_blank" rel="noopener">{{ resolution.label }} <span aria-hidden="true">↗</span></a>
+            }
+          </li>
+        }
+      </ul>
+      <p class="open-source__footer">Status verified on <time datetime="2026-12-29">29 Dec 2026</time>. <a href="https://github.com/askarthemasss" target="_blank" rel="noopener">More activity on GitHub ↗</a></p>
+    </div>
   </section>

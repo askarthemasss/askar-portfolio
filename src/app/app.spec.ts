@@ -187,20 +187,34 @@ describe('App', () => {
       'Applied AI & model integration', 'Data, search & retrieval', 'Full-stack product engineering', 'Reliable AI systems & delivery',
     ]);
     expect(compiled.querySelector('.about__intro')?.textContent).toContain('4.5+ years of professional software engineering experience');
-    expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing');
+    expect(compiled.querySelector('#learning-title')?.textContent?.trim()).toBe('Writing & open source');
     const writingItems = Array.from(compiled.querySelectorAll('.writing-summary__item'));
     expect(writingItems.length).toBe(3);
-    expect(writingItems[0].textContent).toContain('X @askarthemass');
-    expect(writingItems[0].textContent).toContain('YouTube @askarcodes');
-    expect(writingItems[1].textContent).toContain('github.com/askarthemasss');
-    expect(writingItems[2].textContent).toContain('Developer tools directory');
+    expect(writingItems[0].querySelector('a')?.getAttribute('href')).toBe('writing/');
+    expect(writingItems[1].textContent).toContain('X @askarthemass');
+    expect(writingItems[1].textContent).toContain('YouTube @askarcodes');
+    expect(writingItems[2].textContent).toContain('AIToolbox');
     const writingText = compiled.querySelector('#learning')?.textContent?.toLowerCase() ?? '';
     expect(writingText).not.toContain('in public');
     expect(writingText).not.toContain('free');
-    expect(writingText).not.toMatch(/\d/);
+    expect(writingText).not.toMatch(/lesson\s*\d+/);
     expect(Array.from(compiled.querySelectorAll('.skill-group h3')).map(el => el.textContent?.trim())).toEqual([
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
+    const openSourceCards = Array.from(compiled.querySelectorAll('.open-source__item'));
+    expect(openSourceCards.length).toBe(12);
+    const byProject = (project: string) => openSourceCards.find(card => card.querySelector('.open-source__project')?.textContent === project);
+    expect(byProject('Stoobly Agent')?.querySelector('.open-source__status')?.textContent).toBe('Merged PR');
+    expect(byProject('Angular')?.querySelector('.open-source__status')?.textContent).toBe('Submitted PR');
+    expect(byProject('Marked')?.querySelector('.open-source__status')?.textContent).toBe('Report resolved');
+    expect(byProject('Marked')?.querySelector('.open-source__resolution')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/pull/4580');
+    expect(byProject('Aiogoogle')?.querySelector('.open-source__status')?.textContent).toBe('Bug report');
+    const primaryLinks = openSourceCards.map(card => card.querySelector<HTMLAnchorElement>('.open-source__link'));
+    expect(new Set(primaryLinks.map(link => link?.href)).size).toBe(openSourceCards.length);
+    for (const link of primaryLinks) {
+      expect(link?.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(pull|issues)\/\d+$/);
+      expect(link?.rel).toContain('noopener');
+    }
     const skillsText = compiled.querySelector('#skills')?.textContent ?? '';
     for (const capability of ['LLM APIs', 'Multimodal AI', 'RAG', 'PostgreSQL', 'Angular', 'GitHub Actions', 'Guardrails']) {
       expect(skillsText).toContain(capability);
