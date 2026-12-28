@@ -129,7 +129,7 @@ Two details matter here:
   failed hydration (NG0500) and silently killed every scroll behaviour. The no-JS resume
   download remains a normal link when JavaScript or native dialog support is unavailable.
   Once the native-dialog controls are installed, View Resume is the sole visible
-  section action and Download remains inside the dialog. If opening fails, the direct
+  section action in a compact title-and-button row, and Download remains inside the dialog. If opening fails, the direct
   link reappears and receives focus; animation failures are isolated
   from the resume and journey navigation, including the rail’s active section,
   accessible current-location marker and scroll progress.

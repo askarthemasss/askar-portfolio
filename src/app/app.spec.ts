@@ -34,7 +34,8 @@ describe('App', () => {
     // (project SVG draw-in, journey line, resume modal).
     expect(compiled.querySelector('noscript')).toBeNull();
     expect(compiled.querySelector('.resume-section__fallback-link')).toBeTruthy();
-    expect(compiled.querySelector('#resume-open-btn')).toBeTruthy();
+    expect(compiled.querySelector('#resume .resume-section__row #resume-open-btn')).toBeTruthy();
+    expect(compiled.querySelector('#resume .resume-section__row #resume-title')?.textContent).toBe('Resume');
     expect(compiled.querySelectorAll('#resume-modal a[download]').length).toBe(1);
     expect(compiled.querySelector('#resume-modal a[download]')?.getAttribute('href')).toBe(
       compiled.querySelector('.resume-section__fallback-link')?.getAttribute('href'),
