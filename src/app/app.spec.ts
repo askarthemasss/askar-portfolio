@@ -84,42 +84,46 @@ describe('App', () => {
     expect(compiled.textContent).not.toContain('never-error edge caching');
   });
 
-  it('showcases Auvrez with a local-only scope, source link, and dedicated illustration', async () => {
+  it('showcases Auvrez with a local-only footer note, source link, and dedicated illustration', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const card = compiled.querySelector('#project-auvrez');
     expect(card?.querySelector('h3')?.textContent).toBe('Auvrez');
-    expect(card?.textContent).toContain('independent readback');
-    expect(card?.textContent).toContain('local pilot, not a hosted service');
+    expect(card?.querySelector('.project-card__description')?.textContent).toContain('independent readback');
+    expect(card?.querySelector('.project-card__description')?.textContent).not.toContain('not a hosted service');
+    expect(card?.querySelector('.project-card__note')?.textContent).toBe('Local pilot, not a hosted service.');
     expect(card?.querySelector('a')?.getAttribute('href')).toBe('https://github.com/askarthemasss/auvrez');
     expect(card?.querySelector('svg.project-illu')).toBeTruthy();
     expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-auvrez"]')?.textContent).toBe('Auvrez');
   });
-  it('showcases Proof-of-Fit’s verified local AI capabilities with its public source and illustration', async () => {
+
+  it('showcases Proof-of-Fit’s verified local AI capabilities with a muted pilot footer note', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const card = compiled.querySelector('#project-proof-of-fit');
     expect(card?.querySelector('h3')?.textContent).toBe('Proof-of-Fit');
-    expect(card?.textContent).toContain('local hybrid search and reranking');
-    expect(card?.textContent).toContain('approval-bound scripted MCP tools');
-    expect(card?.textContent).toContain('tenant-scoped vector memory');
-    expect(card?.textContent).toContain('not a hosted service or a live LLM evaluator');
+    expect(card?.querySelector('.project-card__description')?.textContent).toContain('local hybrid search and reranking');
+    expect(card?.querySelector('.project-card__description')?.textContent).toContain('approval-bound scripted MCP tools');
+    expect(card?.querySelector('.project-card__description')?.textContent).toContain('tenant-scoped vector memory');
+    expect(card?.querySelector('.project-card__description')?.textContent).not.toContain('not a hosted service');
+    expect(card?.querySelector('.project-card__note')?.textContent).toContain('not a hosted service or a live LLM evaluator');
     expect(card?.querySelector('a')?.getAttribute('href')).toBe('https://github.com/askarthemasss/proof-of-fit');
     expect(card?.querySelector('svg.project-illu')).toBeTruthy();
     expect(compiled.querySelector('nav[aria-label="Jump to project"] a[href="#project-proof-of-fit"]')?.textContent).toBe('Proof-of-Fit');
   });
-  it('keeps all nine projects in a consistent, truthful and keyboard-accessible gallery', async () => {
+
+  it('keeps all nine projects in AI/FDE order with truthful scope labels', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const cards = Array.from(compiled.querySelectorAll<HTMLElement>('.project-card'));
     expect(cards.map(card => card.id)).toEqual([
-      'project-ozzlo', 'project-lector', 'project-auvrez', 'project-proof-of-fit',
+      'project-auvrez', 'project-proof-of-fit', 'project-lector', 'project-ozzlo',
       'project-rolementor', 'project-lumina', 'project-devtoolbox', 'project-sigil', 'project-ltreee',
     ]);
     const scope = (id: string) => compiled.querySelector('#project-' + id + ' .project-card__status')?.textContent?.trim();
@@ -143,5 +147,52 @@ describe('App', () => {
         expect(action.getAttribute('rel')).toContain('noopener');
       }
     }
+  });
+
+  it('orders sections and rail links for AI/FDE positioning and removes forbidden copy', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const sections = Array.from(compiled.querySelectorAll<HTMLElement>('main section'));
+    expect(sections.map(section => section.id)).toEqual([
+      'hero', 'about', 'projects', 'learning', 'skills', 'resume', 'experience', 'closing',
+    ]);
+    const railSections = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.journey-rail a'))
+      .map(link => link.getAttribute('data-section'));
+    expect(railSections).toEqual(sections.map(section => section.id));
+
+    expect(compiled.querySelector('.hero__eyebrow')?.textContent).toBe('ai engineer · forward deployed engineering');
+    expect(compiled.querySelector('.hero__tagline')?.textContent).toBe('agent systems, evals, and the last mile');
+    const heroLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.hero__actions a'));
+    expect(heroLinks.map(link => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
+      ['See the agent work', '#project-auvrez'],
+      ['Download the resume (PDF)', 'Mohamed%20Askar.pdf'],
+    ]);
+
+    expect(Array.from(compiled.querySelectorAll('.focus-card__title')).map(el => el.textContent?.trim())).toEqual([
+      'Agent systems', 'Eval and evidence', 'Deployment',
+    ]);
+    expect(compiled.querySelectorAll('.writing-summary__item').length).toBe(3);
+    expect(Array.from(compiled.querySelectorAll('.skill-group h3')).map(el => el.textContent?.trim())).toEqual([
+      'Agents and evals', 'Languages', 'Backend', 'Frontend', 'Infra and delivery',
+    ]);
+    expect(Array.from(compiled.querySelectorAll('.timeline__node')).map(node => node.id)).toEqual([
+      'exp-agilysys', 'exp-zappyworks',
+    ]);
+    expect(compiled.querySelector('.experience__note')?.textContent).toContain('1.3 years');
+    expect(compiled.querySelector('#closing')?.textContent).toContain('askar · chennai');
+    for (const id of ['contact-x', 'contact-youtube', 'contact-github', 'contact-email']) {
+      expect(compiled.querySelector('#' + id)).toBeTruthy();
+    }
+
+    const text = compiled.textContent?.toLowerCase() ?? '';
+    expect(text).not.toContain('senior frontend developer');
+    expect(text).not.toContain('in public');
+    expect(text).not.toContain('free lessons');
+    expect(text).not.toMatch(/lesson\s*\d+/);
+    expect(text).not.toContain('learning .net');
+    expect(text).not.toContain('.net core');
+    expect(text).not.toContain('99.99% uptime');
   });
 });
