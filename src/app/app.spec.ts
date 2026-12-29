@@ -215,8 +215,8 @@ describe('App', () => {
     ]);
     const repositoryLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.open-source__link'));
     expect(repositoryLinks.length).toBe(19);
-    expect(repositoryLinks.slice(0, 10).map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
-      'Angular', 'Neo', 'Stoobly Agent', 'typescript-bridge', 'StockLlama', 'Distill', 'DevStarter', 'Tailwind RTL Lint', 'Chunk Reload', 'Oopsdex',
+    expect(repositoryLinks.slice(0, 11).map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
+      'Angular', 'Neo', 'Stoobly Agent', 'typescript-bridge', 'StockLlama', 'Distill', 'DevStarter', 'Tailwind RTL Lint', 'Chunk Reload', 'Oopsdex', 'ErrLens',
     ]);
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
     const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
