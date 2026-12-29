@@ -91,7 +91,7 @@ def main():
                         assert page.locator(".project-card").count() == 9
                         assert page.locator(".project-card").first.get_attribute("id") == "project-devtoolbox"
                         assert page.locator(".skill-group__icon").count() == 42
-                        assert page.locator(".open-source__link").count() == 16
+                        assert page.locator(".open-source__link").count() == 18
                         assert page.locator(".writing-link").count() == 4
                         left, right = (page.locator("#exp-zappyworks").bounding_box(),
                                        page.locator("#exp-agilysys").bounding_box())
