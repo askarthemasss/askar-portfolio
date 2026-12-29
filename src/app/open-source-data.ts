@@ -1,4 +1,4 @@
-/** Selected upstream contributions, linked to their authored PR or issue. */
+/** Selected upstream contributions, linked to their authored PR, issue or official contributor record. */
 export interface OpenSourceRepository {
   readonly project: string;
   readonly href: string;
@@ -12,7 +12,7 @@ export const OPEN_SOURCE_REPOSITORIES: readonly OpenSourceRepository[] = [
   { project: 'ng-select', href: 'https://github.com/ng-select/ng-select/issues/2943' },
   { project: 'Marked', href: 'https://github.com/markedjs/marked/issues/4579' },
   { project: 'Apache Magpie', href: 'https://github.com/apache/magpie/issues/3479' },
-  { project: 'Neo', href: 'https://github.com/neomjs/neo/pull/25424' },
+  { project: 'Neo', href: 'https://neomjs.com/badges/askarthemasss-59427434/' },
   { project: 'Stoobly Agent', href: 'https://github.com/Stoobly/stoobly-agent/pull/1079' },
   { project: 'typescript-bridge', href: 'https://github.com/betterlib/typescript-bridge/pull/163' },
   { project: 'StockLlama', href: 'https://github.com/fukubie/StockLlama/pull/411' },
