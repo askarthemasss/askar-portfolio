@@ -214,12 +214,16 @@ describe('App', () => {
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
     const repositoryLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.open-source__link'));
-    expect(repositoryLinks.length).toBe(18);
+    expect(repositoryLinks.length).toBe(19);
+    expect(repositoryLinks.slice(0, 10).map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
+      'Angular', 'Neo', 'Stoobly Agent', 'typescript-bridge', 'StockLlama', 'Distill', 'DevStarter', 'Tailwind RTL Lint', 'Chunk Reload', 'Oopsdex',
+    ]);
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
     const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
     expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular/pull/72729');
     expect(byProject('DevStarter')?.getAttribute('href')).toBe('https://github.com/Marto69123/devstarter-check/pull/8');
     expect(byProject('Chunk Reload')?.getAttribute('href')).toBe('https://github.com/jeeem/chunk-reload/pull/246');
+    expect(byProject('Oopsdex')?.getAttribute('href')).toBe('https://github.com/ultradevx/oopsdex/pull/1289');
     expect(byProject('Neo')?.getAttribute('href')).toBe('https://neomjs.com/badges/askarthemasss-59427434/');
     expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd/pull/10122');
     expect(byProject('Marked')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/issues/4579');
