@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Mohamed Askar — AI Engineer</title>
+  <desc id="desc">Applied AI and product engineering. Models, data, software and reliable delivery.</desc>
+  <rect width="1200" height="630" fill="#F7F5F0"/>
+  <path d="M-20 85 C200 85 190 18 425 45 S770 160 925 85 S1125 55 1220 100" fill="none" stroke="#D8C8B5" stroke-width="1.5"/>
+  <path d="M-30 601 C140 552 260 645 460 600 S860 562 1220 608" fill="none" stroke="#D8C8B5" stroke-width="1.25"/>
+  <g fill="none" stroke="#B6A28A" stroke-width="1.5" opacity=".7">
+    <circle cx="600" cy="132" r="42"/><circle cx="600" cy="132" r="3" fill="#C4956A" stroke="none"/>
+    <circle cx="113" cy="202" r="13"/><path d="M113 189V215 M100 202H126"/>
+    <circle cx="1088" cy="202" r="13"/><path d="M1088 189V215 M1075 202H1101"/>
+    <path d="M103 442 L113 436 123 442 123 455 113 461 103 455Z M1078 442 L1088 436 1098 442 1098 455 1088 461 1078 455Z"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="600" y="223" font-family="Inter, sans-serif" font-size="18" font-weight="500" letter-spacing="4" fill="#77583E">AI ENGINEER</text>
+    <text x="600" y="325" font-family="Cormorant Garamond, Georgia, serif" font-weight="400" font-size="88" letter-spacing="3" fill="#24211F">Mohamed Askar</text>
+    <text x="600" y="386" font-family="Inter, sans-serif" font-size="25" font-weight="400" letter-spacing=".6" fill="#493B31">Applied AI &amp; Product Engineering</text>
+    <path d="M548 422H652" stroke="#C4956A" stroke-width="1.5"/>
+    <text x="600" y="471" font-family="Inter, sans-serif" font-size="18" fill="#665A50">Models · Data &amp; Retrieval · Full-stack Software · Reliable Delivery</text>
+    <text x="600" y="531" font-family="Inter, sans-serif" font-size="14" letter-spacing="2" fill="#77583E">ASKAR-CODES.PAGES.DEV</text>
+  </g>
+</svg>

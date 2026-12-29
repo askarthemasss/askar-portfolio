@@ -1,35 +1,36 @@
 <section id="resume" tabindex="-1" class="resume-section">
-    <div class="resume-section__header reveal-group">
-      <button type="button" class="journey-waypoint journey-waypoint--left" data-section="resume"
-        aria-label="the document behind the work" aria-expanded="false" aria-controls="waypoint-message-resume">
-        <span class="journey-waypoint__dot"></span>
-        <span class="journey-waypoint__message" id="waypoint-message-resume">a compressed view of the line so far</span>
-      </button>
-      <h2 class="section-title reveal-item" id="resume-title">the document behind the work</h2>
-    </div>
+    <div class="resume-section__row">
+      <div class="resume-section__header reveal-group">
+        <button type="button" class="journey-waypoint journey-waypoint--left" data-section="resume"
+          aria-label="Resume" aria-expanded="false" aria-controls="waypoint-message-resume">
+          <span class="journey-waypoint__dot"></span>
+          <span class="journey-waypoint__message" id="waypoint-message-resume">Professional experience, skills and education</span>
+        </button>
+        <h2 class="section-title reveal-item" id="resume-title">Resume</h2>
+      </div>
 
-    <div class="resume-section__body">
-      <p class="resume-section__caption">Everything on this page, condensed into one sheet.</p>
-      <button type="button" class="resume-open-btn" id="resume-open-btn" aria-haspopup="dialog"
-        aria-controls="resume-modal" aria-expanded="false">
-        <span class="resume-open-btn__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
-            <rect x="4" y="2" width="12" height="17" rx="2" stroke="currentColor" stroke-width="0.9"/>
-            <line x1="7" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="0.7"/>
-            <line x1="7" y1="10" x2="13" y2="10" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
-            <line x1="7" y1="13" x2="10" y2="13" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.4"/>
-            <path d="M14 16 L19 16 M17 13 L17 19" stroke="#C4956A" stroke-width="0.9" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span>View Resume</span>
-        <span class="resume-open-btn__arrow" aria-hidden="true">↗</span>
-      </button>
-      <!-- No <noscript> here: inside a hydrated component its contents are
-           elements on the server but a text node in the browser, which
-           breaks hydration (NG0500) and kills every behaviour. The fallback
-           link remains visible even if JavaScript or the native dialog fails. -->
-      <p class="resume-section__fallback"><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
-            the resume (PDF)</a></p>
+      <div class="resume-section__body">
+        <button type="button" class="resume-open-btn" id="resume-open-btn" aria-haspopup="dialog"
+          aria-controls="resume-modal" aria-expanded="false">
+          <span class="resume-open-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <rect x="4" y="2" width="12" height="17" rx="2" stroke="currentColor" stroke-width="0.9"/>
+              <line x1="7" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="0.7"/>
+              <line x1="7" y1="10" x2="13" y2="10" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6"/>
+              <line x1="7" y1="13" x2="10" y2="13" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.4"/>
+              <path d="M14 16 L19 16 M17 13 L17 19" stroke="#C4956A" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>View Resume</span>
+          <span class="resume-open-btn__arrow" aria-hidden="true">↗</span>
+        </button>
+        <!-- No <noscript> here: inside a hydrated component its contents are
+             elements on the server but a text node in the browser, which
+             breaks hydration (NG0500) and kills every behaviour. The fallback
+             link is shown if JavaScript or the native dialog fails. -->
+        <p class="resume-section__fallback"><a class="resume-section__fallback-link" href="Mohamed%20Askar.pdf" download="Mohamed_Askar_Resume.pdf">Download
+              the resume (PDF)</a></p>
+      </div>
     </div>
   </section>
 <!-- Resume Modal -->

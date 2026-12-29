@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LangGraph: State, Nodes, Edges &amp; Control Flow · LangChain Lesson 08 · Mohamed Askar</title>
-  <meta name="description" content="Building explicit stateful workflows with LangGraph's StateGraph API: typed state and reducers, nodes, fixed and conditional edges, Command, Send, interrupt(), and subgraphs.">
+  <meta name="description" content="Build stateful workflows with typed state, reducers, nodes, conditional edges, interrupts and subgraphs in LangGraph.">
   <meta name="author" content="Mohamed Askar">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F7F5F0">
@@ -14,12 +14,12 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mohamed Askar">
   <meta property="og:title" content="LangGraph: State, Nodes, Edges &amp; Control Flow · LangChain Lesson 08">
-  <meta property="og:description" content="Building explicit stateful workflows with LangGraph's StateGraph API: typed state and reducers, nodes, fixed and conditional edges, Command, Send, interrupt(), and subgraphs.">
+  <meta property="og:description" content="Build stateful workflows with typed state, reducers, nodes, conditional edges, interrupts and subgraphs in LangGraph.">
   <meta property="og:url" content="https://askar-codes.pages.dev/writing/langchain-langgraph-control-flow/">
   <meta property="og:image" content="https://askar-codes.pages.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohamed Askar, frontend engineer and Angular craftsman, in Chennai.">
+  <meta property="og:image:alt" content="Mohamed Askar, applied AI and product engineering, Chennai.">
   <meta property="og:locale" content="en_IN">
   <meta property="article:published_time" content="2026-12-16">
   <meta property="article:author" content="Mohamed Askar">
@@ -28,7 +28,7 @@
   <meta name="twitter:site" content="@askarthemass">
   <meta name="twitter:creator" content="@askarthemass">
   <meta name="twitter:title" content="LangGraph: State, Nodes, Edges &amp; Control Flow · LangChain Lesson 08">
-  <meta name="twitter:description" content="Building explicit stateful workflows with LangGraph's StateGraph API: typed state and reducers, nodes, fixed and conditional edges, Command, Send, interrupt(), and subgraphs.">
+  <meta name="twitter:description" content="Build stateful workflows with typed state, reducers, nodes, conditional edges, interrupts and subgraphs in LangGraph.">
   <meta name="twitter:image" content="https://askar-codes.pages.dev/og-image.png">
 
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Lesson 8: LangGraph — State, Nodes, Edges & Control Flow",
-      "description": "Building explicit stateful workflows with LangGraph's StateGraph API: typed state and reducers, nodes, fixed and conditional edges, Command, Send, interrupt(), and subgraphs.",
+      "description": "Build stateful workflows with typed state, reducers, nodes, conditional edges, interrupts and subgraphs in LangGraph.",
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
       "author": {
@@ -122,7 +122,7 @@
       <header class="post__header">
         <p class="post__kicker">lesson 08 · langchain</p>
         <h1 class="post__title">LangGraph: State, Nodes, Edges &amp; Control Flow</h1>
-        <p class="post__summary">Building explicit stateful workflows with LangGraph's <code>StateGraph</code> API: typed state and reducers, nodes, fixed and conditional edges, <code>Command</code>, <code>Send</code>, <code>interrupt()</code>, and subgraphs.</p>
+        <p class="post__summary">Build stateful workflows with typed state, reducers, nodes, conditional edges, interrupts and subgraphs in LangGraph.</p>
         <div class="post__meta">
           <span><time datetime="2026-12-16">16 dec 2026</time></span>
           <span>6 min read</span>

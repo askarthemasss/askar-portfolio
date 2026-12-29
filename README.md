@@ -1,16 +1,16 @@
 # Mohamed Askar — Portfolio
 
-Personal portfolio of **Mohamed Askar A** — Senior Frontend Developer · AI Engineer · Forward Deployed.
+Personal portfolio of **Mohamed Askar A** — AI Engineer · Applied AI &amp; Product Engineering.
 
 - **Live (primary, Cloudflare Pages):** https://askar-codes.pages.dev
 - **Live (Vercel mirror):** https://askar-codes.vercel.app
 
-The site presents experience, skills, projects, learning/writing and contact in a single
+The site presents focus areas, selected work, writing and open source, skills, resume, experience, and contact in a single
 scrollable page with a journey rail that tracks scroll progress, themed animated SVG
 illustrations per project in a responsive card gallery, canvas particle/network backgrounds, a light/dark theme toggle,
 and a resume viewer modal. A separate static **Writing** section lives under `/writing/`.
 
-The project gallery keeps every project deep link (`#project-…`) and its original illustration. Cards display honest availability (private preview, local open source, or live website), focused descriptions, known stack tags, and clearly labelled site/source actions. The static markup remains navigable without JavaScript; one, two or three columns adapt to the available viewport.
+The project gallery keeps every project deep link (`#project-…`) and its original illustration. Cards display honest availability (private preview, local open source, or live website), focused descriptions, known stack tags, clearly labelled site/source actions, and muted pilot footer notes on Auvrez and Proof-of-Fit. The static markup remains navigable without JavaScript; one, two or three columns adapt to the available viewport.
 
 ## Stack
 
@@ -35,8 +35,8 @@ modern, stable feature set and none of the legacy patterns:
   redundant change-detection config. State that touches the template lives in signals.
 - **Signals** — theme state is a `signal` in the root component; behaviours initialise in
   `afterNextRender` so they only run in the browser, after hydration.
-- **Built-in control flow** — repeated content (projects, skills, social links, learning
-  cards) is data-driven and rendered with `@for` (with `track`), `@switch` and `@if`.
+- **Built-in control flow** — repeated content (projects, skills, social links) is
+  data-driven and rendered with `@for` (with `track`), `@switch` and `@if`.
   There is no `*ngIf`/`*ngFor`/`*ngSwitch`, no `CommonModule`, and no NgModules.
 - **Standalone components** — every section is a standalone component; no `@Input`/`@Output`
   decorators, no constructor dependency injection (`inject()` instead), no
@@ -69,7 +69,7 @@ The page is composed of eight section components, rendered eagerly in order by t
 `App` component:
 
 ```
-Hero → About → Experience → Resume → Skills → Projects → Learning → Closing
+Hero → What I work on → Selected work → Writing and open source → Skills → Resume → Experience → Contact
 
 The Projects section includes a keyboard-accessible jump index generated from the same project data as its cards. It links directly to the existing project anchors without hiding other projects or requiring JavaScript to navigate.
 ```
@@ -127,9 +127,10 @@ Two details matter here:
 - **No `<noscript>` inside hydrated components.** A `<noscript>` fallback inside the resume
   component rendered as elements during prerender but as a text node in the browser, which
   failed hydration (NG0500) and silently killed every scroll behaviour. The no-JS resume
-  download remains a normal visible link, independent of JavaScript, the native
-  dialog and decorative animation. The View Resume button is enabled only after
-  its own native-dialog controls are installed; animation failures are isolated
+  download remains a normal link when JavaScript or native dialog support is unavailable.
+  Once the native-dialog controls are installed, View Resume is the sole visible
+  section action in a compact title-and-button row, and Download remains inside the dialog. If opening fails, the direct
+  link reappears and receives focus; animation failures are isolated
   from the resume and journey navigation, including the rail’s active section,
   accessible current-location marker and scroll progress.
 - **Critical-CSS inlining is disabled** (`optimization.styles.inlineCritical: false`).
@@ -234,6 +235,26 @@ It cannot prove the platform routing engine's behavior. The live smoke rejects
 any cross-origin redirect, verifies real HTTP 200 responses and 404s, and
 confirms Cloudflare canonical metadata on each host.
 
+### Optional responsive browser regression
+
+After the production build, run the local-only browser check with Python Playwright
+and Chromium installed:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/check-responsive.py
+```
+
+Use `--browser /path/to/chromium` to supply an existing executable. It checks all
+15 sitemap routes and a real local 404 at eight representative viewports from
+320 to 1920 pixels, including short landscape, alternate light/dark themes and
+reduced motion. It asserts the visible content boundaries (rather than relying
+on clipped body overflow), chronological experience positioning, icon-chip
+counts, modal open/download/close/focus and the direct PDF fallback without
+JavaScript. Only the loopback build is requested; third-party resources are
+blocked. This is an optional development check, not a production dependency.
+
 ## Writing section
 
 `/writing/` is a static section (index plus 13 posts, mostly LangChain and
@@ -262,7 +283,7 @@ Static assets reach the build output through the `assets` configuration in `angu
 | `Mohamed Askar.pdf` (repo root) | `/Mohamed%20Askar.pdf` | Resume download + modal viewer |
 | `writing/**` | `/writing/**` | Writing home, posts, `writing.css`, `writing.js` |
 
-The OG image, resume PDF and writing tree intentionally remain at their original locations
+The OG image is generated from `scripts/og-image.svg` (1200×630; use Inkscape with Cormorant Garamond and Inter installed), and the image, resume PDF and writing tree intentionally remain at their original locations
 and are copied into `dist/askar-portfolio/browser` at build time, preserving the binaries
 exactly and keeping every existing URL working. No manual file moves are needed at merge
 time. If they are ever moved into `public/`, remove the corresponding root entries from
@@ -271,9 +292,9 @@ the `assets` array in `angular.json`.
 ## Updating content
 
 - **Projects, skills, social links, learning cards** — edit the typed arrays in
-  `src/app/portfolio-data.ts`. A new project also needs a themed SVG case in the
-  `@switch` in `src/app/sections/projects.html` (and a new skill icon case in
-  `skills.html`), matching the existing illustration style.
+  `src/app/portfolio-data.ts`. The compact list of selected upstream contributions links to the verified PR, issue, or official contributor record and lives in `src/app/open-source-data.ts`. Verified merged authored PRs appear first, with local official project/organization icons where available ([asset sources](docs/open-source-icons.md)). A new project also needs a themed SVG case in the
+  `@switch` in `src/app/sections/projects.html` (and a corresponding local glyph in
+  `SKILL_ICONS`), matching the existing illustration style.
 - **Hero, about, experience, resume copy** — edit the templates in
   `src/app/sections/` (`hero.html`, `about.html`, `experience.html`, `resume.html`).
 - **Headline, meta, SEO/OG/JSON-LD** — `src/index.html`.
@@ -282,12 +303,10 @@ the `assets` array in `angular.json`.
 - **Resume PDF** — replace `Mohamed Askar.pdf` at the repo root (keep the filename).
 - **Writing posts** — see the Writing section above.
 
-Current content conventions: headline is “Senior Frontend Developer · AI Engineer ·
-Forward Deployed”, experience is stated as 5+ years, projects are ordered AI-first
-(ozzlo → lector → Auvrez → Proof-of-Fit → RoleMentor AI → lumina → AIToolbox → Sigil → LTReee). The
+Current content conventions: the profile states 5+ years of software engineering experience beginning in September 2021, not 5+ years specifically in applied AI. The headline is “AI Engineer · Applied AI & Product Engineering”. The focus areas cover applied AI, data and retrieval, full-stack products, and reliability. Projects lead with AIToolbox, followed by AI products and knowledge systems (AIToolbox → Lector → Ozzlo → Proof-of-Fit → Lumina → Auvrez → RoleMentor AI → Sigil → LTReee), while keeping every existing anchor. Skills cover model integration, data, languages, product engineering and delivery; experience presents the actual Zappyworks → Agilysys roles in a chronological horizontal timeline on wide displays and a stacked timeline on narrow displays. The
 AIToolbox card links to the live site at devtoolbox-hub.pages.dev and describes the
 static browser utilities separately from the local MCP server, including the opt-in Social operations. The Sigil card reflects
-its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez is presented as a public, local agent harness and persistent-agent pilot (not a hosted service). Proof-of-Fit is a public local AI integration evidence workbench with archived Gitea receipts, drift replay, actual local hybrid retrieval/reranking, cited evidence, approval-bound scripted MCP tools, tenant-scoped vector memory, metrics and durable jobs. The source and local CI are verified; it is not a hosted service or a live LLM evaluator. The opt-in local LLM judge failed its accuracy gate and is not enabled for authoritative judgments. Internal illustration IDs stay unchanged.
+its thirteen cards, links directly to the canonical Cloudflare host, and distinguishes the hosted browser studio from optional rendering workflows. Auvrez and Proof-of-Fit keep their local pilot scope in a muted footer note line on each card, after what the project does. Internal illustration IDs stay unchanged.
 
 ## Project structure
 
