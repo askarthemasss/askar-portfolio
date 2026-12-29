@@ -257,7 +257,7 @@ describe('App', () => {
       'exp-zappyworks', 'exp-agilysys',
     ]);
     expect(compiled.querySelector('#exp-agilysys .exp-award-pill a')?.getAttribute('href')).toContain('credly.com/badges/');
-    expect(compiled.querySelector('.experience__note')?.textContent).toContain('1.3 years');
+    expect(compiled.querySelector('#exp-zappyworks .timeline__details')?.textContent).toContain('1.5 years');
     expect(compiled.querySelector('#closing')?.textContent).toContain('askar · chennai');
     for (const id of ['contact-x', 'contact-youtube', 'contact-github', 'contact-email']) {
       expect(compiled.querySelector('#' + id)).toBeTruthy();
