@@ -92,6 +92,17 @@ def main():
                         assert page.locator(".project-card").first.get_attribute("id") == "project-devtoolbox"
                         assert page.locator(".skill-group__icon").count() == 42
                         assert page.locator(".open-source__link").count() == 19
+                        assert page.locator(".open-source__project").all_text_contents()[:10] == [
+                            "Angular", "Neo", "Stoobly Agent", "typescript-bridge", "StockLlama",
+                            "Distill", "DevStarter", "Tailwind RTL Lint", "Chunk Reload", "Oopsdex",
+                        ]
+                        icons = page.locator("img.open-source__icon")
+                        assert icons.count() == 13
+                        icons.last.scroll_into_view_if_needed()
+                        page.wait_for_function(
+                            "() => [...document.querySelectorAll('img.open-source__icon')].every(i => i.complete && i.naturalWidth > 0)"
+                        )
+                        assert not check_bounds(page), (width, height, "icons", check_bounds(page))
                         assert page.locator(".writing-link").count() == 4
                         left, right = (page.locator("#exp-zappyworks").bounding_box(),
                                        page.locator("#exp-agilysys").bounding_box())

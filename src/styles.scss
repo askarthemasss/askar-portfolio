@@ -2680,8 +2680,16 @@ svg text[fill="#8A8580" i] {
 }
 
 .writing-link svg,
-.open-source__link svg {
+.open-source__link svg,
+.open-source__icon {
   flex: none;
+}
+
+.open-source__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border-radius: 3px;
 }
 
 .writing-link span:not(.writing-link__arrow),

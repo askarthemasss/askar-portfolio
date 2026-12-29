@@ -292,7 +292,7 @@ the `assets` array in `angular.json`.
 ## Updating content
 
 - **Projects, skills, social links, learning cards** — edit the typed arrays in
-  `src/app/portfolio-data.ts`. The compact list of selected upstream contributions links to the verified PR, issue, or official contributor record and lives in `src/app/open-source-data.ts`. A new project also needs a themed SVG case in the
+  `src/app/portfolio-data.ts`. The compact list of selected upstream contributions links to the verified PR, issue, or official contributor record and lives in `src/app/open-source-data.ts`. Verified merged authored PRs appear first, with local official project/organization icons where available ([asset sources](docs/open-source-icons.md)). A new project also needs a themed SVG case in the
   `@switch` in `src/app/sections/projects.html` (and a corresponding local glyph in
   `SKILL_ICONS`), matching the existing illustration style.
 - **Hero, about, experience, resume copy** — edit the templates in

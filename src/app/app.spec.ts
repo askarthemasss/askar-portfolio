@@ -232,9 +232,19 @@ describe('App', () => {
     for (const link of repositoryLinks) {
       if (link !== byProject('Neo')) expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(pull|issues)\/\d+$/);
       expect(link.rel).toContain('noopener');
-      expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+      const icon = link.querySelector<HTMLImageElement>('img.open-source__icon');
+      expect(icon ?? link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+      if (icon) {
+        expect(icon.getAttribute('src')).toMatch(/^\/oss-icons\/[a-z-]+\.png$/);
+        expect(icon.alt).toBe('');
+        expect(icon.getAttribute('aria-hidden')).toBe('true');
+      }
       expect(link.textContent?.trim()).not.toBe('');
     }
+    expect(compiled.querySelectorAll('img.open-source__icon').length).toBe(13);
+    expect(byProject('Neo')?.querySelector('img')?.getAttribute('src')).toBe('/oss-icons/neo.png');
+    expect(byProject('Oopsdex')?.querySelector('img')?.getAttribute('src')).toBe('/oss-icons/oopsdex.png');
+    expect(byProject('Chunk Reload')?.querySelector('svg')).toBeTruthy();
     const skillChips = Array.from(compiled.querySelectorAll('.skill-group__item'));
     expect(skillChips.length).toBe(42);
     expect(skillChips.every(chip => chip.querySelector('.skill-group__icon[aria-hidden="true"] path')?.getAttribute('d'))).toBe(true);
