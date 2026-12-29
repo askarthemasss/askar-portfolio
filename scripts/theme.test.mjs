@@ -130,3 +130,27 @@ test('homepage search, social and structured data agree on professional experien
   }
   assert.equal(JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent).description, description);
 });
+
+test('all public HTML pages link compatible brand icons and homepage site identity', () => {
+  const root = new URL('../writing/', import.meta.url);
+  const pages = [html, readFileSync(new URL('../public/404.html', import.meta.url), 'utf8'),
+    ...readdirSync(root, { recursive: true }).filter(name => name.endsWith('.html')).map(name => readFileSync(new URL(name, root), 'utf8'))];
+  for (const content of pages) {
+    for (const icon of ['favicon.ico', 'favicon-64.png', 'favicon.svg', 'apple-touch-icon.png']) {
+      assert.match(content, new RegExp('href="/' + icon.replace('.', '\\.') + '"'));
+    }
+  }
+  for (const [name,size] of [['favicon-64.png',64],['apple-touch-icon.png',180]]) {
+    const image = readFileSync(new URL('../public/' + name, import.meta.url));
+    assert.equal(image.readUInt32BE(16), size);
+    assert.equal(image.readUInt32BE(20), size);
+  }
+  const ico = readFileSync(new URL('../public/favicon.ico', import.meta.url));
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 4);
+  assert.ok(ico.includes(Buffer.from([64,64,0,0])));
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(x => JSON.parse(x[1]));
+  assert.deepEqual(schemas.find(x => x['@type'] === 'WebSite'), {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mohamed Askar', url: 'https://askar-codes.pages.dev/'
+  });
+});
