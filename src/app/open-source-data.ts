@@ -18,6 +18,7 @@ export const OPEN_SOURCE_REPOSITORIES: readonly OpenSourceRepository[] = [
   { project: 'Tailwind RTL Lint', href: 'https://github.com/danielmadii/tailwind-rtl-lint/pull/22' },
   { project: 'Chunk Reload', href: 'https://github.com/jeeem/chunk-reload/pull/246' },
   { project: 'Oopsdex', href: 'https://github.com/ultradevx/oopsdex/pull/1289', icon: '/oss-icons/oopsdex.png' },
+  { project: 'ErrLens', href: 'https://github.com/BeyteFlow/errlens/pull/105', icon: '/oss-icons/errlens.png' },
   // Other contributions and reported issues.
   { project: 'NG-ZORRO', href: 'https://github.com/NG-ZORRO/ng-zorro-antd/pull/10122', icon: '/oss-icons/ng-zorro.png' },
   { project: 'Spartan', href: 'https://github.com/spartan-ng/spartan/pull/1997', icon: '/oss-icons/spartan.png' },
@@ -26,6 +27,5 @@ export const OPEN_SOURCE_REPOSITORIES: readonly OpenSourceRepository[] = [
   { project: 'Marked', href: 'https://github.com/markedjs/marked/issues/4579', icon: '/oss-icons/marked.png' },
   { project: 'Apache Magpie', href: 'https://github.com/apache/magpie/issues/3479', icon: '/oss-icons/magpie.png' },
   { project: 'Octane', href: 'https://github.com/octanejs/octane/issues/3953', icon: '/oss-icons/octane.png' },
-  { project: 'ErrLens', href: 'https://github.com/BeyteFlow/errlens/pull/105', icon: '/oss-icons/errlens.png' },
   { project: 'Datasette Dashboards', href: 'https://github.com/rclement/datasette-dashboards/pull/464' },
 ];
