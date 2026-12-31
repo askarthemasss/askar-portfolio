@@ -214,23 +214,19 @@ describe('App', () => {
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
     const repositoryLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.open-source__link'));
-    expect(repositoryLinks.length).toBe(19);
-    expect(repositoryLinks.slice(0, 11).map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
-      'Angular', 'Neo', 'Stoobly Agent', 'typescript-bridge', 'StockLlama', 'Distill', 'DevStarter', 'Tailwind RTL Lint', 'Chunk Reload', 'Oopsdex', 'ErrLens',
+    expect(repositoryLinks.length).toBe(7);
+    expect(repositoryLinks.map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
+      'Angular', 'NG-ZORRO', 'ngx-formly', 'Neo', 'typescript-bridge', 'Chunk Reload', 'Distill',
     ]);
+    expect(compiled.querySelector('.open-source__status')).toBeNull();
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
     const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
     expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular/pull/72729');
-    expect(byProject('DevStarter')?.getAttribute('href')).toBe('https://github.com/Marto69123/devstarter-check/pull/8');
-    expect(byProject('Chunk Reload')?.getAttribute('href')).toBe('https://github.com/jeeem/chunk-reload/pull/246');
-    expect(byProject('Oopsdex')?.getAttribute('href')).toBe('https://github.com/ultradevx/oopsdex/pull/1289');
-    expect(byProject('Neo')?.getAttribute('href')).toBe('https://neomjs.com/badges/askarthemasss-59427434/');
-    expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd/pull/10122');
-    expect(byProject('Marked')?.getAttribute('href')).toBe('https://github.com/markedjs/marked/issues/4579');
-    expect(byProject('Apache Magpie')?.getAttribute('href')).toBe('https://github.com/apache/magpie/issues/3479');
-    expect(compiled.querySelector('.open-source__status, .open-source__resolution')).toBeNull();
+    expect(byProject('NG-ZORRO')?.getAttribute('href')).toBe('https://github.com/NG-ZORRO/ng-zorro-antd/pull/10126');
+    expect(byProject('ngx-formly')?.getAttribute('href')).toBe('https://github.com/ngx-formly/ngx-formly/pull/4316');
+    expect(byProject('Neo')?.getAttribute('href')).toBe('https://github.com/neomjs/neo/pull/25424');
     for (const link of repositoryLinks) {
-      if (link !== byProject('Neo')) expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/(pull|issues)\/\d+$/);
+      expect(link.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
       expect(link.rel).toContain('noopener');
       const icon = link.querySelector<HTMLImageElement>('img.open-source__icon');
       expect(icon ?? link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
@@ -241,10 +237,8 @@ describe('App', () => {
       }
       expect(link.textContent?.trim()).not.toBe('');
     }
-    expect(compiled.querySelectorAll('img.open-source__icon').length).toBe(13);
+    expect(compiled.querySelectorAll('img.open-source__icon').length).toBe(4);
     expect(byProject('Neo')?.querySelector('img')?.getAttribute('src')).toBe('/oss-icons/neo.png');
-    expect(byProject('Oopsdex')?.querySelector('img')?.getAttribute('src')).toBe('/oss-icons/oopsdex.png');
-    expect(byProject('Chunk Reload')?.querySelector('svg')).toBeTruthy();
     const skillChips = Array.from(compiled.querySelectorAll('.skill-group__item'));
     expect(skillChips.length).toBe(42);
     expect(skillChips.every(chip => chip.querySelector('.skill-group__icon[aria-hidden="true"] path')?.getAttribute('d'))).toBe(true);
