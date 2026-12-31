@@ -214,9 +214,9 @@ describe('App', () => {
       'Applied AI and models', 'Data and backend', 'Languages', 'Product engineering', 'Reliability and delivery',
     ]);
     const repositoryLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.open-source__link'));
-    expect(repositoryLinks.length).toBe(9);
+    expect(repositoryLinks.length).toBe(7);
     expect(repositoryLinks.map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
-      'Angular', 'NG-ZORRO', 'ngx-formly', 'Neo', 'typescript-bridge', 'Chunk Reload', 'Distill', 'Spartan', 'Taiga UI',
+      'Angular', 'NG-ZORRO', 'ngx-formly', 'Neo', 'typescript-bridge', 'Chunk Reload', 'Distill',
     ]);
     expect(compiled.querySelector('.open-source__status')).toBeNull();
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
@@ -237,7 +237,7 @@ describe('App', () => {
       }
       expect(link.textContent?.trim()).not.toBe('');
     }
-    expect(compiled.querySelectorAll('img.open-source__icon').length).toBe(6);
+    expect(compiled.querySelectorAll('img.open-source__icon').length).toBe(4);
     expect(byProject('Neo')?.querySelector('img')?.getAttribute('src')).toBe('/oss-icons/neo.png');
     const skillChips = Array.from(compiled.querySelectorAll('.skill-group__item'));
     expect(skillChips.length).toBe(42);

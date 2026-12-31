@@ -15,7 +15,4 @@ export const OPEN_SOURCE_REPOSITORIES: readonly OpenSourceRepository[] = [
   { project: 'typescript-bridge', href: 'https://github.com/betterlib/typescript-bridge/pull/163', icon: '/oss-icons/typescript-bridge.png' },
   { project: 'Chunk Reload', href: 'https://github.com/jeeem/chunk-reload/pull/246' },
   { project: 'Distill', href: 'https://github.com/modelpath-dev/Distill/pull/141' },
-  // Open contributions to official projects.
-  { project: 'Spartan', href: 'https://github.com/spartan-ng/spartan/pull/1997', icon: '/oss-icons/spartan.png' },
-  { project: 'Taiga UI', href: 'https://github.com/taiga-family/taiga-ui/pull/15701', icon: '/oss-icons/taiga-ui.png' },
 ];
