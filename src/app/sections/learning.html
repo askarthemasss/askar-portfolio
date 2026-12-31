@@ -54,6 +54,7 @@
                   </svg>
               }
               <span class="open-source__project">{{ item.project }}</span>
+              <span class="open-source__status" [class.open-source__status--merged]="item.status === 'Merged'">{{ item.status }}</span>
               <span class="open-source__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
