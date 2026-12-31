@@ -218,9 +218,7 @@ describe('App', () => {
     expect(repositoryLinks.map(link => link.querySelector('.open-source__project')?.textContent)).toEqual([
       'Angular', 'NG-ZORRO', 'ngx-formly', 'Neo', 'typescript-bridge', 'Chunk Reload', 'Distill', 'Spartan', 'Taiga UI',
     ]);
-    expect(repositoryLinks.map(link => link.querySelector('.open-source__status')?.textContent)).toEqual([
-      'Merged', 'Merged', 'Merged', 'Merged', 'Merged', 'Merged', 'Merged', 'Open', 'Open',
-    ]);
+    expect(compiled.querySelector('.open-source__status')).toBeNull();
     expect(new Set(repositoryLinks.map(link => link.href)).size).toBe(repositoryLinks.length);
     const byProject = (project: string) => repositoryLinks.find(link => link.querySelector('.open-source__project')?.textContent === project);
     expect(byProject('Angular')?.getAttribute('href')).toBe('https://github.com/angular/angular/pull/72729');

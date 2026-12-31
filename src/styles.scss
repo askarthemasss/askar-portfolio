@@ -2648,23 +2648,6 @@ svg text[fill="#8A8580" i] {
   gap: 0.55rem;
 }
 
-.open-source__status {
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--border, currentColor);
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.75;
-}
-
-.open-source__status--merged {
-  border-color: transparent;
-  background: #8250df;
-  color: #fff;
-  opacity: 1;
-}
-
 .open-source__item {
   min-width: 0;
   max-width: 100%;
